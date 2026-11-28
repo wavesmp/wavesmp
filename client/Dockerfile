@@ -17,7 +17,6 @@ COPY \
   tsconfig.json \
   tsconfig.app.json \
   tsconfig.node.json \
-  tsconfig.test.json \
   vite.config.ts \
   ./
 
