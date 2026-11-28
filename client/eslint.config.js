@@ -12,8 +12,8 @@ export default defineConfig([
   globalIgnores([
     "coverage",
     "dist",
-    "public",
-    /* The local config is gitignored */
+    /* Kubernetes mounts include hidden files, which eslint fails to parse. See:
+     * https://github.com/eslint/eslint/issues/19963 */
     "src/config",
   ]),
   {
@@ -33,7 +33,7 @@ export default defineConfig([
     ],
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: "latest",
       globals: globals.browser,
       parserOptions: {
         project: [
@@ -82,13 +82,6 @@ export default defineConfig([
           ],
         },
       ],
-    },
-  },
-  {
-    // Node code: configs and tests
-    files: ["*.config.ts", "**/*.test.{ts,tsx}", "src/testUtil/**"],
-    languageOptions: {
-      globals: globals.node,
     },
   },
   eslintConfigPrettier,

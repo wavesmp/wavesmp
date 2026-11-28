@@ -11,7 +11,7 @@ RUN --mount=type=cache,target=/root/.npm \
 
 # Build the production assets
 COPY \
-  .prettierignore \
+  .gitignore \
   eslint.config.js \
   index.html \
   tsconfig.json \
