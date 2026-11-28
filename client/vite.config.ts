@@ -1,5 +1,3 @@
-/// <reference types="vitest/config" />
-
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import svgr from "vite-plugin-svgr";
@@ -24,11 +22,5 @@ export default defineConfig({
   preview: {
     // Default preview port is 4173. Make it strict to avoid trying other ports
     strictPort: true,
-  },
-  // For options, see: https://vitest.dev/config/
-  test: {
-    coverage: {
-      include: ["src/**/*.{ts,tsx}"],
-    },
   },
 });

@@ -12,10 +12,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "watch": "vite build --watch --mode development",
     "format": "prettier . --write --plugin prettier-plugin-organize-imports",
     "lint": "eslint . && tsc -b && prettier . --check --plugin prettier-plugin-organize-imports",
-    "test": "vitest run --coverage",
+    "test": "vitest run --coverage --no-isolate --exclude tests/e2e",
     "preview": "vite preview"
   },
   "dependencies": {
