@@ -38,7 +38,10 @@ class Google {
 
   renderButton(element: HTMLElement, onSignIn: OnToken): void {
     this.onSignIn = onSignIn;
-    google.accounts.id.renderButton(element, { size: "large" });
+    google.accounts.id.renderButton(element, {
+      type: "standard",
+      size: "large",
+    });
   }
 
   async signIn(): Promise<string> {

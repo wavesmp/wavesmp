@@ -9,13 +9,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores([
-    "coverage",
-    "dist",
-    "public",
-    /* The local config is gitignored */
-    "src/config",
-  ]),
+  globalIgnores(["coverage", "dist"]),
   {
     settings: {
       react: { version: "19.3" },
@@ -33,7 +27,7 @@ export default defineConfig([
     ],
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: "latest",
       globals: globals.browser,
       parserOptions: {
         project: [
@@ -82,13 +76,6 @@ export default defineConfig([
           ],
         },
       ],
-    },
-  },
-  {
-    // Node code: configs and tests
-    files: ["*.config.ts", "**/*.test.{ts,tsx}", "src/testUtil/**"],
-    languageOptions: {
-      globals: globals.node,
     },
   },
   eslintConfigPrettier,
