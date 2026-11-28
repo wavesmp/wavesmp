@@ -6,12 +6,16 @@
     "module": "ESNext",
     "types": ["node"],
     "skipLibCheck": true,
+
+    /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
+
+    /* Linting */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -19,9 +23,16 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     "noUncheckedIndexedAccess": true,
+
+    /* Additional options */
+    "baseUrl": ".",
     "paths": {
       "src/*": ["./src/*"]
     }
   },
-  "include": ["vite.config.ts"]
+  "include": [
+    "vite.config.ts",
+    "tests/e2e/playwright.config.ts",
+    "tests/e2e/ui.test.ts"
+  ]
 }
