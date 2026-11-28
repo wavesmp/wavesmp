@@ -36,11 +36,7 @@ export default defineConfig([
       ecmaVersion: "latest",
       globals: globals.browser,
       parserOptions: {
-        project: [
-          "./tsconfig.node.json",
-          "./tsconfig.app.json",
-          "./tsconfig.test.json",
-        ],
+        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
         tsconfigRootDir: import.meta.dirname,
       },
     },
