@@ -28,7 +28,7 @@ const libraries = {
   [UPLOADS_NAME]: lib,
 };
 
-import * as actions from "./router";
+import * as actions from "src/actions/router";
 
 describe("#router()", () => {
   it("Router change on unknown path", () => {

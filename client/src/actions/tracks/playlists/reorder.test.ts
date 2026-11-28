@@ -2,7 +2,7 @@ import { assert, describe, it } from "vitest";
 
 import type { Playlist, Selection } from "src/types/playlistTypes";
 
-import { reorder } from "./reorder";
+import { reorder } from "src/actions/tracks/playlists/reorder";
 
 const tracks = [...Array(10).keys()];
 

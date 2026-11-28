@@ -9,13 +9,13 @@ import { RouterListener } from "src/providers/routerListener";
 import { WavesSocket } from "src/socket";
 import type { ExtraArgument } from "src/types/actionTypes";
 
-import "./styles";
+import "src/styles";
 
-import { MainApp } from "./components/main";
-import { PrivateRoute, PublicRoute } from "./components/routes";
-import { Site } from "./components/site";
+import { MainApp } from "src/components/main";
+import { PrivateRoute, PublicRoute } from "src/components/routes";
+import { Site } from "src/components/site";
 
-import { config } from "./config/config";
+import { config } from "src/config/config";
 
 const { googleAuthOpts, s3Opts, server, defaultTrackSource } = config;
 

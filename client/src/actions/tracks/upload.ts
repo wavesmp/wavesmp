@@ -4,8 +4,8 @@ import { UploadError } from "src/errors";
 import type { Dispatch, Thunk } from "src/types/actionTypes";
 import type { Track, TrackSource } from "src/types/trackTypes";
 
-import { toastErr, toastSuccess } from "../toasts";
-import { tracksAdd } from "./add";
+import { toastErr, toastSuccess } from "src/actions/toasts";
+import { tracksAdd } from "src/actions/tracks/add";
 
 interface TracksUploadResult {
   uploaded: Track[];

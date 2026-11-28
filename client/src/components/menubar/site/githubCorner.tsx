@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { memo } from "react";
 
-import GithubCornerSvg from "./github-corner-right.svg?react";
+import GithubCornerSvg from "src/components/menubar/site/github-corner-right.svg?react";
 
 const GithubCorner = memo(function GithubCorner(): JSX.Element {
   return (

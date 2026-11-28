@@ -2,10 +2,10 @@ import type { JSX } from "react";
 import { memo } from "react";
 import { Link } from "react-router";
 
-import "./index.css";
+import "src/components/menubar/site/index.css";
 
-import LogoSvg from "../common/logo-wide.svg?react";
-import { GithubCorner } from "./githubCorner";
+import LogoSvg from "src/components/menubar/common/logo-wide.svg?react";
+import { GithubCorner } from "src/components/menubar/site/githubCorner";
 
 const SITE_PATH = "/";
 

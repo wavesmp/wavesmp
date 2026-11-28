@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { memo } from "react";
 
-import "./userInput.css";
+import "src/components/site/userInput.css";
 
 interface UserInputProps {
   placeholder?: string;

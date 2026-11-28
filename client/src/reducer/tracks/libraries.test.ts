@@ -18,7 +18,7 @@ const testLib = {
   [track2.id]: track2,
 };
 
-import { reducerLibraries as libraries } from "./libraries";
+import { reducerLibraries as libraries } from "src/reducer/tracks/libraries";
 
 describe("#libraries()", () => {
   let state: Libraries;

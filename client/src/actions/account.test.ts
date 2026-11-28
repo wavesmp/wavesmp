@@ -14,7 +14,7 @@ import {
   TEST_USER1 as testUser,
 } from "src/testUtil/testData";
 
-import * as actions from "./account";
+import * as actions from "src/actions/account";
 
 const LOCAL_STORAGE_PATH = "./wavesmp-account-localstorage-cache";
 

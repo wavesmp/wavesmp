@@ -5,7 +5,7 @@ import { actionTypes } from "src/actionTypes";
 import { callThunk } from "src/testUtil";
 import { TEST_TOAST1 as toast1 } from "src/testUtil/testData";
 
-import * as actions from "./toasts";
+import * as actions from "src/actions/toasts";
 
 describe("#toasts()", () => {
   it("toastAdd", async () => {

@@ -6,7 +6,7 @@ import type { SelectorState } from "src/types/stateTypes";
 import type { Library, NormalizedTrack } from "src/types/trackTypes";
 import { normalizeTrack } from "src/utils";
 
-import { _getPlaylist, getRowsPerPage } from "./base";
+import { _getPlaylist, getRowsPerPage } from "src/selectors/base";
 
 const FUSE_OPTS = {
   keys: ["title", "artist", "album", "genre"],

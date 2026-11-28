@@ -3,7 +3,7 @@ import { NOW_PLAYING_NAME } from "src/constants";
 import type { Thunk } from "src/types/actionTypes";
 import { shouldAddToDefaultPlaylist } from "src/utils";
 
-import { getLibNameForPlaylistName } from "./util";
+import { getLibNameForPlaylistName } from "src/actions/tracks/util";
 
 function trackToggle(
   id: string,

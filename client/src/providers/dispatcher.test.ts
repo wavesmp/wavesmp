@@ -9,7 +9,7 @@ import type {
 } from "src/types/actionTypes";
 import type { State } from "src/types/stateTypes";
 
-import { bindActionCreators, createDispatcher } from "./dispatcher";
+import { bindActionCreators, createDispatcher } from "src/providers/dispatcher";
 
 /* The dispatcher only depends on the reducer's semantics, so test it with a
  * counter. The casts adapt it to the app's state and action types */

@@ -4,7 +4,7 @@ import { memo } from "react";
 import { NOW_PLAYING_NAME } from "src/constants";
 import { useActions } from "src/providers/hooks";
 
-import { Modal } from "./util";
+import { Modal } from "src/components/modal/util";
 
 const TITLE = "Clear Playlist";
 const DELETE_TITLE = "Clear";

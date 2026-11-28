@@ -4,7 +4,7 @@ import type { LocalState } from "src/localState";
 import type { Player } from "src/player";
 import type { WavesSocket } from "src/socket";
 
-import type { Selection, ServerPlaylist } from "./playlistTypes";
+import type { Selection, ServerPlaylist } from "src/types/playlistTypes";
 import type {
   AccountSettings,
   Layout,
@@ -13,8 +13,8 @@ import type {
   State,
   Toast,
   User,
-} from "./stateTypes";
-import type { Library, NormalizedTrack, Track } from "./trackTypes";
+} from "src/types/stateTypes";
+import type { Library, NormalizedTrack, Track } from "src/types/trackTypes";
 
 type ActionTypes = typeof actionTypes;
 

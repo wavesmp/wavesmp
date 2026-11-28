@@ -1,5 +1,13 @@
-import { Album, Artist, CreatedAt, Genre, Name, State, Time } from "./rows";
-import type { Column } from "./tableTypes";
+import {
+  Album,
+  Artist,
+  CreatedAt,
+  Genre,
+  Name,
+  State,
+  Time,
+} from "src/components/table/rows";
+import type { Column } from "src/components/table/tableTypes";
 
 const playlistColumns: Column[] = [
   {

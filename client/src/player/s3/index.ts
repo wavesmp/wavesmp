@@ -7,8 +7,8 @@ import type {
   OnToastErr,
   OnUploadProgress,
   SourcePlayer,
-} from "../playerTypes";
-import { S3Client } from "./client";
+} from "src/player/playerTypes";
+import { S3Client } from "src/player/s3/client";
 
 const STREAM_ERROR_RETRIES = 1;
 

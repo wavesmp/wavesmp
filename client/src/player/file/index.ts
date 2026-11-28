@@ -1,6 +1,6 @@
 import type { Track } from "src/types/trackTypes";
 
-import type { MediaListener, SourcePlayer } from "../playerTypes";
+import type { MediaListener, SourcePlayer } from "src/player/playerTypes";
 
 /* Plays local files, e.g. before they are uploaded */
 class FilePlayer implements SourcePlayer {

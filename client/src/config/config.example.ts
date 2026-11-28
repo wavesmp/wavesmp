@@ -1,4 +1,4 @@
-import type { Config } from "./configTypes";
+import type { Config } from "src/config/configTypes";
 
 const config: Config = {
   /* Auth opts are passed into google.accounts.id.initialize.

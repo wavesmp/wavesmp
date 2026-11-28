@@ -1,4 +1,4 @@
-import type { SocketMessage } from "./messageTypes";
+import type { SocketMessage } from "src/socket/messageTypes";
 
 const ACK_MESSAGE_SEND_TIMEOUT = 15000;
 const ACK_MESSAGE_RECEIVE_TIMEOUT = 15000;

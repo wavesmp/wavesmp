@@ -1,6 +1,6 @@
 import type { GoogleAuthOpts } from "src/config/configTypes";
 
-import { Google } from "./google";
+import { Google } from "src/auth/google";
 
 /* Identity providers and their options */
 interface AuthOpts {

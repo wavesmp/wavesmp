@@ -5,7 +5,7 @@ import type { Layout } from "src/types/stateTypes";
 
 import { assertNewState, UNKNOWN_ACTION } from "src/testUtil";
 
-import { layout } from "./layout";
+import { layout } from "src/reducer/layout";
 
 describe("#layout()", () => {
   let state: Layout;

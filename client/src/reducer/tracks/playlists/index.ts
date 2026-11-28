@@ -10,7 +10,7 @@ import type {
 import type { Library } from "src/types/trackTypes";
 import { shouldAddToDefaultPlaylist } from "src/utils";
 
-import { reducerSelection } from "./selection";
+import { reducerSelection } from "src/reducer/tracks/playlists/selection";
 
 /* Maps playlist names to playlists. Playlists contain:
  * - name

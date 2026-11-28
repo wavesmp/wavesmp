@@ -6,7 +6,7 @@ import type { Playlist } from "src/types/playlistTypes";
 import { assertNewState } from "src/testUtil";
 import { TEST_PLAYLIST_NAME1 as playlistName } from "src/testUtil/testData";
 
-import { reducerSelection as selection } from "./selection";
+import { reducerSelection as selection } from "src/reducer/tracks/playlists/selection";
 
 describe("#selection()", () => {
   let state = {

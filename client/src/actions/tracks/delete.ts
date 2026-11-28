@@ -5,7 +5,7 @@ import { getFilteredSelection } from "src/selectors";
 import type { Dispatch, Thunk } from "src/types/actionTypes";
 import type { Track } from "src/types/trackTypes";
 
-import { toastErr, toastSuccess } from "../toasts";
+import { toastErr, toastSuccess } from "src/actions/toasts";
 
 interface TracksDeleteResult {
   deleted: Track[];

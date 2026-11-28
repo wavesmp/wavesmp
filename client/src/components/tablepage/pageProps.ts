@@ -5,7 +5,7 @@ import type { PlaylistProps } from "src/selectors";
 import { getOrCreatePlaylistSelectors } from "src/selectors";
 import type { Layout } from "src/types/stateTypes";
 
-import type { Column } from "../table/tableTypes";
+import type { Column } from "src/components/table/tableTypes";
 
 type PageState = ReturnType<typeof useSelectorState> & {
   menubar: boolean;

@@ -5,10 +5,10 @@ import type { BoundActions } from "src/providers/dispatcher";
 import type { Selection } from "src/types/playlistTypes";
 import type { Playing } from "src/types/stateTypes";
 
-import { Options } from "./options";
-import { Player } from "./player";
+import { Options } from "src/components/menubar/main/trackplayer/options";
+import { Player } from "src/components/menubar/main/trackplayer/player";
 
-import "./index.css";
+import "src/components/menubar/main/trackplayer/index.css";
 
 interface TrackPlayerProps {
   ref?: Ref<HTMLDivElement>;

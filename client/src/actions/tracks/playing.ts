@@ -2,7 +2,7 @@ import { actionTypes } from "src/actionTypes";
 import type { MediaListener } from "src/player/playerTypes";
 import type { Thunk, WavesAction } from "src/types/actionTypes";
 
-import { toastErr } from "../toasts";
+import { toastErr } from "src/actions/toasts";
 
 function pause(): Thunk<void> {
   return (dispatch, _getState, { player }) => {

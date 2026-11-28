@@ -10,7 +10,11 @@ import {
 import { fromWebToken } from "@aws-sdk/credential-providers";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { XhrHttpHandler } from "@aws-sdk/xhr-http-handler";
-import type { DeleteErr, DeleteResult, OnUploadProgress } from "../playerTypes";
+import type {
+  DeleteErr,
+  DeleteResult,
+  OnUploadProgress,
+} from "src/player/playerTypes";
 
 const MAX_DELETE_KEYS = 1000;
 

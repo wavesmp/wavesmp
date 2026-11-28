@@ -6,7 +6,7 @@ import type { Menu } from "src/types/stateTypes";
 
 import { assertNewState, UNKNOWN_ACTION } from "src/testUtil";
 
-import { menu } from "./menu";
+import { menu } from "src/reducer/menu";
 
 const menu1: Menu = { type: menuTypes.TRACK, transform: "transform1" };
 

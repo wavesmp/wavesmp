@@ -5,7 +5,7 @@ import { NOW_PLAYING_NAME } from "src/constants";
 import { isPlaylistNameValid } from "src/playlistName";
 import { useActions } from "src/providers/hooks";
 
-import { ModalInput } from "./util";
+import { ModalInput } from "src/components/modal/util";
 
 const TITLE = "Save Playlist";
 const ACTION = "Save";

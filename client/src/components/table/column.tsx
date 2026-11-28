@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { memo } from "react";
 import { Link } from "react-router";
 
-import type { Column as ColumnDef } from "./tableTypes";
+import type { Column as ColumnDef } from "src/components/table/tableTypes";
 
 interface ColumnProps {
   column: ColumnDef;

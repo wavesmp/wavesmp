@@ -3,13 +3,13 @@ import { memo } from "react";
 
 import { useAccount, useActions, useErr, useToasts } from "src/providers/hooks";
 
-import "./index.css";
+import "src/components/site/index.css";
 
-import { Boundary } from "../boundary";
-import { MenuBar } from "../menubar/site";
-import { Toasts } from "../toasts";
-import { Preview } from "./preview";
-import { SignIn } from "./signin";
+import { Boundary } from "src/components/boundary";
+import { MenuBar } from "src/components/menubar/site";
+import { Preview } from "src/components/site/preview";
+import { SignIn } from "src/components/site/signin";
+import { Toasts } from "src/components/toasts";
 
 const Site = memo(function Site(): JSX.Element {
   const actions = useActions();

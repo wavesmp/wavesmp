@@ -18,7 +18,7 @@ import {
   TEST_SEARCH as testSearch,
 } from "src/testUtil/testData";
 
-import { reducerPlaylists as playlists } from "./index";
+import { reducerPlaylists as playlists } from "src/reducer/tracks/playlists/index";
 
 const track1 = { ...baseTrack1, id: newTrackId() };
 const track2 = { ...baseTrack2, id: newTrackId() };

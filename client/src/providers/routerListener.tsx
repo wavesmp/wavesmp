@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
 import type { KeyHistory } from "src/actions/tracks/keybindings";
 
-import { useActions } from "./hooks";
+import { useActions } from "src/providers/hooks";
 
 /*
  * Connects the router to the actions. Must be rendered inside the router:

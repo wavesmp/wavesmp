@@ -9,8 +9,8 @@ import { normalizeTrack, shouldAddToDefaultPlaylist } from "src/utils";
 import type { Player } from "src/player";
 import type { WavesSocket } from "src/socket";
 
-import { toastErr } from "../toasts";
-import { getLibNameForPlaylistName } from "./util";
+import { toastErr } from "src/actions/toasts";
+import { getLibNameForPlaylistName } from "src/actions/tracks/util";
 
 function trackNext(
   URLSearchParams: typeof globalThis.URLSearchParams,

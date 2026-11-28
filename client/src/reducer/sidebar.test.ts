@@ -4,7 +4,7 @@ import { actionTypes } from "src/actionTypes";
 
 import { assertNewState, UNKNOWN_ACTION } from "src/testUtil";
 
-import { sidebar } from "./sidebar";
+import { sidebar } from "src/reducer/sidebar";
 
 describe("#sidebar()", () => {
   let state: boolean;

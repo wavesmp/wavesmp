@@ -1,9 +1,13 @@
 import type { JSX } from "react";
 import { memo, useCallback } from "react";
 
-import type { CellProps, EditableAttribute, OnItemEdit } from "./tableTypes";
+import type {
+  CellProps,
+  EditableAttribute,
+  OnItemEdit,
+} from "src/components/table/tableTypes";
 
-import { InputCell } from "./inputcell";
+import { InputCell } from "src/components/table/inputcell";
 
 const PLAY_ICON = <i className="fa fa-lg fa-play table-play-icon" />;
 const PAUSE_ICON = <i className="fa fa-lg fa-pause table-pause-icon" />;

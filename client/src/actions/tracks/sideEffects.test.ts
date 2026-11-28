@@ -12,7 +12,7 @@ import {
 import type { Thunk } from "src/types/actionTypes";
 import type { Toast } from "src/types/stateTypes";
 
-import * as actions from "./sideEffects";
+import * as actions from "src/actions/tracks/sideEffects";
 
 const track1 = { ...baseTrack1, id: newTrackId() };
 const track2 = { ...baseTrack2, id: newTrackId() };

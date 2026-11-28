@@ -3,7 +3,7 @@ import { assert, describe, it } from "vitest";
 import { asAction } from "src/testUtil";
 import type { ReducerAction } from "src/types/actionTypes";
 
-import { combineReducers } from "./combineReducers";
+import { combineReducers } from "src/reducer/combineReducers";
 
 /* Test actions, which are not app actions */
 type TestAction = { type: "INCREMENT" } | { type: "SET_NAME"; name: string };

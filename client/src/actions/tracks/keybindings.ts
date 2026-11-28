@@ -4,9 +4,9 @@ import type { Dispatch, Thunk } from "src/types/actionTypes";
 import type { NormalizedTrack } from "src/types/trackTypes";
 import { getPlaylistNameFromRoute } from "src/utils";
 
-import { pause, play } from "./playing";
-import { selectionClearAndAdd } from "./playlists";
-import { trackToggle } from "./toggle";
+import { pause, play } from "src/actions/tracks/playing";
+import { selectionClearAndAdd } from "src/actions/tracks/playlists";
+import { trackToggle } from "src/actions/tracks/toggle";
 
 /* The current location, and navigation (see RouterListener) */
 interface KeyHistory {

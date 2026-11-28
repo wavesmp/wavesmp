@@ -14,7 +14,7 @@ import {
   getDefaultPlaylistSearch,
   getLibraryPlaylistSearch,
   getOrCreatePlaylistSelectors,
-} from "./index";
+} from "src/selectors/index";
 
 const ORDER_QUERY_KEY = "order";
 const SEARCH_QUERY_KEY = "search";

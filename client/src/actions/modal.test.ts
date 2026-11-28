@@ -3,7 +3,7 @@ import { assert, describe, it } from "vitest";
 import { actionTypes } from "src/actionTypes";
 import { TEST_MODAL1 as testModal } from "src/testUtil/testData";
 
-import * as actions from "./modal";
+import * as actions from "src/actions/modal";
 
 describe("#modal()", () => {
   it("#modalSet()", () => {

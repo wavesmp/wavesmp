@@ -9,7 +9,7 @@ import {
   TEST_TOAST2 as toast2,
 } from "src/testUtil/testData";
 
-import { toasts } from "./toasts";
+import { toasts } from "src/reducer/toasts";
 
 describe("#toasts()", () => {
   let state: Toast[];

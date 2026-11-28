@@ -7,9 +7,9 @@ import { useActions, useSelectorState } from "src/providers/hooks";
 import { getOrCreatePlaylistSelectors } from "src/selectors";
 import type { NormalizedTrack } from "src/types/trackTypes";
 
-import { uploadColumns } from "../table/columns";
-import type { Column } from "../table/tableTypes";
-import { Modal } from "./util";
+import { Modal } from "src/components/modal/util";
+import { uploadColumns } from "src/components/table/columns";
+import type { Column } from "src/components/table/tableTypes";
 
 const TracksUpload = memo(function TracksUpload(): JSX.Element {
   const location = useLocation();

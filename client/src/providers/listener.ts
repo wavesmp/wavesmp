@@ -5,7 +5,7 @@ import type { Player } from "src/player";
 import type { WavesSocket } from "src/socket";
 import type { Layout } from "src/types/stateTypes";
 
-import type { Dispatcher } from "./dispatcher";
+import type { Dispatcher } from "src/providers/dispatcher";
 
 /* store is the dispatcher (see dispatcher.ts). Router changes are handled by
  * RouterListener (see routerListener.tsx) */

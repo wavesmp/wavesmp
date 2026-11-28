@@ -2,7 +2,7 @@ import { assert, describe, it } from "vitest";
 
 import { actionTypes } from "src/actionTypes";
 
-import * as actions from "./selection";
+import * as actions from "src/actions/tracks/playlists/selection";
 
 describe("#selection()", () => {
   it("#selectionAdd()", () => {

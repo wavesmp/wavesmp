@@ -2,7 +2,7 @@ import { assert, describe, it } from "vitest";
 
 import { actionTypes } from "src/actionTypes";
 
-import * as actions from "./sidebar";
+import * as actions from "src/actions/sidebar";
 
 describe("#sidebar()", () => {
   it("#sidebarSet()", () => {

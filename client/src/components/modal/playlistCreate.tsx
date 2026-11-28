@@ -5,7 +5,7 @@ import { useActions, useSelectorState } from "src/providers/hooks";
 import { getFilteredSelection } from "src/selectors";
 import type { ModalProps } from "src/types/stateTypes";
 
-import { ModalInput } from "./util";
+import { ModalInput } from "src/components/modal/util";
 
 const PlaylistCreate = memo(function PlaylistCreate({
   playlistSrc,
