@@ -4,7 +4,7 @@ import { actionTypes } from "src/actionTypes";
 
 import { assertNewState, UNKNOWN_ACTION } from "src/testUtil";
 
-import { menubar } from "./menubar";
+import { menubar } from "src/reducer/menubar";
 
 describe("#menubar()", () => {
   let state: boolean;

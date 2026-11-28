@@ -6,7 +6,7 @@ import type { Account } from "src/types/stateTypes";
 import { assertNewState, UNKNOWN_ACTION } from "src/testUtil";
 import { TEST_USER1 as user } from "src/testUtil/testData";
 
-import { account } from "./account";
+import { account } from "src/reducer/account";
 
 describe("#account()", () => {
   let state: Account;

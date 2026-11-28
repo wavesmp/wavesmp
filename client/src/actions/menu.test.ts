@@ -4,7 +4,7 @@ import { actionTypes } from "src/actionTypes";
 import { menuTypes } from "src/constants";
 import type { Menu } from "src/types/stateTypes";
 
-import * as actions from "./menu";
+import * as actions from "src/actions/menu";
 
 describe("#menu()", () => {
   it("#menuReset()", () => {

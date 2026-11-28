@@ -4,9 +4,9 @@ import { useLocation, useNavigate } from "react-router";
 
 import type { BoundActions } from "src/providers/dispatcher";
 
-import { getFrom } from "../routes/routeState";
+import { getFrom } from "src/components/routes/routeState";
 
-// import { UserInput } from "./userInput";
+// import { UserInput } from "src/components/site/userInput";
 
 interface SignInProps {
   actions: BoundActions;

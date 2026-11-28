@@ -6,7 +6,7 @@ import type { Modal } from "src/types/stateTypes";
 import { assertNewState, UNKNOWN_ACTION } from "src/testUtil";
 import { TEST_MODAL1 as modal1 } from "src/testUtil/testData";
 
-import { modal } from "./modal";
+import { modal } from "src/reducer/modal";
 
 describe("#modal()", () => {
   let state: Modal | null;

@@ -23,17 +23,17 @@ import { getPlaylistSearch, getPlaylistSelectors } from "src/selectors";
 import type { Selection } from "src/types/playlistTypes";
 import { filterSelection, getPlaylistNameFromRoute } from "src/utils";
 
-import { Boundary } from "../boundary";
-import { Library } from "../library";
-import { Menu } from "../menu";
-import { MenuBar } from "../menubar/main";
-import { Modal } from "../modal";
-import { NowPlaying } from "../nowplaying";
-import { Playlist } from "../playlist";
-import { Settings } from "../settings";
-import { SideBar } from "../sidebar";
-import { Toasts } from "../toasts";
-import { Upload } from "../upload";
+import { Boundary } from "src/components/boundary";
+import { Library } from "src/components/library";
+import { Menu } from "src/components/menu";
+import { MenuBar } from "src/components/menubar/main";
+import { Modal } from "src/components/modal";
+import { NowPlaying } from "src/components/nowplaying";
+import { Playlist } from "src/components/playlist";
+import { Settings } from "src/components/settings";
+import { SideBar } from "src/components/sidebar";
+import { Toasts } from "src/components/toasts";
+import { Upload } from "src/components/upload";
 
 /* Whether node or an ancestor element has the attribute key set to val */
 function ancestorHasAttribute(

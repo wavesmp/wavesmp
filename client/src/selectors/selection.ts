@@ -2,9 +2,9 @@ import type { Selection } from "src/types/playlistTypes";
 import type { SelectorState } from "src/types/stateTypes";
 import { filterSelection } from "src/utils";
 
-import { getPlaylistSearch } from "./base";
-import type { PlaylistProps } from "./playlist";
-import { getPlaylistSelectors } from "./playlist";
+import { getPlaylistSearch } from "src/selectors/base";
+import type { PlaylistProps } from "src/selectors/playlist";
+import { getPlaylistSelectors } from "src/selectors/playlist";
 
 /* The props of a loaded playlist. Its selectors must have been created
  * (see getOrCreatePlaylistSelectors) */

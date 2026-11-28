@@ -8,12 +8,15 @@ import type { Layout } from "src/types/stateTypes";
 import type { NormalizedTrack } from "src/types/trackTypes";
 import { filterSelection } from "src/utils";
 
-import "./index.css";
+import "src/components/table/index.css";
 
-import { Column } from "./column";
-import { getDragCanvas } from "./dragbox";
-import { PaginationButtons } from "./paginationButtons";
-import type { Column as ColumnDef, OnItemEdit } from "./tableTypes";
+import { Column } from "src/components/table/column";
+import { getDragCanvas } from "src/components/table/dragbox";
+import { PaginationButtons } from "src/components/table/paginationButtons";
+import type {
+  Column as ColumnDef,
+  OnItemEdit,
+} from "src/components/table/tableTypes";
 
 const CONTEXT_MENU_BUTTON = 2;
 const DOUBLE_CLICK_THRESHOLD = 500;

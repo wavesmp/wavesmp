@@ -3,12 +3,12 @@ import { memo } from "react";
 
 import type { PlaylistProps } from "src/selectors";
 
-import { ContentPage } from "../contentpage";
-import type { TableProps } from "../table";
-import { Table } from "../table";
-import { TableBar } from "../tablebar";
+import { ContentPage } from "src/components/contentpage";
+import type { TableProps } from "src/components/table";
+import { Table } from "src/components/table";
+import { TableBar } from "src/components/tablebar";
 
-import "./index.css";
+import "src/components/tablepage/index.css";
 
 /* Table props that come from the loaded playlist */
 type PlaylistTableProps =

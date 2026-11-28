@@ -1,8 +1,8 @@
 import type { JSX } from "react";
 import { memo } from "react";
 
-import wmpDarkImgUrl from "./wmp-dark.png";
-import wmpLightImgUrl from "./wmp-light.png";
+import wmpDarkImgUrl from "src/components/site/wmp-dark.png";
+import wmpLightImgUrl from "src/components/site/wmp-light.png";
 
 interface PreviewProps {
   theme: string;

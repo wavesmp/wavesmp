@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 
 import type { BoundActions } from "src/providers/dispatcher";
 
-import type { Column } from "../table/tableTypes";
+import type { Column } from "src/components/table/tableTypes";
 
 interface SelectSettingsProps {
   actions: BoundActions;

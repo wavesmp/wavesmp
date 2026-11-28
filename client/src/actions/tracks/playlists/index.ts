@@ -8,7 +8,7 @@ import {
 import type { Thunk, WavesAction } from "src/types/actionTypes";
 import type { ServerPlaylist } from "src/types/playlistTypes";
 
-import { reorder } from "./reorder";
+import { reorder } from "src/actions/tracks/playlists/reorder";
 
 function playlistsUpdate(
   update: ServerPlaylist[],
@@ -134,7 +134,7 @@ function playlistSort(sortKey: string, ascending: boolean): Thunk<void> {
   };
 }
 
-export * from "./selection";
+export * from "src/actions/tracks/playlists/selection";
 export {
   playlistAdd,
   playlistCopy,

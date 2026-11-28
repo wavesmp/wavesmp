@@ -8,14 +8,14 @@ import type {
   ModalType,
 } from "src/types/stateTypes";
 
-import { PlaylistClear } from "./playlistClear";
-import { PlaylistCreate } from "./playlistCreate";
-import { PlaylistSave } from "./playlistSave";
-import { PlaylistSettings } from "./playlistSettings";
-import { TracksDelete } from "./tracksDelete";
-import { TracksUpload } from "./tracksUpload";
+import { PlaylistClear } from "src/components/modal/playlistClear";
+import { PlaylistCreate } from "src/components/modal/playlistCreate";
+import { PlaylistSave } from "src/components/modal/playlistSave";
+import { PlaylistSettings } from "src/components/modal/playlistSettings";
+import { TracksDelete } from "src/components/modal/tracksDelete";
+import { TracksUpload } from "src/components/modal/tracksUpload";
 
-import "./index.css";
+import "src/components/modal/index.css";
 
 const MODALS: Record<ModalType, ComponentType<ModalProps>> = {
   [modalTypes.PLAYLIST_CLEAR]: PlaylistClear,

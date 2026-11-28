@@ -2,7 +2,7 @@ import type { ChangeEvent, JSX, KeyboardEvent, ReactNode } from "react";
 import { memo, useState } from "react";
 import { useNavigate } from "react-router";
 
-import "./index.css";
+import "src/components/tablebar/index.css";
 
 interface TableBarProps {
   buttons?: ReactNode;

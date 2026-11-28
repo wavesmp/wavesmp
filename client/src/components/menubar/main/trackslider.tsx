@@ -4,7 +4,7 @@ import { memo, useEffect, useState } from "react";
 import type { BoundActions } from "src/providers/dispatcher";
 import type { Track } from "src/types/trackTypes";
 
-import "./trackslider.css";
+import "src/components/menubar/main/trackslider.css";
 
 interface TrackSliderProps {
   ref?: Ref<HTMLInputElement>;

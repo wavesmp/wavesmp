@@ -8,11 +8,11 @@ import type { BoundActions } from "src/providers/dispatcher";
 import type { Selection } from "src/types/playlistTypes";
 import type { Layout, Playing } from "src/types/stateTypes";
 
-import "./index.css";
+import "src/components/menubar/main/index.css";
 
-import LogoSvg from "../common/logo-wide.svg?react";
-import { TrackPlayer } from "./trackplayer";
-import { TrackSlider } from "./trackslider";
+import LogoSvg from "src/components/menubar/common/logo-wide.svg?react";
+import { TrackPlayer } from "src/components/menubar/main/trackplayer";
+import { TrackSlider } from "src/components/menubar/main/trackslider";
 
 interface MenuBarProps {
   actions: BoundActions;

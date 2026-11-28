@@ -5,7 +5,7 @@ import { isInternalPlaylist } from "src/playlistName";
 import { useActions, usePlaylists } from "src/providers/hooks";
 import type { MenuProps } from "src/types/stateTypes";
 
-import { Back, PlaylistAddItem } from "./items";
+import { Back, PlaylistAddItem } from "src/components/menu/track/items";
 
 const PlaylistAdd = memo(function PlaylistAdd({
   currentPlaylist,

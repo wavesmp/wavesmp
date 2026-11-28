@@ -8,15 +8,15 @@ import type { PlaylistProps } from "src/selectors";
 import { getOrCreatePlaylistSelectors } from "src/selectors";
 import type { Track } from "src/types/trackTypes";
 
-import { ContentPage } from "../contentpage";
-import { Table } from "../table";
-import { uploadColumns } from "../table/columns";
-import type { Column, OnItemEdit } from "../table/tableTypes";
-import { processTrack } from "./processTrack";
+import { ContentPage } from "src/components/contentpage";
+import { Table } from "src/components/table";
+import { uploadColumns } from "src/components/table/columns";
+import type { Column, OnItemEdit } from "src/components/table/tableTypes";
+import { processTrack } from "src/components/upload/processTrack";
 
-// import defaultTrackLogoUrl from './default-track-image.png'
+// import defaultTrackLogoUrl from 'src/components/upload/default-track-image.png'
 
-import "./index.css";
+import "src/components/upload/index.css";
 
 const ACCEPTED_FILE_TYPES = "audio/mp3,audio/mpeg";
 const ACCEPTED_FILE_TYPE_LIST = ["audio/mp3", "audio/mpeg"];

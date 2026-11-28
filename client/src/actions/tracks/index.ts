@@ -7,7 +7,7 @@ import type {
   WavesAction,
 } from "src/types/actionTypes";
 
-import { toastErr } from "../toasts";
+import { toastErr } from "src/actions/toasts";
 
 type TracksInfoUpdateAction = Extract<
   WavesAction,
@@ -80,16 +80,16 @@ function tracksInfoUpdate<K extends keyof TrackInfo>(
   };
 }
 
-export * from "./add";
-export * from "./delete";
-export * from "./keybindings";
-export * from "./playing";
-export * from "./playlists";
-export * from "./remove";
-export * from "./sideEffects";
-export * from "./toggle";
-export * from "./tracknext";
-export * from "./upload";
+export * from "src/actions/tracks/add";
+export * from "src/actions/tracks/delete";
+export * from "src/actions/tracks/keybindings";
+export * from "src/actions/tracks/playing";
+export * from "src/actions/tracks/playlists";
+export * from "src/actions/tracks/remove";
+export * from "src/actions/tracks/sideEffects";
+export * from "src/actions/tracks/toggle";
+export * from "src/actions/tracks/tracknext";
+export * from "src/actions/tracks/upload";
 export {
   infoUpdateAction,
   tracksInfoUpdate,

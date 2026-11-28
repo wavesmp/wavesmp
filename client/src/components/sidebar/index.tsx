@@ -7,10 +7,10 @@ import type { BoundActions } from "src/providers/dispatcher";
 import type { Playlists } from "src/types/playlistTypes";
 import type { Playing } from "src/types/stateTypes";
 
-import "./index.css";
+import "src/components/sidebar/index.css";
 
-import { MainBar } from "./main";
-import { PlaylistBar } from "./playlist";
+import { MainBar } from "src/components/sidebar/main";
+import { PlaylistBar } from "src/components/sidebar/playlist";
 
 interface SideBarProps {
   actions: BoundActions;

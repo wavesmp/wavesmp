@@ -1,16 +1,16 @@
 import type { Reducer } from "src/types/actionTypes";
 import type { State } from "src/types/stateTypes";
 
-import { account } from "./account";
-import { combineReducers } from "./combineReducers";
-import { err } from "./err";
-import { layout } from "./layout";
-import { menu } from "./menu";
-import { menubar } from "./menubar";
-import { modal } from "./modal";
-import { sidebar } from "./sidebar";
-import { toasts } from "./toasts";
-import { tracks } from "./tracks";
+import { account } from "src/reducer/account";
+import { combineReducers } from "src/reducer/combineReducers";
+import { err } from "src/reducer/err";
+import { layout } from "src/reducer/layout";
+import { menu } from "src/reducer/menu";
+import { menubar } from "src/reducer/menubar";
+import { modal } from "src/reducer/modal";
+import { sidebar } from "src/reducer/sidebar";
+import { toasts } from "src/reducer/toasts";
+import { tracks } from "src/reducer/tracks";
 
 const rootReducer: Reducer<State> = combineReducers<State>({
   account,

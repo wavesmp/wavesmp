@@ -1,4 +1,4 @@
-import type { SocketMessage } from "./messageTypes";
+import type { SocketMessage } from "src/socket/messageTypes";
 
 class BestEffortMessenger {
   /* Keep best effort messages until connection is stable */

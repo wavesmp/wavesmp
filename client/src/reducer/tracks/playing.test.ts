@@ -14,7 +14,7 @@ import {
 } from "src/testUtil/testData";
 import type { Playing } from "src/types/stateTypes";
 
-import { reducerPlaying as playing } from "./playing";
+import { reducerPlaying as playing } from "src/reducer/tracks/playing";
 
 const track1 = { ...baseTrack1, id: newTrackId() };
 const track2 = { ...baseTrack2, id: newTrackId() };

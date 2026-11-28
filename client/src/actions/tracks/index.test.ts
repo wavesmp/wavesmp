@@ -14,7 +14,7 @@ import {
 } from "src/testUtil/testData";
 import { normalizeTrack } from "src/utils";
 
-import * as actions from "./index";
+import * as actions from "src/actions/tracks/index";
 
 const SEARCH_QUERY_KEY = "search";
 const libName = "testLibName";

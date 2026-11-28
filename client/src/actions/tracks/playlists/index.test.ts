@@ -22,7 +22,7 @@ const lib = {
 };
 const libraries = { [libName]: lib, [LIBRARY_NAME]: lib };
 
-import * as actions from "./index";
+import * as actions from "src/actions/tracks/playlists/index";
 
 describe("#playlists()", () => {
   it("#playlistsUpdate()", () => {

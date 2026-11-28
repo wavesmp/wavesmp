@@ -1,7 +1,7 @@
-import "./constants.css";
+import "src/styles/constants.css";
 
-import "./global.css";
+import "src/styles/global.css";
 
-import "./buttons.css";
+import "src/styles/buttons.css";
 
-import "./tables.css";
+import "src/styles/tables.css";

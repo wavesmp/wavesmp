@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { memo } from "react";
 import { Link } from "react-router";
 
-import "./paginationButtons.css";
+import "src/components/table/paginationButtons.css";
 
 /* Should be an odd integer */
 const MAX_PAGINATION_BUTTONS = 5;

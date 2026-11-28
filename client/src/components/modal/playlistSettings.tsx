@@ -7,7 +7,7 @@ import { isPlaylistNameValid } from "src/playlistName";
 import { useActions, usePlaylists } from "src/providers/hooks";
 import type { ModalProps } from "src/types/stateTypes";
 
-import { ModalInput } from "./util";
+import { ModalInput } from "src/components/modal/util";
 
 const TITLE = "Playlist Settings";
 const ACTION = "Save";

@@ -29,8 +29,8 @@ import {
   PlaylistsContext,
   SidebarContext,
   ToastsContext,
-} from "./contexts";
-import type { BoundActions } from "./dispatcher";
+} from "src/providers/contexts";
+import type { BoundActions } from "src/providers/dispatcher";
 
 /* Action creators bound to dispatch. Stable across renders */
 function useActions(): BoundActions {

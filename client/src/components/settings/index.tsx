@@ -8,14 +8,14 @@ import {
   getOrCreatePlaylistSelectors,
 } from "src/selectors";
 
-import { ContentPage } from "../contentpage";
-import { libraryColumns } from "../table/columns";
-import type { Column } from "../table/tableTypes";
-import { ColumnSettings } from "./columnsettings";
-import { SelectSettings } from "./selectsettings";
-import { VolumeSlider } from "./volumeslider";
+import { ContentPage } from "src/components/contentpage";
+import { ColumnSettings } from "src/components/settings/columnsettings";
+import { SelectSettings } from "src/components/settings/selectsettings";
+import { VolumeSlider } from "src/components/settings/volumeslider";
+import { libraryColumns } from "src/components/table/columns";
+import type { Column } from "src/components/table/tableTypes";
 
-import "./index.css";
+import "src/components/settings/index.css";
 
 const Settings = memo(function Settings(): JSX.Element {
   const actions = useActions();

@@ -11,7 +11,7 @@ import {
 import { useActions, usePlaying } from "src/providers/hooks";
 import type { MenuProps } from "src/types/stateTypes";
 
-import "./index.css";
+import "src/components/menu/track/index.css";
 
 import {
   Download,
@@ -22,7 +22,7 @@ import {
   PlayResume,
   PlaylistAdd,
   PlaylistRemove,
-} from "./items";
+} from "src/components/menu/track/items";
 
 /* The menu for the selected tracks of a playlist */
 const Track = memo(function Track(props: MenuProps): JSX.Element {

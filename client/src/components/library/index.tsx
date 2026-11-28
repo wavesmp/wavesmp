@@ -12,10 +12,10 @@ import {
 } from "src/providers/hooks";
 import { getDefaultPlaylistSearch } from "src/selectors";
 
-import { libraryColumns } from "../table/columns";
-import type { OnItemEdit } from "../table/tableTypes";
-import { TablePage } from "../tablepage";
-import { selectPageProps } from "../tablepage/pageProps";
+import { libraryColumns } from "src/components/table/columns";
+import type { OnItemEdit } from "src/components/table/tableTypes";
+import { TablePage } from "src/components/tablepage";
+import { selectPageProps } from "src/components/tablepage/pageProps";
 
 const NO_DATA_MSG = "Empty playlist. Go ahead and add some tracks!";
 

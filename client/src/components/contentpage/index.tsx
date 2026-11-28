@@ -3,7 +3,7 @@ import { memo } from "react";
 
 import { useLayout, usePlaying, useSidebar } from "src/providers/hooks";
 
-import "./index.css";
+import "src/components/contentpage/index.css";
 
 interface ContentPageProps {
   title: string;

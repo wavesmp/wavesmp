@@ -6,7 +6,7 @@ import { TOAST_ID_ATTR, toastTypes } from "src/constants";
 import type { BoundActions } from "src/providers/dispatcher";
 import type { Toast, ToastType } from "src/types/stateTypes";
 
-import "./index.css";
+import "src/components/toasts/index.css";
 
 const ICONS: Record<ToastType, string> = {
   [toastTypes.Success]: "fa fa-lg fa-2x fa-check",

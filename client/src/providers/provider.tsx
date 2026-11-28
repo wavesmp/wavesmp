@@ -19,10 +19,10 @@ import {
   PlaylistsContext,
   SidebarContext,
   ToastsContext,
-} from "./contexts";
-import type { BoundActions } from "./dispatcher";
-import { bindActionCreators, createDispatcher } from "./dispatcher";
-import { storeListener } from "./listener";
+} from "src/providers/contexts";
+import type { BoundActions } from "src/providers/dispatcher";
+import { bindActionCreators, createDispatcher } from "src/providers/dispatcher";
+import { storeListener } from "src/providers/listener";
 
 /*
  * Holds the app state and provides it to components, one context per slice.

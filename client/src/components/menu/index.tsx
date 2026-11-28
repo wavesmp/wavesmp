@@ -8,12 +8,12 @@ import type {
   MenuType,
 } from "src/types/stateTypes";
 
-import { Notifications } from "./notifications";
-import { Track } from "./track";
-import { PlaylistAdd } from "./track/playlistAdd";
-import { UserSettings } from "./usersettings";
+import { Notifications } from "src/components/menu/notifications";
+import { Track } from "src/components/menu/track";
+import { PlaylistAdd } from "src/components/menu/track/playlistAdd";
+import { UserSettings } from "src/components/menu/usersettings";
 
-import "./index.css";
+import "src/components/menu/index.css";
 
 const MENUS: Record<MenuType, ComponentType<MenuProps>> = {
   [menuTypes.TRACK]: Track,

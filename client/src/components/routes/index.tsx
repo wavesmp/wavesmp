@@ -4,9 +4,9 @@ import { Navigate, useLocation } from "react-router";
 
 import { useAccount } from "src/providers/hooks";
 
-import "./index.css";
+import "src/components/routes/index.css";
 
-import { getFrom } from "./routeState";
+import { getFrom } from "src/components/routes/routeState";
 
 const LOADING_TIMEOUT = 4000;
 

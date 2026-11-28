@@ -5,7 +5,7 @@ import { actionTypes } from "src/actionTypes";
 import { Player } from "src/player";
 import { callThunk } from "src/testUtil";
 
-import * as actions from "./playing";
+import * as actions from "src/actions/tracks/playing";
 
 describe("#playing()", () => {
   it("#pause()", () => {
