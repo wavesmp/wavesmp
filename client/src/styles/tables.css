@@ -107,10 +107,6 @@ table.modal-table th {
   background-color: var(--table-color-hover);
 }
 
-.table-hover > tbody > tr.common-table-row-selected:hover {
-  background-color: var(--selected-color);
-}
-
 th {
   text-align: left;
 }
