@@ -1,6 +1,6 @@
 declare const styles: {
-  readonly "routes-loading": string;
-  readonly "routes-loading-icon": string;
+  readonly routesLoading: string;
+  readonly routesLoadingIcon: string;
 };
 
 export = styles;

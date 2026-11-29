@@ -1,80 +1,80 @@
-.common-table-status-ok {
+.commonTableStatusOk {
   color: #19b698;
 }
 
-.common-table-row-selected {
+.commonTableRowSelected {
   background-color: var(--selected-color);
   border-color: var(--selected-color-border);
   border-style: solid;
   color: var(--title-color);
 }
 
-.common-table-row-reorder-bottom {
+.commonTableRowReorderBottom {
   border-bottom-style: solid;
   border-bottom-color: #19b698;
 }
 
-.common-table-row-reorder-top {
+.commonTableRowReorderTop {
   border-top-style: solid;
   border-top-color: #19b698;
 }
 
-:global(.table) > tbody > tr.common-table-row-selected > td:first-child {
+:global(.table) > tbody > tr.commonTableRowSelected > td:first-child {
   padding-top: 1px;
 }
 
-:global(.table) > tbody > tr.common-table-row-selected > td:last-child {
+:global(.table) > tbody > tr.commonTableRowSelected > td:last-child {
   padding-bottom: 1px;
 }
 
 @media only screen and (min-width: 768px) {
-  :global(.table) > tbody > tr.common-table-row-selected > td,
-  :global(.table) > tbody > tr.common-table-row-selected > td:first-child,
-  :global(.table) > tbody > tr.common-table-row-selected > td:last-child {
+  :global(.table) > tbody > tr.commonTableRowSelected > td,
+  :global(.table) > tbody > tr.commonTableRowSelected > td:first-child,
+  :global(.table) > tbody > tr.commonTableRowSelected > td:last-child {
     padding: 7px;
   }
 }
 
 /* Keep the selected color on hover. The global .table-hover rule in
  * src/styles/tables.css no longer matches the local class */
-:global(.table-hover) > tbody > tr.common-table-row-selected:hover {
+:global(.table-hover) > tbody > tr.commonTableRowSelected:hover {
   background-color: var(--selected-color);
 }
 
-.common-columns-small-screen-hide {
+.commonColumnsSmallScreenHide {
   display: none;
 }
 
 @media only screen and (min-width: 768px) {
-  .common-columns-small-screen-hide {
+  .commonColumnsSmallScreenHide {
     display: table-cell;
   }
 }
 
-.table-sortable {
+.tableSortable {
   color: var(--title-color);
   white-space: nowrap;
 }
 
-.table-sortable-icon {
+.tableSortableIcon {
   margin-left: 8px;
 }
 
-.table-play-icon {
+.tablePlayIcon {
   color: #52ca19;
   margin-right: 10px;
 }
 
-.table-pause-icon {
+.tablePauseIcon {
   color: #f17b10;
   margin-right: 10px;
 }
 
-.table-blank-icon {
+.tableBlankIcon {
   padding-right: 25px;
 }
 
-.table-input {
+.tableInput {
   background-color: inherit;
   border: none;
 }

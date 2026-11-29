@@ -159,9 +159,9 @@ const Upload = memo(function Upload(): JSX.Element {
     );
   }
 
-  let dropZoneClass = styles["upload-drop-zone"];
+  let dropZoneClass = styles.uploadDropZone;
   if (dragging) {
-    dropZoneClass += ` ${styles["upload-drop-zone-dragging"]}`;
+    dropZoneClass += ` ${styles.uploadDropZoneDragging}`;
   }
 
   // TODO add progress bar?
@@ -173,7 +173,7 @@ const Upload = memo(function Upload(): JSX.Element {
           <div>
             <input
               type="file"
-              className={styles["upload-file-input"]}
+              className={styles.uploadFileInput}
               name="uploads[]"
               multiple
               accept={ACCEPTED_FILE_TYPES}

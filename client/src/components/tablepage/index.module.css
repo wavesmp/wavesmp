@@ -1,4 +1,4 @@
-.tablepage-msg {
+.tablepageMsg {
   margin-top: 100px;
   margin-bottom: 100px;
   text-align: center;
@@ -6,7 +6,7 @@
 
 /* Based on the tablebar css. See
  * src/components/tablebar/index.module.css */
-.tablepage-tablebar {
+.tablepageTablebar {
   margin-top: 25px;
   display: flex;
   align-items: center;

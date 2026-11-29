@@ -1,7 +1,7 @@
 declare const styles: {
-  readonly "upload-drop-zone": string;
-  readonly "upload-drop-zone-dragging": string;
-  readonly "upload-file-input": string;
+  readonly uploadDropZone: string;
+  readonly uploadDropZoneDragging: string;
+  readonly uploadFileInput: string;
 };
 
 export = styles;

@@ -1,35 +1,35 @@
-.settings-slider-wrapper {
+.settingsSliderWrapper {
   display: flex;
   align-items: center;
   margin-top: 20px;
 }
 
-.settings-volume-icon {
+.settingsVolumeIcon {
   cursor: pointer;
   margin-right: 10px;
 }
 
-.settings-volume-slider {
+.settingsVolumeSlider {
   width: 100%;
 }
 
-.settings-columns {
+.settingsColumns {
   display: flex;
   margin-top: 20px;
 }
 
-.settings-column {
+.settingsColumn {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.settings-column-label {
+.settingsColumnLabel {
   margin-bottom: 5px;
 }
 
-.settings-column-item {
+.settingsColumnItem {
   width: 100px;
   cursor: pointer;
   padding: 1px;
@@ -37,18 +37,18 @@
   border-radius: 4px;
 }
 
-.settings-column-item:hover {
+.settingsColumnItem:hover {
   background-color: var(--separator-color);
 }
 
-.settings-add-icon {
+.settingsAddIcon {
   color: #19b698;
 }
 
-.settings-del-icon {
+.settingsDelIcon {
   color: #c11313;
 }
 
-.settings-select-width {
+.settingsSelectWidth {
   width: 40%;
 }

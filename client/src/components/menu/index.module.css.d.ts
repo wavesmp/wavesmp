@@ -1,11 +1,11 @@
 declare const styles: {
   readonly menu: string;
-  readonly "menu-active": string;
-  readonly "menu-bar": string;
-  readonly "menu-bar-divider": string;
-  readonly "menu-bar-header": string;
-  readonly "menu-bar-item": string;
-  readonly "menu-bar-item-icon": string;
+  readonly menuActive: string;
+  readonly menuBar: string;
+  readonly menuBarDivider: string;
+  readonly menuBarHeader: string;
+  readonly menuBarItem: string;
+  readonly menuBarItemIcon: string;
 };
 
 export = styles;

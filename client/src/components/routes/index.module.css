@@ -1,7 +1,7 @@
-.routes-loading {
+.routesLoading {
   text-align: center;
 }
 
-:global(.fa).routes-loading-icon {
+:global(.fa).routesLoadingIcon {
   font-size: 150px;
 }

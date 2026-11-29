@@ -1,52 +1,52 @@
-.site-main-left {
+.siteMainLeft {
   width: 100%;
   padding: 45px 15px;
   float: left;
 }
 
-.site-main-right {
+.siteMainRight {
   width: 100%;
   padding: 45px 15px;
   float: right;
 }
 
 @media only screen and (min-width: 861px) {
-  .site-main-left {
+  .siteMainLeft {
     width: 45%;
     padding: 45px 80px;
   }
 }
 
 @media only screen and (min-width: 861px) {
-  .site-main-right {
+  .siteMainRight {
     width: 55%;
     padding: 45px 80px;
     padding-left: 0px;
   }
 }
 
-.site-login-separator {
+.siteLoginSeparator {
   height: 1px;
   background-color: var(--separator-color);
 }
 
-.site-google-button {
+.siteGoogleButton {
   /* Reserve the rendered button's height to avoid layout shift */
   min-height: 44px;
 }
 
-.site-main-browser {
+.siteMainBrowser {
   width: 100%;
   border: 5px solid var(--separator-color);
   border-radius: 10px;
 }
 
-.site-main-browser-img {
+.siteMainBrowserImg {
   width: 100%;
   border-radius: 10px;
 }
 
-.site-main-browser-bar > div {
+.siteMainBrowserBar > div {
   width: 10px;
   height: 10px;
   border-radius: 100%;
@@ -54,19 +54,19 @@
   margin-left: 5px;
 }
 
-.site-main-browser-bar {
+.siteMainBrowserBar {
   background-color: var(--separator-color);
   border-bottom: 3px solid var(--separator-color);
 }
 
-.site-main-browser-close {
+.siteMainBrowserClose {
   background-color: #e34c24;
 }
 
-.site-main-browser-min {
+.siteMainBrowserMin {
   background-color: #e4d735;
 }
 
-.site-main-browser-max {
+.siteMainBrowserMax {
   background-color: #2ad665;
 }

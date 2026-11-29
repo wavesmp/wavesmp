@@ -1,4 +1,4 @@
-.upload-drop-zone {
+.uploadDropZone {
   height: 200px;
   border-width: 2px;
   margin-bottom: 20px;
@@ -8,13 +8,13 @@
   text-align: center;
 }
 
-.upload-drop-zone-dragging {
+.uploadDropZoneDragging {
   background-color: var(--selected-color);
   border-color: var(--selected-color-border);
   border-style: solid;
 }
 
-.upload-file-input {
+.uploadFileInput {
   display: inline-block;
   vertical-align: middle;
 }

@@ -7,11 +7,11 @@
   padding: 0;
 }
 
-.menu-active {
+.menuActive {
   display: block;
 }
 
-.menu-bar {
+.menuBar {
   min-width: 250px;
   background-color: var(--dropdown-color);
   padding: 5px 0;
@@ -26,7 +26,7 @@
   cursor: auto;
 }
 
-.menu-bar-header {
+.menuBarHeader {
   padding: 3px 14px;
   font-size: 12px;
   color: #777;
@@ -36,14 +36,14 @@
   align-items: center;
 }
 
-.menu-bar-divider {
+.menuBarDivider {
   height: 1px;
   margin: 9px 0;
   overflow: hidden;
   background-color: #e5e5e5;
 }
 
-.menu-bar-item {
+.menuBarItem {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -54,13 +54,13 @@
   cursor: pointer;
 }
 
-.menu-bar-item:hover,
-.menu-bar-item:focus {
+.menuBarItem:hover,
+.menuBarItem:focus {
   color: #262626;
   text-decoration: none;
   background-color: #f5f5f5;
 }
 
-.menu-bar-item-icon {
+.menuBarItemIcon {
   float: right;
 }

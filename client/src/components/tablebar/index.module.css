@@ -5,11 +5,11 @@
   justify-content: space-between;
 }
 
-.tablebar-search-box {
+.tablebarSearchBox {
   position: relative;
 }
 
-.tablebar-search-box input {
+.tablebarSearchBox input {
   width: 200px;
   background-color: var(--input-background-color);
   color: var(--title-color);
@@ -17,14 +17,14 @@
   border-radius: 4px;
 }
 
-.tablebar-search-icon {
+.tablebarSearchIcon {
   color: var(--input-icon-color);
   position: absolute;
   top: 5px;
   left: 6px;
 }
 
-.tablebar-reset-icon {
+.tablebarResetIcon {
   color: var(--input-icon-color);
   position: absolute;
   top: 5px;
@@ -32,13 +32,13 @@
   cursor: pointer;
 }
 
-.tablebar-cog-icon {
+.tablebarCogIcon {
   position: absolute;
   top: 5px;
   left: -30px;
 }
 
-.tablebar-input {
+.tablebarInput {
   padding-left: 30px;
   padding-right: 25px;
 }

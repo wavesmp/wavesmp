@@ -67,16 +67,16 @@ const SignIn = memo(function SignIn({ actions }: SignInProps): JSX.Element {
   // <div className='site-idp-separator'/>
 
   return (
-    <div className={styles["site-main-left"]}>
+    <div className={styles.siteMainLeft}>
       <h1>
         <strong>Waves Music Player</strong>
       </h1>
       <h2>Your Music</h2>
       <h2>On Any Device</h2>
       <h2>On Any Platform</h2>
-      <div className={styles["site-login-separator"]} />
+      <div className={styles.siteLoginSeparator} />
       <h3>Start playing now</h3>
-      <div className={styles["site-google-button"]} ref={googleButtonRef} />
+      <div className={styles.siteGoogleButton} ref={googleButtonRef} />
     </div>
   );
 });

@@ -15,7 +15,7 @@ interface TrackInfoProps {
 const TrackInfo = memo(function TrackInfo(props: TrackInfoProps): JSX.Element {
   const { filteredSelection } = props;
   return (
-    <div className={styles["trackplayer-info-title"]}>
+    <div className={styles.trackplayerInfoTitle}>
       {filteredSelection.size} Selected
     </div>
   );
@@ -34,9 +34,9 @@ const LeftButtons = memo(function LeftButtons(
   };
 
   return (
-    <div className={styles["trackplayer-left"]}>
+    <div className={styles.trackplayerLeft}>
       <i
-        className={`fa fa-lg fa-arrow-left ${styles["trackplayer-btn"]}`}
+        className={`fa fa-lg fa-arrow-left ${styles.trackplayerBtn}`}
         onClick={onBack}
       />
     </div>
@@ -80,9 +80,9 @@ const RightButtons = memo(function RightButtons({
   };
 
   return (
-    <div className={styles["trackplayer-right"]}>
+    <div className={styles.trackplayerRight}>
       <i
-        className={`fa fa-lg fa-ellipsis-v ${styles["trackplayer-btn"]}`}
+        className={`fa fa-lg fa-ellipsis-v ${styles.trackplayerBtn}`}
         onClick={onOptionsClick}
       />
     </div>

@@ -45,7 +45,7 @@ const PlaylistAdd = memo(function PlaylistAdd({
   }
 
   return (
-    <div className={styles["menu-track"]}>
+    <div className={styles.menuTrack}>
       <Back onClick={onBackClick} />
       {getPlaylistAddItems()}
     </div>

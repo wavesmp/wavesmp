@@ -52,7 +52,7 @@ const TableBar = memo(function TableBar({
   if (onSettingsClick) {
     settingsComponent = (
       <i
-        className={`fa fa-lg fa-cog ${styles["tablebar-cog-icon"]}`}
+        className={`fa fa-lg fa-cog ${styles.tablebarCogIcon}`}
         onClick={onSettingsClick}
       />
     );
@@ -61,11 +61,11 @@ const TableBar = memo(function TableBar({
   return (
     <div className={styles.tablebar}>
       <div>{buttons}</div>
-      <div className={styles["tablebar-search-box"]}>
+      <div className={styles.tablebarSearchBox}>
         {settingsComponent}
-        <i className={`fa fa-lg fa-search ${styles["tablebar-search-icon"]}`} />
+        <i className={`fa fa-lg fa-search ${styles.tablebarSearchIcon}`} />
         <input
-          className={styles["tablebar-input"]}
+          className={styles.tablebarInput}
           type="text"
           value={searchValue}
           onKeyDown={onKeyDown}
@@ -73,7 +73,7 @@ const TableBar = memo(function TableBar({
         />
         {searchValue && (
           <i
-            className={`fa fa-lg fa-times ${styles["tablebar-reset-icon"]}`}
+            className={`fa fa-lg fa-times ${styles.tablebarResetIcon}`}
             onClick={onSearchReset}
           />
         )}

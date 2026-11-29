@@ -43,35 +43,31 @@ const ColumnSettings = memo(function ColumnSettings(
   const activeColumns = ALL_COLUMNS.filter((x) => columns.has(x));
 
   return (
-    <div className={styles["settings-columns"]}>
-      <div className={styles["settings-column"]}>
-        <label className={styles["settings-column-label"]}>
-          Hidden Columns
-        </label>
+    <div className={styles.settingsColumns}>
+      <div className={styles.settingsColumn}>
+        <label className={styles.settingsColumnLabel}>Hidden Columns</label>
         {hiddenColumns.map((sample) => (
           <div
             key={sample}
-            className={styles["settings-column-item"]}
+            className={styles.settingsColumnItem}
             data-columnname={sample}
             onClick={addColumn}
           >
-            <i className={`fa fa-lg fa-plus ${styles["settings-add-icon"]}`} />
+            <i className={`fa fa-lg fa-plus ${styles.settingsAddIcon}`} />
             &nbsp;&nbsp;{sample}
           </div>
         ))}
       </div>
-      <div className={styles["settings-column"]}>
-        <label className={styles["settings-column-label"]}>
-          Active Columns
-        </label>
+      <div className={styles.settingsColumn}>
+        <label className={styles.settingsColumnLabel}>Active Columns</label>
         {activeColumns.map((sample) => (
           <div
             key={sample}
-            className={styles["settings-column-item"]}
+            className={styles.settingsColumnItem}
             data-columnname={sample}
             onClick={removeColumn}
           >
-            <i className={`fa fa-lg fa-times ${styles["settings-del-icon"]}`} />
+            <i className={`fa fa-lg fa-times ${styles.settingsDelIcon}`} />
             &nbsp;&nbsp;{sample}
           </div>
         ))}

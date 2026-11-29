@@ -29,8 +29,8 @@ const TrackInfo = memo(function TrackInfo(props: TrackInfoProps): JSX.Element {
   const trackArtist = shorten(props.trackArtist, MAX_ARTIST_LEN);
   return (
     <div>
-      <div className={styles["trackplayer-info-title"]}>{trackTitle}</div>
-      <div className={styles["trackplayer-info-artist"]}>{trackArtist}</div>
+      <div className={styles.trackplayerInfoTitle}>{trackTitle}</div>
+      <div className={styles.trackplayerInfoArtist}>{trackArtist}</div>
     </div>
   );
 });
@@ -58,25 +58,25 @@ const LeftButtons = memo(function LeftButtons(
   let playOrPauseClass;
   let onPlayPauseClick;
   if (isPlaying) {
-    playOrPauseClass = `fa fa-lg fa-pause ${styles["trackplayer-btn"]}`;
+    playOrPauseClass = `fa fa-lg fa-pause ${styles.trackplayerBtn}`;
     onPlayPauseClick = (): void => {
       actions.pause();
     };
   } else {
-    playOrPauseClass = `fa fa-lg fa-play ${styles["trackplayer-btn"]}`;
+    playOrPauseClass = `fa fa-lg fa-play ${styles.trackplayerBtn}`;
     onPlayPauseClick = (): void => {
       void actions.play();
     };
   }
   return (
-    <div className={styles["trackplayer-left"]}>
+    <div className={styles.trackplayerLeft}>
       <i
-        className={`fa fa-backward ${styles["trackplayer-btn"]}`}
+        className={`fa fa-backward ${styles.trackplayerBtn}`}
         onClick={onTrackPrevious}
       />
       <i className={playOrPauseClass} onClick={onPlayPauseClick} />
       <i
-        className={`fa fa-forward ${styles["trackplayer-btn"]}`}
+        className={`fa fa-forward ${styles.trackplayerBtn}`}
         onClick={onTrackNext}
       />
     </div>
@@ -105,17 +105,17 @@ const RightButtons = memo(function RightButtons(
   const { playing } = props;
   const { repeat, shuffle } = playing;
 
-  let repeatButtonClass = `fa fa-lg fa-repeat ${styles["trackplayer-btn"]}`;
+  let repeatButtonClass = `fa fa-lg fa-repeat ${styles.trackplayerBtn}`;
   if (repeat) {
-    repeatButtonClass += ` ${styles["trackplayer-btn-active"]}`;
+    repeatButtonClass += ` ${styles.trackplayerBtnActive}`;
   }
 
-  let shuffleButtonClass = `fa fa-lg fa-random ${styles["trackplayer-btn"]}`;
+  let shuffleButtonClass = `fa fa-lg fa-random ${styles.trackplayerBtn}`;
   if (shuffle) {
-    shuffleButtonClass += ` ${styles["trackplayer-btn-active"]}`;
+    shuffleButtonClass += ` ${styles.trackplayerBtnActive}`;
   }
   return (
-    <div className={styles["trackplayer-right"]}>
+    <div className={styles.trackplayerRight}>
       <i className={shuffleButtonClass} onClick={onShuffleClick} />
       <i className={repeatButtonClass} onClick={onRepeatClick} />
     </div>

@@ -44,7 +44,7 @@ const Menu = memo(function Menu({ menu }: MenuComponentProps): JSX.Element {
 
   return (
     <menu
-      className={`${styles.menu} ${styles["menu-active"]}`}
+      className={`${styles.menu} ${styles.menuActive}`}
       data-toggle={MENU_DATA_VALUE}
       style={style}
       onContextMenu={onContextMenu}

@@ -32,41 +32,41 @@
   }
 }
 
-.trackplayer-info-title {
+.trackplayerInfoTitle {
   text-align: center;
   font-size: 13px;
   color: #000;
 }
 
-.trackplayer-info-artist {
+.trackplayerInfoArtist {
   text-align: center;
   font-size: 11px;
   color: #000;
 }
 
-.trackplayer-btn {
+.trackplayerBtn {
   margin-left: 5px;
   margin-right: 5px;
 }
 
-.trackplayer-btn:hover {
+.trackplayerBtn:hover {
   text-shadow:
     0px 0px 10px #0c88dc,
     0px 0px 20px #0f60f7;
 }
 
-.trackplayer-btn-active {
+.trackplayerBtnActive {
   color: #428bca;
 }
 
-.trackplayer-left {
+.trackplayerLeft {
   width: 72px;
   margin-left: 11px;
   overflow: hidden;
   white-space: nowrap;
 }
 
-.trackplayer-right {
+.trackplayerRight {
   width: 72px;
   text-align: right;
   margin-right: 11px;

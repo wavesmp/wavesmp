@@ -14,13 +14,13 @@ const ICONS: Record<ToastType, string> = {
 };
 
 const BAR_CLASSES: Record<ToastType, string> = {
-  [toastTypes.Success]: `${styles["toast-bar"]} ${styles["toast-bar-success"]}`,
-  [toastTypes.Error]: `${styles["toast-bar"]} ${styles["toast-bar-error"]}`,
+  [toastTypes.Success]: `${styles.toastBar} ${styles.toastBarSuccess}`,
+  [toastTypes.Error]: `${styles.toastBar} ${styles.toastBarError}`,
 };
 
 const ICON_CONTAINER_CLASSES: Record<ToastType, string> = {
-  [toastTypes.Success]: `${styles["toast-icon-container"]} ${styles["toast-icon-container-success"]}`,
-  [toastTypes.Error]: `${styles["toast-icon-container"]} ${styles["toast-icon-container-error"]}`,
+  [toastTypes.Success]: `${styles.toastIconContainer} ${styles.toastIconContainerSuccess}`,
+  [toastTypes.Error]: `${styles.toastIconContainer} ${styles.toastIconContainerError}`,
 };
 
 interface ToastsProps {
@@ -40,7 +40,7 @@ const Toasts = memo(function Toasts(props: ToastsProps): JSX.Element {
 
   const { toasts } = props;
   return (
-    <div className={styles["toasts-container"]}>
+    <div className={styles.toastsContainer}>
       <CSSTransitionGroup
         classNames="fade"
         transitionEnterTimeout={800}
@@ -50,20 +50,20 @@ const Toasts = memo(function Toasts(props: ToastsProps): JSX.Element {
           const { type, msg } = toast;
           const iconClass = ICONS[type];
           return (
-            <div key={toast.id} className={styles["toast-container"]}>
+            <div key={toast.id} className={styles.toastContainer}>
               <div className={BAR_CLASSES[type]} />
-              <div className={styles["toast-content"]}>
+              <div className={styles.toastContent}>
                 <div className={ICON_CONTAINER_CLASSES[type]}>
                   <i className={iconClass} />
                 </div>
-                <div className={styles["toast-text-container"]}>
+                <div className={styles.toastTextContainer}>
                   <div>
                     <b>{type}</b>
                   </div>
                   <div>{msg}</div>
                 </div>
                 <div
-                  className={styles["toast-close"]}
+                  className={styles.toastClose}
                   data-toast={toast.id}
                   onClick={onCloseClick}
                 >

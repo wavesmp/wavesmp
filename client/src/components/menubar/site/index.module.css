@@ -1,17 +1,17 @@
-.menubar-site-logos {
+.menubarSiteLogos {
   display: flex;
   align-items: center;
   margin-top: 25px;
   margin-left: 45px;
 }
 
-.menubar-site-logo {
+.menubarSiteLogo {
   width: 102px;
   height: auto;
   fill: var(--title-color);
 }
 
-.menubar-site-logo-name {
+.menubarSiteLogoName {
   color: var(--title-color);
   font-weight: 800;
   font-style: italic;

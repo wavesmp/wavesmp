@@ -11,9 +11,9 @@ const SITE_PATH = "/";
 const MenuBar = memo(function MenuBar(): JSX.Element {
   return (
     <header>
-      <Link to={SITE_PATH} className={styles["menubar-site-logos"]}>
-        <LogoSvg className={styles["menubar-site-logo"]} />
-        <span className={styles["menubar-site-logo-name"]}>WAVES</span>
+      <Link to={SITE_PATH} className={styles.menubarSiteLogos}>
+        <LogoSvg className={styles.menubarSiteLogo} />
+        <span className={styles.menubarSiteLogoName}>WAVES</span>
       </Link>
       <GithubCorner />
     </header>

@@ -1,11 +1,11 @@
 declare const styles: {
   readonly trackplayer: string;
-  readonly "trackplayer-btn": string;
-  readonly "trackplayer-btn-active": string;
-  readonly "trackplayer-info-artist": string;
-  readonly "trackplayer-info-title": string;
-  readonly "trackplayer-left": string;
-  readonly "trackplayer-right": string;
+  readonly trackplayerBtn: string;
+  readonly trackplayerBtnActive: string;
+  readonly trackplayerInfoArtist: string;
+  readonly trackplayerInfoTitle: string;
+  readonly trackplayerLeft: string;
+  readonly trackplayerRight: string;
 };
 
 export = styles;

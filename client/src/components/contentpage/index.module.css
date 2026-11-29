@@ -1,4 +1,4 @@
-.contentpage-container {
+.contentpageContainer {
   top: var(--menubar-height);
   position: absolute;
   right: 0px;
@@ -7,11 +7,11 @@
   bottom: 0px;
 }
 
-.contentpage-container.contentpage-container-player-visible {
+.contentpageContainer.contentpageContainerPlayerVisible {
   top: calc(var(--menubar-height) + var(--trackslider-width));
 }
 
-.contentpage-panel {
+.contentpagePanel {
   margin: 16px 15px;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -23,25 +23,25 @@
   padding-bottom: 60px;
 }
 
-.contentpage-title {
+.contentpageTitle {
   border-bottom: 1px solid var(--separator-color);
 }
 
 @media only screen and (min-width: 768px) {
-  .contentpage-panel {
+  .contentpagePanel {
     margin: 16px 57px;
     padding-bottom: 0;
   }
 
-  .contentpage-container-narrow {
+  .contentpageContainerNarrow {
     left: calc(var(--sidebar-width) - 5px);
   }
 
-  .contentpage-container-wide {
+  .contentpageContainerWide {
     left: calc(var(--playlistbar-width) - 5px);
   }
 
-  .contentpage-container-transition {
+  .contentpageContainerTransition {
     transition:
       left var(--sidebar-enter-timeout) cubic-bezier(0.02, 0.01, 0.47, 1),
       top 0.8s cubic-bezier(0.02, 0.01, 0.47, 1);

@@ -44,22 +44,22 @@ const VolumeSlider = memo(function VolumeSlider({
     }
   }
 
-  let iconClass = `fa fa-lg fa-volume-up ${styles["settings-volume-icon"]}`;
+  let iconClass = `fa fa-lg fa-volume-up ${styles.settingsVolumeIcon}`;
   if (volume <= 0) {
-    iconClass = `fa fa-lg fa-volume-off ${styles["settings-volume-icon"]}`;
+    iconClass = `fa fa-lg fa-volume-off ${styles.settingsVolumeIcon}`;
   } else if (volume < 0.5) {
-    iconClass = `fa fa-lg fa-volume-down ${styles["settings-volume-icon"]}`;
+    iconClass = `fa fa-lg fa-volume-down ${styles.settingsVolumeIcon}`;
   }
 
   return (
-    <div className={styles["settings-slider-wrapper"]}>
+    <div className={styles.settingsSliderWrapper}>
       <i className={iconClass} onClick={onResetVolume} />
       <input
         type="range"
         min="0.0"
         max="1.0"
         step="0.001"
-        className={styles["settings-volume-slider"]}
+        className={styles.settingsVolumeSlider}
         value={volume}
         onChange={onVolumeInputChange}
       />
