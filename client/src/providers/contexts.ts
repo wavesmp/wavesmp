@@ -4,10 +4,10 @@
  */
 import { createContext } from "react";
 
-import { rootReducer } from "src/reducer";
-import type { State } from "src/types/stateTypes";
+import { rootReducer } from "src/reducer/index.ts";
+import type { State } from "src/types/stateTypes.ts";
 
-import type { BoundActions } from "src/providers/dispatcher";
+import type { BoundActions } from "src/providers/dispatcher.ts";
 
 /* Defaults, for rendering outside the provider (e.g. tests) */
 const initialState: State = rootReducer(undefined, { type: "@@waves/INIT" });

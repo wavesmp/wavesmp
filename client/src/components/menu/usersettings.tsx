@@ -2,8 +2,8 @@ import type { JSX } from "react";
 import { memo } from "react";
 import { Link, useNavigate } from "react-router";
 
-import { routes } from "src/constants";
-import { useAccount, useActions } from "src/providers/hooks";
+import { routes } from "src/constants/index.ts";
+import { useAccount, useActions } from "src/providers/hooks.ts";
 
 const UserSettings = memo(function UserSettings(): JSX.Element {
   const navigate = useNavigate();

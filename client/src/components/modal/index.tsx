@@ -1,19 +1,19 @@
 import type { ComponentType, JSX } from "react";
 import { memo } from "react";
 
-import { modalTypes } from "src/constants";
+import { modalTypes } from "src/constants/index.ts";
 import type {
   ModalProps,
   Modal as ModalState,
   ModalType,
-} from "src/types/stateTypes";
+} from "src/types/stateTypes.ts";
 
-import { PlaylistClear } from "src/components/modal/playlistClear";
-import { PlaylistCreate } from "src/components/modal/playlistCreate";
-import { PlaylistSave } from "src/components/modal/playlistSave";
-import { PlaylistSettings } from "src/components/modal/playlistSettings";
-import { TracksDelete } from "src/components/modal/tracksDelete";
-import { TracksUpload } from "src/components/modal/tracksUpload";
+import { PlaylistClear } from "src/components/modal/playlistClear.tsx";
+import { PlaylistCreate } from "src/components/modal/playlistCreate.tsx";
+import { PlaylistSave } from "src/components/modal/playlistSave.tsx";
+import { PlaylistSettings } from "src/components/modal/playlistSettings.tsx";
+import { TracksDelete } from "src/components/modal/tracksDelete.tsx";
+import { TracksUpload } from "src/components/modal/tracksUpload.tsx";
 
 import "src/components/modal/index.css";
 

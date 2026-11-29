@@ -8,8 +8,8 @@ import type {
   GetState,
   ReducerAction,
   Thunk,
-} from "src/types/actionTypes";
-import type { State } from "src/types/stateTypes";
+} from "src/types/actionTypes.ts";
+import type { State } from "src/types/stateTypes.ts";
 
 /* Applies action to state, and asserts the reducer returned a new state */
 function assertNewState<P, R>(

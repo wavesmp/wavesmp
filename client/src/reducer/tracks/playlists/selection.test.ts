@@ -1,12 +1,12 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import type { Playlist } from "src/types/playlistTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { Playlist } from "src/types/playlistTypes.ts";
 
-import { assertNewState } from "src/testUtil";
-import { TEST_PLAYLIST_NAME1 as playlistName } from "src/testUtil/testData";
+import { assertNewState } from "src/testUtil/index.ts";
+import { TEST_PLAYLIST_NAME1 as playlistName } from "src/testUtil/testData.ts";
 
-import { reducerSelection as selection } from "src/reducer/tracks/playlists/selection";
+import { reducerSelection as selection } from "src/reducer/tracks/playlists/selection.ts";
 
 describe("#selection()", () => {
   let state = {

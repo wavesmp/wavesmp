@@ -1,7 +1,7 @@
 import ObjectID from "bson-objectid";
 import { parseBlob } from "music-metadata";
 
-import type { Track } from "src/types/trackTypes";
+import type { Track } from "src/types/trackTypes.ts";
 
 /* An upload, before missing tags are filled in */
 type RawUpload = Omit<Track, "title" | "artist" | "album" | "genre"> & {

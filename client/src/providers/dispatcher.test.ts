@@ -6,10 +6,13 @@ import type {
   Reducer,
   ReducerAction,
   WavesAction,
-} from "src/types/actionTypes";
-import type { State } from "src/types/stateTypes";
+} from "src/types/actionTypes.ts";
+import type { State } from "src/types/stateTypes.ts";
 
-import { bindActionCreators, createDispatcher } from "src/providers/dispatcher";
+import {
+  bindActionCreators,
+  createDispatcher,
+} from "src/providers/dispatcher.ts";
 
 /* The dispatcher only depends on the reducer's semantics, so test it with a
  * counter. The casts adapt it to the app's state and action types */

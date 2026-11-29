@@ -1,10 +1,10 @@
-import type { actionTypes } from "src/actionTypes";
-import type { Auth } from "src/auth";
-import type { LocalState } from "src/localState";
-import type { Player } from "src/player";
-import type { WavesSocket } from "src/socket";
+import type { actionTypes } from "src/actionTypes/index.ts";
+import type { Auth } from "src/auth/index.ts";
+import type { LocalState } from "src/localState/index.ts";
+import type { Player } from "src/player/index.ts";
+import type { WavesSocket } from "src/socket/index.ts";
 
-import type { Selection, ServerPlaylist } from "src/types/playlistTypes";
+import type { Selection, ServerPlaylist } from "src/types/playlistTypes.ts";
 import type {
   AccountSettings,
   Layout,
@@ -13,8 +13,8 @@ import type {
   State,
   Toast,
   User,
-} from "src/types/stateTypes";
-import type { Library, NormalizedTrack, Track } from "src/types/trackTypes";
+} from "src/types/stateTypes.ts";
+import type { Library, NormalizedTrack, Track } from "src/types/trackTypes.ts";
 
 type ActionTypes = typeof actionTypes;
 

@@ -2,9 +2,9 @@ import type { ChangeEvent, JSX } from "react";
 import { memo } from "react";
 import { useNavigate } from "react-router";
 
-import type { BoundActions } from "src/providers/dispatcher";
+import type { BoundActions } from "src/providers/dispatcher.ts";
 
-import type { Column } from "src/components/table/tableTypes";
+import type { Column } from "src/components/table/tableTypes.ts";
 
 interface SelectSettingsProps {
   actions: BoundActions;

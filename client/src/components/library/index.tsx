@@ -2,20 +2,20 @@ import type { JSX } from "react";
 import { memo, useCallback } from "react";
 import { Link, useLocation } from "react-router";
 
-import { LIBRARY_NAME as playlistName, routes } from "src/constants";
+import { LIBRARY_NAME as playlistName, routes } from "src/constants/index.ts";
 import {
   useActions,
   useLayout,
   useMenubar,
   useSelectorState,
   useSidebar,
-} from "src/providers/hooks";
-import { getDefaultPlaylistSearch } from "src/selectors";
+} from "src/providers/hooks.ts";
+import { getDefaultPlaylistSearch } from "src/selectors/index.ts";
 
-import { libraryColumns } from "src/components/table/columns";
-import type { OnItemEdit } from "src/components/table/tableTypes";
-import { TablePage } from "src/components/tablepage";
-import { selectPageProps } from "src/components/tablepage/pageProps";
+import { libraryColumns } from "src/components/table/columns.ts";
+import type { OnItemEdit } from "src/components/table/tableTypes.ts";
+import { TablePage } from "src/components/tablepage/index.tsx";
+import { selectPageProps } from "src/components/tablepage/pageProps.ts";
 
 const NO_DATA_MSG = "Empty playlist. Go ahead and add some tracks!";
 

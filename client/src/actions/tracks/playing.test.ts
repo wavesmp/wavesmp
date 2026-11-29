@@ -1,11 +1,11 @@
 import * as sinon from "sinon";
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import { Player } from "src/player";
-import { callThunk } from "src/testUtil";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { Player } from "src/player/index.ts";
+import { callThunk } from "src/testUtil/index.ts";
 
-import * as actions from "src/actions/tracks/playing";
+import * as actions from "src/actions/tracks/playing.ts";
 
 describe("#playing()", () => {
   it("#pause()", () => {

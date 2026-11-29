@@ -64,6 +64,11 @@ export default defineConfig([
       /* Allow vite-plugin-svgr imports e.g. "./logo.svg?react" */
       "import/no-unresolved": ["error", { ignore: ["\\?react$"] }],
       "import/exports-last": "error",
+      "import/extensions": [
+        "error",
+        "ignorePackages",
+        { checkTypeImports: true },
+      ],
       "object-shorthand": "error",
       "@typescript-eslint/no-restricted-imports": [
         "error",

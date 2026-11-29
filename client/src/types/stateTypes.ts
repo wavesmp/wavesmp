@@ -1,7 +1,11 @@
-import type { menuTypes, modalTypes, toastTypes } from "src/constants";
+import type { menuTypes, modalTypes, toastTypes } from "src/constants/index.ts";
 
-import type { Playlists } from "src/types/playlistTypes";
-import type { Libraries, NormalizedTrack, Track } from "src/types/trackTypes";
+import type { Playlists } from "src/types/playlistTypes.ts";
+import type {
+  Libraries,
+  NormalizedTrack,
+  Track,
+} from "src/types/trackTypes.ts";
 
 /*
  * A signed in user.

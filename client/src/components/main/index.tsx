@@ -7,7 +7,7 @@ import {
   MODAL_DATA_VALUE,
   routes,
   TOGGLE_DATA_KEY,
-} from "src/constants";
+} from "src/constants/index.ts";
 import {
   useActions,
   useErr,
@@ -18,22 +18,25 @@ import {
   useSelectorState,
   useSidebar,
   useToasts,
-} from "src/providers/hooks";
-import { getPlaylistSearch, getPlaylistSelectors } from "src/selectors";
-import type { Selection } from "src/types/playlistTypes";
-import { filterSelection, getPlaylistNameFromRoute } from "src/utils";
+} from "src/providers/hooks.ts";
+import {
+  getPlaylistSearch,
+  getPlaylistSelectors,
+} from "src/selectors/index.ts";
+import type { Selection } from "src/types/playlistTypes.ts";
+import { filterSelection, getPlaylistNameFromRoute } from "src/utils/index.ts";
 
-import { Boundary } from "src/components/boundary";
-import { Library } from "src/components/library";
-import { Menu } from "src/components/menu";
-import { MenuBar } from "src/components/menubar/main";
-import { Modal } from "src/components/modal";
-import { NowPlaying } from "src/components/nowplaying";
-import { Playlist } from "src/components/playlist";
-import { Settings } from "src/components/settings";
-import { SideBar } from "src/components/sidebar";
-import { Toasts } from "src/components/toasts";
-import { Upload } from "src/components/upload";
+import { Boundary } from "src/components/boundary/index.tsx";
+import { Library } from "src/components/library/index.tsx";
+import { Menu } from "src/components/menu/index.tsx";
+import { MenuBar } from "src/components/menubar/main/index.tsx";
+import { Modal } from "src/components/modal/index.tsx";
+import { NowPlaying } from "src/components/nowplaying/index.tsx";
+import { Playlist } from "src/components/playlist/index.tsx";
+import { Settings } from "src/components/settings/index.tsx";
+import { SideBar } from "src/components/sidebar/index.tsx";
+import { Toasts } from "src/components/toasts/index.tsx";
+import { Upload } from "src/components/upload/index.tsx";
 
 /* Whether node or an ancestor element has the attribute key set to val */
 function ancestorHasAttribute(

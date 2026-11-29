@@ -1,22 +1,22 @@
 import type { DragEvent, JSX, MouseEvent, TouchEvent } from "react";
 import { memo, useCallback, useRef, useState } from "react";
 
-import * as constants from "src/constants";
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Selection } from "src/types/playlistTypes";
-import type { Layout } from "src/types/stateTypes";
-import type { NormalizedTrack } from "src/types/trackTypes";
-import { filterSelection } from "src/utils";
+import * as constants from "src/constants/index.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Selection } from "src/types/playlistTypes.ts";
+import type { Layout } from "src/types/stateTypes.ts";
+import type { NormalizedTrack } from "src/types/trackTypes.ts";
+import { filterSelection } from "src/utils/index.ts";
 
 import "src/components/table/index.css";
 
-import { Column } from "src/components/table/column";
-import { getDragCanvas } from "src/components/table/dragbox";
-import { PaginationButtons } from "src/components/table/paginationButtons";
+import { Column } from "src/components/table/column.tsx";
+import { getDragCanvas } from "src/components/table/dragbox.ts";
+import { PaginationButtons } from "src/components/table/paginationButtons.tsx";
 import type {
   Column as ColumnDef,
   OnItemEdit,
-} from "src/components/table/tableTypes";
+} from "src/components/table/tableTypes.ts";
 
 const CONTEXT_MENU_BUTTON = 2;
 const DOUBLE_CLICK_THRESHOLD = 500;

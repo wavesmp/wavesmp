@@ -1,7 +1,7 @@
 import type { JSX, ReactNode } from "react";
 import { memo } from "react";
 
-import { useLayout, usePlaying, useSidebar } from "src/providers/hooks";
+import { useLayout, usePlaying, useSidebar } from "src/providers/hooks.ts";
 
 import "src/components/contentpage/index.css";
 

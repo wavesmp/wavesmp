@@ -1,6 +1,6 @@
-import { actionTypes } from "src/actionTypes";
-import { removeSelection } from "src/selectors";
-import type { Thunk } from "src/types/actionTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { removeSelection } from "src/selectors/index.ts";
+import type { Thunk } from "src/types/actionTypes.ts";
 
 function tracksRemove(playlistName: string): Thunk<Promise<void>> {
   return async (dispatch, getState, { player, ws }) => {

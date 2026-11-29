@@ -2,14 +2,14 @@ import type { JSX } from "react";
 import { memo, useState } from "react";
 import { useLocation } from "react-router";
 
-import { UPLOADS_NAME as playlistName } from "src/constants";
-import { useActions, useSelectorState } from "src/providers/hooks";
-import { getOrCreatePlaylistSelectors } from "src/selectors";
-import type { NormalizedTrack } from "src/types/trackTypes";
+import { UPLOADS_NAME as playlistName } from "src/constants/index.ts";
+import { useActions, useSelectorState } from "src/providers/hooks.ts";
+import { getOrCreatePlaylistSelectors } from "src/selectors/index.ts";
+import type { NormalizedTrack } from "src/types/trackTypes.ts";
 
-import { Modal } from "src/components/modal/util";
-import { uploadColumns } from "src/components/table/columns";
-import type { Column } from "src/components/table/tableTypes";
+import { Modal } from "src/components/modal/util.tsx";
+import { uploadColumns } from "src/components/table/columns.ts";
+import type { Column } from "src/components/table/tableTypes.ts";
 
 const TracksUpload = memo(function TracksUpload(): JSX.Element {
   const location = useLocation();

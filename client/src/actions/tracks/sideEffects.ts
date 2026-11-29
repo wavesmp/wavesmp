@@ -1,7 +1,7 @@
-import { LIBRARY_NAME } from "src/constants";
-import type { Thunk } from "src/types/actionTypes";
+import { LIBRARY_NAME } from "src/constants/index.ts";
+import type { Thunk } from "src/types/actionTypes.ts";
 
-import { toastErr, toastSuccess } from "src/actions/toasts";
+import { toastErr, toastSuccess } from "src/actions/toasts.ts";
 
 function download(id: string): Thunk<Promise<void>> {
   return async (dispatch, getState, { player }) => {

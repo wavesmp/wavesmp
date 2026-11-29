@@ -1,15 +1,15 @@
-import type { S3Opts } from "src/config/configTypes";
-import type { Track, TrackSource } from "src/types/trackTypes";
+import type { S3Opts } from "src/config/configTypes.ts";
+import type { Track, TrackSource } from "src/types/trackTypes.ts";
 
-import { FilePlayer } from "src/player/file";
+import { FilePlayer } from "src/player/file/index.ts";
 import type {
   DeleteResult,
   MediaListener,
   OnToastErr,
   OnUploadProgress,
   SourcePlayer,
-} from "src/player/playerTypes";
-import { S3Player } from "src/player/s3";
+} from "src/player/playerTypes.ts";
+import { S3Player } from "src/player/s3/index.ts";
 
 /* The sources to play from, and the default source for uploads */
 interface PlayerOpts {

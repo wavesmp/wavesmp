@@ -1,8 +1,8 @@
 import { assert, describe, it } from "vitest";
 
-import type { Playlist, Selection } from "src/types/playlistTypes";
+import type { Playlist, Selection } from "src/types/playlistTypes.ts";
 
-import { reorder } from "src/actions/tracks/playlists/reorder";
+import { reorder } from "src/actions/tracks/playlists/reorder.ts";
 
 const tracks = [...Array(10).keys()];
 

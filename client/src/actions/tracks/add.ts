@@ -1,6 +1,6 @@
-import { actionTypes } from "src/actionTypes";
-import type { Thunk } from "src/types/actionTypes";
-import type { Library, ServerTrack, Track } from "src/types/trackTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { Thunk } from "src/types/actionTypes.ts";
+import type { Library, ServerTrack, Track } from "src/types/trackTypes.ts";
 
 function tracksAdd(
   update: readonly (ServerTrack | Track)[],

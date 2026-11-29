@@ -7,9 +7,9 @@ import {
   UPLOADS_NAME,
   menuTypes,
   modalTypes,
-} from "src/constants";
-import { useActions, usePlaying } from "src/providers/hooks";
-import type { MenuProps } from "src/types/stateTypes";
+} from "src/constants/index.ts";
+import { useActions, usePlaying } from "src/providers/hooks.ts";
+import type { MenuProps } from "src/types/stateTypes.ts";
 
 import "src/components/menu/track/index.css";
 
@@ -22,7 +22,7 @@ import {
   PlayResume,
   PlaylistAdd,
   PlaylistRemove,
-} from "src/components/menu/track/items";
+} from "src/components/menu/track/items.tsx";
 
 /* The menu for the selected tracks of a playlist */
 const Track = memo(function Track(props: MenuProps): JSX.Element {

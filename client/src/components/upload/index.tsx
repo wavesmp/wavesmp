@@ -2,17 +2,24 @@ import type { ChangeEvent, DragEvent, JSX } from "react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
-import { modalTypes, UPLOADS_NAME as playlistName } from "src/constants";
-import { useActions, useLayout, useSelectorState } from "src/providers/hooks";
-import type { PlaylistProps } from "src/selectors";
-import { getOrCreatePlaylistSelectors } from "src/selectors";
-import type { Track } from "src/types/trackTypes";
+import {
+  modalTypes,
+  UPLOADS_NAME as playlistName,
+} from "src/constants/index.ts";
+import {
+  useActions,
+  useLayout,
+  useSelectorState,
+} from "src/providers/hooks.ts";
+import type { PlaylistProps } from "src/selectors/index.ts";
+import { getOrCreatePlaylistSelectors } from "src/selectors/index.ts";
+import type { Track } from "src/types/trackTypes.ts";
 
-import { ContentPage } from "src/components/contentpage";
-import { Table } from "src/components/table";
-import { uploadColumns } from "src/components/table/columns";
-import type { Column, OnItemEdit } from "src/components/table/tableTypes";
-import { processTrack } from "src/components/upload/processTrack";
+import { ContentPage } from "src/components/contentpage/index.tsx";
+import { uploadColumns } from "src/components/table/columns.ts";
+import { Table } from "src/components/table/index.tsx";
+import type { Column, OnItemEdit } from "src/components/table/tableTypes.ts";
+import { processTrack } from "src/components/upload/processTrack.ts";
 
 // import defaultTrackLogoUrl from 'src/components/upload/default-track-image.png'
 

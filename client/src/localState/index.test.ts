@@ -1,9 +1,9 @@
 import { LocalStorage } from "node-localstorage";
 import { assert, describe, it } from "vitest";
 
-import { LocalState } from "src/localState/index";
-import { CONFIG_KEY } from "src/localState/storageInit";
-import { deleteLocation } from "src/testUtil";
+import { LocalState } from "src/localState/index.ts";
+import { CONFIG_KEY } from "src/localState/storageInit.ts";
+import { deleteLocation } from "src/testUtil/index.ts";
 
 const LOCAL_STORAGE_PATH = "./wavesmp-localstorage-cache";
 

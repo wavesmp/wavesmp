@@ -1,4 +1,4 @@
-import type { GoogleAuthOpts } from "src/config/configTypes";
+import type { GoogleAuthOpts } from "src/config/configTypes.ts";
 
 /* ID tokens last an hour. Re-prompt a little before that */
 const TOKEN_LIFETIME_MS = 55 * 60 * 1000;

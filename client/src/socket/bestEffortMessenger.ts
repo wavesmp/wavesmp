@@ -1,4 +1,4 @@
-import type { SocketMessage } from "src/socket/messageTypes";
+import type { SocketMessage } from "src/socket/messageTypes.ts";
 
 class BestEffortMessenger {
   /* Keep best effort messages until connection is stable */

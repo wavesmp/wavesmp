@@ -1,20 +1,20 @@
 import { assert, describe, it } from "vitest";
 
-import { LIBRARY_NAME, NOW_PLAYING_NAME } from "src/constants";
-import { asState, newTrackId } from "src/testUtil";
+import { LIBRARY_NAME, NOW_PLAYING_NAME } from "src/constants/index.ts";
+import { asState, newTrackId } from "src/testUtil/index.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
   TEST_PLAYLIST_NAME1 as testPlaylistName,
   TEST_SEARCH as testSearch,
-} from "src/testUtil/testData";
-import type { SelectorState } from "src/types/stateTypes";
+} from "src/testUtil/testData.ts";
+import type { SelectorState } from "src/types/stateTypes.ts";
 
 import {
   getDefaultPlaylistSearch,
   getLibraryPlaylistSearch,
   getOrCreatePlaylistSelectors,
-} from "src/selectors/index";
+} from "src/selectors/index.ts";
 
 const ORDER_QUERY_KEY = "order";
 const SEARCH_QUERY_KEY = "search";

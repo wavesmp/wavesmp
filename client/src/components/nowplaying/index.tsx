@@ -7,20 +7,20 @@ import {
   modalTypes,
   NOW_PLAYING_NAME as playlistName,
   routes,
-} from "src/constants";
+} from "src/constants/index.ts";
 import {
   useActions,
   useLayout,
   useMenubar,
   useSelectorState,
   useSidebar,
-} from "src/providers/hooks";
-import { getLibraryPlaylistSearch } from "src/selectors";
+} from "src/providers/hooks.ts";
+import { getLibraryPlaylistSearch } from "src/selectors/index.ts";
 
-import { playlistColumns } from "src/components/table/columns";
-import type { OnItemEdit } from "src/components/table/tableTypes";
-import { TablePage } from "src/components/tablepage";
-import { selectPageProps } from "src/components/tablepage/pageProps";
+import { playlistColumns } from "src/components/table/columns.ts";
+import type { OnItemEdit } from "src/components/table/tableTypes.ts";
+import { TablePage } from "src/components/tablepage/index.tsx";
+import { selectPageProps } from "src/components/tablepage/pageProps.ts";
 
 const NO_DATA_MSG = "Empty playlist. Go ahead and add some tracks!";
 

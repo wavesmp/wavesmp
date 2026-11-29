@@ -1,16 +1,16 @@
-import { actionTypes } from "src/actionTypes";
-import { NOW_PLAYING_NAME } from "src/constants";
-import { getOrCreatePlaylistSelectors } from "src/selectors";
-import type { Dispatch, GetState, Thunk } from "src/types/actionTypes";
-import type { Playlist } from "src/types/playlistTypes";
-import type { Library, NormalizedTrack } from "src/types/trackTypes";
-import { normalizeTrack, shouldAddToDefaultPlaylist } from "src/utils";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { NOW_PLAYING_NAME } from "src/constants/index.ts";
+import { getOrCreatePlaylistSelectors } from "src/selectors/index.ts";
+import type { Dispatch, GetState, Thunk } from "src/types/actionTypes.ts";
+import type { Playlist } from "src/types/playlistTypes.ts";
+import type { Library, NormalizedTrack } from "src/types/trackTypes.ts";
+import { normalizeTrack, shouldAddToDefaultPlaylist } from "src/utils/index.ts";
 
-import type { Player } from "src/player";
-import type { WavesSocket } from "src/socket";
+import type { Player } from "src/player/index.ts";
+import type { WavesSocket } from "src/socket/index.ts";
 
-import { toastErr } from "src/actions/toasts";
-import { getLibNameForPlaylistName } from "src/actions/tracks/util";
+import { toastErr } from "src/actions/toasts.ts";
+import { getLibNameForPlaylistName } from "src/actions/tracks/util.ts";
 
 function trackNext(
   URLSearchParams: typeof globalThis.URLSearchParams,

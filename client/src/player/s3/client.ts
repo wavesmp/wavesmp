@@ -1,5 +1,5 @@
-import type { S3Opts } from "src/config/configTypes";
-import type { Track } from "src/types/trackTypes";
+import type { S3Opts } from "src/config/configTypes.ts";
+import type { Track } from "src/types/trackTypes.ts";
 
 import {
   S3Client as AwsS3Client,
@@ -14,7 +14,7 @@ import type {
   DeleteErr,
   DeleteResult,
   OnUploadProgress,
-} from "src/player/playerTypes";
+} from "src/player/playerTypes.ts";
 
 const MAX_DELETE_KEYS = 1000;
 

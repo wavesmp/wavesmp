@@ -1,16 +1,19 @@
 import type { JSX } from "react";
 import { memo } from "react";
 
-import { CSSTransitionGroup } from "src/components/transitions";
-import { SIDEBAR_ENTER_TIMEOUT, SIDEBAR_LEAVE_TIMEOUT } from "src/constants";
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Playlists } from "src/types/playlistTypes";
-import type { Playing } from "src/types/stateTypes";
+import { CSSTransitionGroup } from "src/components/transitions/index.tsx";
+import {
+  SIDEBAR_ENTER_TIMEOUT,
+  SIDEBAR_LEAVE_TIMEOUT,
+} from "src/constants/index.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Playlists } from "src/types/playlistTypes.ts";
+import type { Playing } from "src/types/stateTypes.ts";
 
 import "src/components/sidebar/index.css";
 
-import { MainBar } from "src/components/sidebar/main";
-import { PlaylistBar } from "src/components/sidebar/playlist";
+import { MainBar } from "src/components/sidebar/main.tsx";
+import { PlaylistBar } from "src/components/sidebar/playlist.tsx";
 
 interface SideBarProps {
   actions: BoundActions;

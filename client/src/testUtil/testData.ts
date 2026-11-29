@@ -3,8 +3,8 @@
  * track sources) are not valid values of their types. The code under test
  * passes them through, so they are cast to the types
  */
-import type { Modal, Toast, User } from "src/types/stateTypes";
-import type { Track } from "src/types/trackTypes";
+import type { Modal, Toast, User } from "src/types/stateTypes.ts";
+import type { Track } from "src/types/trackTypes.ts";
 
 const TEST_MODAL1 = {
   type: "type1",

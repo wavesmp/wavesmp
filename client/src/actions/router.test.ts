@@ -1,21 +1,21 @@
 import * as sinon from "sinon";
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
 import {
   LIBRARY_NAME,
   NOW_PLAYING_NAME,
   UPLOADS_NAME,
   routes,
-} from "src/constants";
-import { callThunk, newTrackId } from "src/testUtil";
+} from "src/constants/index.ts";
+import { callThunk, newTrackId } from "src/testUtil/index.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
   TEST_PLAYLIST_NAME1 as testPlaylistName,
   TEST_SEARCH as testSearch,
-} from "src/testUtil/testData";
-import { getPlaylistNameFromRoute } from "src/utils";
+} from "src/testUtil/testData.ts";
+import { getPlaylistNameFromRoute } from "src/utils/index.ts";
 
 const track1 = { ...baseTrack1, id: newTrackId() };
 const track2 = { ...baseTrack2, id: newTrackId() };
@@ -28,7 +28,7 @@ const libraries = {
   [UPLOADS_NAME]: lib,
 };
 
-import * as actions from "src/actions/router";
+import * as actions from "src/actions/router.ts";
 
 describe("#router()", () => {
   it("Router change on unknown path", () => {

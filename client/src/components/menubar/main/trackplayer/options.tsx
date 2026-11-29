@@ -1,10 +1,10 @@
 import type { JSX, MouseEvent, Ref } from "react";
 import { memo } from "react";
 
-import { menuTypes } from "src/constants";
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Selection } from "src/types/playlistTypes";
-import type { MenuProps } from "src/types/stateTypes";
+import { menuTypes } from "src/constants/index.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Selection } from "src/types/playlistTypes.ts";
+import type { MenuProps } from "src/types/stateTypes.ts";
 
 interface TrackInfoProps {
   filteredSelection: Selection;

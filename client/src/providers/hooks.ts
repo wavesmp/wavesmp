@@ -4,7 +4,7 @@
  */
 import { useContext, useMemo } from "react";
 
-import type { Playlists } from "src/types/playlistTypes";
+import type { Playlists } from "src/types/playlistTypes.ts";
 import type {
   Account,
   Layout,
@@ -13,8 +13,8 @@ import type {
   Playing,
   SelectorState,
   Toast,
-} from "src/types/stateTypes";
-import type { Libraries } from "src/types/trackTypes";
+} from "src/types/stateTypes.ts";
+import type { Libraries } from "src/types/trackTypes.ts";
 
 import {
   AccountContext,
@@ -29,8 +29,8 @@ import {
   PlaylistsContext,
   SidebarContext,
   ToastsContext,
-} from "src/providers/contexts";
-import type { BoundActions } from "src/providers/dispatcher";
+} from "src/providers/contexts.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
 
 /* Action creators bound to dispatch. Stable across renders */
 function useActions(): BoundActions {

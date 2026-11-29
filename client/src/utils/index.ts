@@ -5,9 +5,9 @@ import {
   NOW_PLAYING_NAME,
   UPLOADS_NAME,
   routes,
-} from "src/constants";
-import type { Selection } from "src/types/playlistTypes";
-import type { NormalizedTrack, Track } from "src/types/trackTypes";
+} from "src/constants/index.ts";
+import type { Selection } from "src/types/playlistTypes.ts";
+import type { NormalizedTrack, Track } from "src/types/trackTypes.ts";
 
 function shouldAddToDefaultPlaylist(playlistName: string): boolean {
   return playlistName !== NOW_PLAYING_NAME && playlistName !== UPLOADS_NAME;

@@ -1,5 +1,5 @@
-import { UploadError } from "src/errors";
-import type { Track } from "src/types/trackTypes";
+import { UploadError } from "src/errors/index.ts";
+import type { Track } from "src/types/trackTypes.ts";
 
 import type {
   DeleteResult,
@@ -7,8 +7,8 @@ import type {
   OnToastErr,
   OnUploadProgress,
   SourcePlayer,
-} from "src/player/playerTypes";
-import { S3Client } from "src/player/s3/client";
+} from "src/player/playerTypes.ts";
+import { S3Client } from "src/player/s3/client.ts";
 
 const STREAM_ERROR_RETRIES = 1;
 

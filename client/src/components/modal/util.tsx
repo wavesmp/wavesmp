@@ -1,8 +1,8 @@
 import type { ChangeEvent, JSX, ReactNode } from "react";
 import { memo } from "react";
 
-import { MODAL_DATA_VALUE } from "src/constants";
-import type { BoundActions } from "src/providers/dispatcher";
+import { MODAL_DATA_VALUE } from "src/constants/index.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
 
 /* Returns whether to close the modal */
 type ModalHandler = () => boolean | Promise<boolean>;

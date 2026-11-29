@@ -1,9 +1,9 @@
-import { actionTypes } from "src/actionTypes";
-import type { Auth } from "src/auth";
-import type { Player } from "src/player";
-import type { WavesSocket } from "src/socket";
-import type { Dispatch, Thunk, WavesAction } from "src/types/actionTypes";
-import type { AccountSettings } from "src/types/stateTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { Auth } from "src/auth/index.ts";
+import type { Player } from "src/player/index.ts";
+import type { WavesSocket } from "src/socket/index.ts";
+import type { Dispatch, Thunk, WavesAction } from "src/types/actionTypes.ts";
+import type { AccountSettings } from "src/types/stateTypes.ts";
 
 function accountSetFetchingUser(
   fetchingUser: boolean,

@@ -2,9 +2,9 @@ import type { JSX, Ref } from "react";
 import { memo } from "react";
 import { Link } from "react-router";
 
-import * as constants from "src/constants";
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Playlist, Playlists } from "src/types/playlistTypes";
+import * as constants from "src/constants/index.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Playlist, Playlists } from "src/types/playlistTypes.ts";
 
 interface MainBarProps {
   ref?: Ref<HTMLDivElement>;

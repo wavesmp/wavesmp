@@ -1,6 +1,6 @@
-import type { GoogleAuthOpts } from "src/config/configTypes";
+import type { GoogleAuthOpts } from "src/config/configTypes.ts";
 
-import { Google } from "src/auth/google";
+import { Google } from "src/auth/google/index.ts";
 
 /* Identity providers and their options */
 interface AuthOpts {

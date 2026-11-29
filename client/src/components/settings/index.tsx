@@ -1,19 +1,19 @@
 import type { JSX } from "react";
 import { memo } from "react";
 
-import { LIBRARY_NAME } from "src/constants";
-import { useActions, useSelectorState } from "src/providers/hooks";
+import { LIBRARY_NAME } from "src/constants/index.ts";
+import { useActions, useSelectorState } from "src/providers/hooks.ts";
 import {
   getLibraryPlaylistSearch,
   getOrCreatePlaylistSelectors,
-} from "src/selectors";
+} from "src/selectors/index.ts";
 
-import { ContentPage } from "src/components/contentpage";
-import { ColumnSettings } from "src/components/settings/columnsettings";
-import { SelectSettings } from "src/components/settings/selectsettings";
-import { VolumeSlider } from "src/components/settings/volumeslider";
-import { libraryColumns } from "src/components/table/columns";
-import type { Column } from "src/components/table/tableTypes";
+import { ContentPage } from "src/components/contentpage/index.tsx";
+import { ColumnSettings } from "src/components/settings/columnsettings.tsx";
+import { SelectSettings } from "src/components/settings/selectsettings.tsx";
+import { VolumeSlider } from "src/components/settings/volumeslider.tsx";
+import { libraryColumns } from "src/components/table/columns.ts";
+import type { Column } from "src/components/table/tableTypes.ts";
 
 import "src/components/settings/index.css";
 
