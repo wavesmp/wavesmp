@@ -1,11 +1,11 @@
 import * as sinon from "sinon";
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import { callThunk } from "src/testUtil";
-import { TEST_TOAST1 as toast1 } from "src/testUtil/testData";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { callThunk } from "src/testUtil/index.ts";
+import { TEST_TOAST1 as toast1 } from "src/testUtil/testData.ts";
 
-import * as actions from "src/actions/toasts";
+import * as actions from "src/actions/toasts.ts";
 
 describe("#toasts()", () => {
   it("toastAdd", async () => {

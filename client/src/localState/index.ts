@@ -1,4 +1,4 @@
-import { storageInit } from "src/localState/storageInit";
+import { storageInit } from "src/localState/storageInit.ts";
 
 const CONFIG_KEY = "config";
 

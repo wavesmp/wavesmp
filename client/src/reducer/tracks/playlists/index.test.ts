@@ -1,24 +1,28 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import { LIBRARY_NAME, NOW_PLAYING_NAME, UPLOADS_NAME } from "src/constants";
-import type { Playlists } from "src/types/playlistTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import {
+  LIBRARY_NAME,
+  NOW_PLAYING_NAME,
+  UPLOADS_NAME,
+} from "src/constants/index.ts";
+import type { Playlists } from "src/types/playlistTypes.ts";
 
 import {
   asAction,
   assertNewState,
   newTrackId,
   UNKNOWN_ACTION,
-} from "src/testUtil";
+} from "src/testUtil/index.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
   TEST_PLAYLIST_NAME1 as playlistName1,
   TEST_PLAYLIST_NAME2 as playlistName2,
   TEST_SEARCH as testSearch,
-} from "src/testUtil/testData";
+} from "src/testUtil/testData.ts";
 
-import { reducerPlaylists as playlists } from "src/reducer/tracks/playlists/index";
+import { reducerPlaylists as playlists } from "src/reducer/tracks/playlists/index.ts";
 
 const track1 = { ...baseTrack1, id: newTrackId() };
 const track2 = { ...baseTrack2, id: newTrackId() };

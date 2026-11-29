@@ -1,18 +1,18 @@
 import type { JSX, MouseEvent } from "react";
 import { memo, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { CSSTransitionGroup } from "src/components/transitions";
+import { CSSTransitionGroup } from "src/components/transitions/index.tsx";
 
-import { menuTypes, routes } from "src/constants";
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Selection } from "src/types/playlistTypes";
-import type { Layout, Playing } from "src/types/stateTypes";
+import { menuTypes, routes } from "src/constants/index.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Selection } from "src/types/playlistTypes.ts";
+import type { Layout, Playing } from "src/types/stateTypes.ts";
 
 import "src/components/menubar/main/index.css";
 
 import LogoSvg from "src/components/menubar/common/logo-wide.svg?react";
-import { TrackPlayer } from "src/components/menubar/main/trackplayer";
-import { TrackSlider } from "src/components/menubar/main/trackslider";
+import { TrackPlayer } from "src/components/menubar/main/trackplayer/index.tsx";
+import { TrackSlider } from "src/components/menubar/main/trackslider.tsx";
 
 interface MenuBarProps {
   actions: BoundActions;

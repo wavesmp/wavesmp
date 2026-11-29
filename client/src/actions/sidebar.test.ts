@@ -1,8 +1,8 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
 
-import * as actions from "src/actions/sidebar";
+import * as actions from "src/actions/sidebar.ts";
 
 describe("#sidebar()", () => {
   it("#sidebarSet()", () => {

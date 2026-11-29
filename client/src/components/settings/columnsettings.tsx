@@ -1,8 +1,8 @@
 import type { JSX, MouseEvent } from "react";
 import { memo } from "react";
 
-import { ALL_COLUMNS } from "src/constants";
-import type { BoundActions } from "src/providers/dispatcher";
+import { ALL_COLUMNS } from "src/constants/index.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
 
 const COLUMN_NAME_ATTR = "data-columnname";
 

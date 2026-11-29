@@ -1,11 +1,11 @@
 import type { ChangeEvent, JSX } from "react";
 import { memo, useState } from "react";
 
-import { useActions, useSelectorState } from "src/providers/hooks";
-import { getFilteredSelection } from "src/selectors";
-import type { ModalProps } from "src/types/stateTypes";
+import { useActions, useSelectorState } from "src/providers/hooks.ts";
+import { getFilteredSelection } from "src/selectors/index.ts";
+import type { ModalProps } from "src/types/stateTypes.ts";
 
-import { ModalInput } from "src/components/modal/util";
+import { ModalInput } from "src/components/modal/util.tsx";
 
 const PlaylistCreate = memo(function PlaylistCreate({
   playlistSrc,

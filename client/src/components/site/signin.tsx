@@ -2,9 +2,9 @@ import type { JSX } from "react";
 import { memo, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import type { BoundActions } from "src/providers/dispatcher";
+import type { BoundActions } from "src/providers/dispatcher.ts";
 
-import { getFrom } from "src/components/routes/routeState";
+import { getFrom } from "src/components/routes/routeState.ts";
 
 // import { UserInput } from "src/components/site/userInput";
 

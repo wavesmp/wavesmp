@@ -1,8 +1,8 @@
-import { actionTypes } from "src/actionTypes";
-import type { MediaListener } from "src/player/playerTypes";
-import type { Thunk, WavesAction } from "src/types/actionTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { MediaListener } from "src/player/playerTypes.ts";
+import type { Thunk, WavesAction } from "src/types/actionTypes.ts";
 
-import { toastErr } from "src/actions/toasts";
+import { toastErr } from "src/actions/toasts.ts";
 
 function pause(): Thunk<void> {
   return (dispatch, _getState, { player }) => {

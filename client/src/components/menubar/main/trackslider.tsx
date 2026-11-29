@@ -1,8 +1,8 @@
 import type { ChangeEvent, JSX, Ref, SyntheticEvent } from "react";
 import { memo, useEffect, useState } from "react";
 
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Track } from "src/types/trackTypes";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Track } from "src/types/trackTypes.ts";
 
 import "src/components/menubar/main/trackslider.css";
 

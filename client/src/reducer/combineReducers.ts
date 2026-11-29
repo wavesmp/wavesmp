@@ -1,4 +1,4 @@
-import type { Reducer, ReducerAction } from "src/types/actionTypes";
+import type { Reducer, ReducerAction } from "src/types/actionTypes.ts";
 
 /*
  * Combine slice reducers into one reducer, like Redux's combineReducers.

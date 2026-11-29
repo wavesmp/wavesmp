@@ -1,10 +1,10 @@
 import type { JSX } from "react";
 import { memo } from "react";
 
-import { NOW_PLAYING_NAME } from "src/constants";
-import { useActions } from "src/providers/hooks";
+import { NOW_PLAYING_NAME } from "src/constants/index.ts";
+import { useActions } from "src/providers/hooks.ts";
 
-import { Modal } from "src/components/modal/util";
+import { Modal } from "src/components/modal/util.tsx";
 
 const TITLE = "Clear Playlist";
 const DELETE_TITLE = "Clear";

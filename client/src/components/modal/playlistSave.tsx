@@ -1,11 +1,11 @@
 import type { ChangeEvent, JSX } from "react";
 import { memo, useState } from "react";
 
-import { NOW_PLAYING_NAME } from "src/constants";
-import { isPlaylistNameValid } from "src/playlistName";
-import { useActions } from "src/providers/hooks";
+import { NOW_PLAYING_NAME } from "src/constants/index.ts";
+import { isPlaylistNameValid } from "src/playlistName.ts";
+import { useActions } from "src/providers/hooks.ts";
 
-import { ModalInput } from "src/components/modal/util";
+import { ModalInput } from "src/components/modal/util.tsx";
 
 const TITLE = "Save Playlist";
 const ACTION = "Save";

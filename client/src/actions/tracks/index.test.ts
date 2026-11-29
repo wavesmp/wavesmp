@@ -1,20 +1,24 @@
 import * as sinon from "sinon";
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import { LIBRARY_NAME, NOW_PLAYING_NAME, UPLOADS_NAME } from "src/constants";
-import { Player } from "src/player";
-import { WavesSocket } from "src/socket";
-import { callThunk } from "src/testUtil";
+import { actionTypes } from "src/actionTypes/index.ts";
+import {
+  LIBRARY_NAME,
+  NOW_PLAYING_NAME,
+  UPLOADS_NAME,
+} from "src/constants/index.ts";
+import { Player } from "src/player/index.ts";
+import { WavesSocket } from "src/socket/index.ts";
+import { callThunk } from "src/testUtil/index.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
   TEST_PLAYLIST_NAME1 as testPlaylistName1,
   TEST_PLAYLIST_NAME2 as testPlaylistName2,
-} from "src/testUtil/testData";
-import { normalizeTrack } from "src/utils";
+} from "src/testUtil/testData.ts";
+import { normalizeTrack } from "src/utils/index.ts";
 
-import * as actions from "src/actions/tracks/index";
+import * as actions from "src/actions/tracks/index.ts";
 
 const SEARCH_QUERY_KEY = "search";
 const libName = "testLibName";

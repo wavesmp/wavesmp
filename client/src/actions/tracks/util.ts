@@ -1,4 +1,4 @@
-import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants";
+import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants/index.ts";
 
 function getLibNameForPlaylistName(playlistName: string): string {
   if (playlistName === UPLOADS_NAME) {

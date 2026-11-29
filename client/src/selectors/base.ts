@@ -1,5 +1,5 @@
-import type { Playlist } from "src/types/playlistTypes";
-import type { SelectorState } from "src/types/stateTypes";
+import type { Playlist } from "src/types/playlistTypes.ts";
+import type { SelectorState } from "src/types/stateTypes.ts";
 
 const DEFAULT_SEARCH_STRING = "";
 

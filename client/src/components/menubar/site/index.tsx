@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import "src/components/menubar/site/index.css";
 
 import LogoSvg from "src/components/menubar/common/logo-wide.svg?react";
-import { GithubCorner } from "src/components/menubar/site/githubCorner";
+import { GithubCorner } from "src/components/menubar/site/githubCorner.tsx";
 
 const SITE_PATH = "/";
 

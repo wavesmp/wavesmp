@@ -1,17 +1,17 @@
 import * as sinon from "sinon";
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import { LIBRARY_NAME } from "src/constants";
-import { getOrCreatePlaylistSelectors } from "src/selectors";
-import { WavesSocket } from "src/socket";
-import { callThunk, newTrackId } from "src/testUtil";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { LIBRARY_NAME } from "src/constants/index.ts";
+import { getOrCreatePlaylistSelectors } from "src/selectors/index.ts";
+import { WavesSocket } from "src/socket/index.ts";
+import { callThunk, newTrackId } from "src/testUtil/index.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
   TEST_PLAYLIST_NAME1 as testPlaylistName1,
   TEST_PLAYLIST_NAME2 as testPlaylistName2,
-} from "src/testUtil/testData";
+} from "src/testUtil/testData.ts";
 
 const track1 = { ...baseTrack1, id: newTrackId() };
 const track2 = { ...baseTrack2, id: newTrackId() };
@@ -22,7 +22,7 @@ const lib = {
 };
 const libraries = { [libName]: lib, [LIBRARY_NAME]: lib };
 
-import * as actions from "src/actions/tracks/playlists/index";
+import * as actions from "src/actions/tracks/playlists/index.ts";
 
 describe("#playlists()", () => {
   it("#playlistsUpdate()", () => {

@@ -1,14 +1,14 @@
-import { actionTypes } from "src/actionTypes";
-import { LIBRARY_NAME } from "src/constants";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { LIBRARY_NAME } from "src/constants/index.ts";
 import {
   getFilteredSelection,
   getLibraryPlaylistSearch,
   getOrCreatePlaylistSelectors,
-} from "src/selectors";
-import type { Thunk, WavesAction } from "src/types/actionTypes";
-import type { ServerPlaylist } from "src/types/playlistTypes";
+} from "src/selectors/index.ts";
+import type { Thunk, WavesAction } from "src/types/actionTypes.ts";
+import type { ServerPlaylist } from "src/types/playlistTypes.ts";
 
-import { reorder } from "src/actions/tracks/playlists/reorder";
+import { reorder } from "src/actions/tracks/playlists/reorder.ts";
 
 function playlistsUpdate(
   update: ServerPlaylist[],
@@ -134,7 +134,7 @@ function playlistSort(sortKey: string, ascending: boolean): Thunk<void> {
   };
 }
 
-export * from "src/actions/tracks/playlists/selection";
+export * from "src/actions/tracks/playlists/selection.ts";
 export {
   playlistAdd,
   playlistCopy,

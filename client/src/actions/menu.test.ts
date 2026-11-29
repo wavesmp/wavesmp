@@ -1,10 +1,10 @@
 import { assert, describe, it, vi } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import { menuTypes } from "src/constants";
-import type { Menu } from "src/types/stateTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { menuTypes } from "src/constants/index.ts";
+import type { Menu } from "src/types/stateTypes.ts";
 
-import * as actions from "src/actions/menu";
+import * as actions from "src/actions/menu.ts";
 
 describe("#menu()", () => {
   it("#menuReset()", () => {

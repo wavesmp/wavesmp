@@ -1,7 +1,7 @@
-import { actionTypes } from "src/actionTypes";
-import { MENU_WIDTH } from "src/constants";
-import type { WavesAction } from "src/types/actionTypes";
-import type { Menu } from "src/types/stateTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { MENU_WIDTH } from "src/constants/index.ts";
+import type { WavesAction } from "src/types/actionTypes.ts";
+import type { Menu } from "src/types/stateTypes.ts";
 
 type MenuAction<T extends WavesAction["type"]> = Extract<
   WavesAction,

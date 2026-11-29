@@ -1,16 +1,16 @@
 import type { JSX } from "react";
 import { memo, useState } from "react";
 
-import { LIBRARY_NAME } from "src/constants";
-import { useActions, useSelectorState } from "src/providers/hooks";
-import { getFilteredSelection } from "src/selectors";
-import type { Selection } from "src/types/playlistTypes";
-import type { Library } from "src/types/trackTypes";
-import { normalizeTrack } from "src/utils";
+import { LIBRARY_NAME } from "src/constants/index.ts";
+import { useActions, useSelectorState } from "src/providers/hooks.ts";
+import { getFilteredSelection } from "src/selectors/index.ts";
+import type { Selection } from "src/types/playlistTypes.ts";
+import type { Library } from "src/types/trackTypes.ts";
+import { normalizeTrack } from "src/utils/index.ts";
 
-import { Modal } from "src/components/modal/util";
-import { libraryColumns } from "src/components/table/columns";
-import type { Column } from "src/components/table/tableTypes";
+import { Modal } from "src/components/modal/util.tsx";
+import { libraryColumns } from "src/components/table/columns.ts";
+import type { Column } from "src/components/table/tableTypes.ts";
 
 const TracksDelete = memo(function TracksDelete(): JSX.Element {
   const actions = useActions();

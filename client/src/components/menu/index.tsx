@@ -1,17 +1,17 @@
 import type { ComponentType, JSX, MouseEvent } from "react";
 import { memo } from "react";
 
-import { MENU_DATA_VALUE, menuTypes } from "src/constants";
+import { MENU_DATA_VALUE, menuTypes } from "src/constants/index.ts";
 import type {
   MenuProps,
   Menu as MenuState,
   MenuType,
-} from "src/types/stateTypes";
+} from "src/types/stateTypes.ts";
 
-import { Notifications } from "src/components/menu/notifications";
-import { Track } from "src/components/menu/track";
-import { PlaylistAdd } from "src/components/menu/track/playlistAdd";
-import { UserSettings } from "src/components/menu/usersettings";
+import { Notifications } from "src/components/menu/notifications.tsx";
+import { Track } from "src/components/menu/track/index.tsx";
+import { PlaylistAdd } from "src/components/menu/track/playlistAdd.tsx";
+import { UserSettings } from "src/components/menu/usersettings.tsx";
 
 import "src/components/menu/index.css";
 

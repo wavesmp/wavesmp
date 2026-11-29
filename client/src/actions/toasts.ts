@@ -1,7 +1,7 @@
-import { actionTypes } from "src/actionTypes";
-import { toastTypes } from "src/constants";
-import type { Thunk, WavesAction } from "src/types/actionTypes";
-import type { Toast } from "src/types/stateTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { toastTypes } from "src/constants/index.ts";
+import type { Thunk, WavesAction } from "src/types/actionTypes.ts";
+import type { Toast } from "src/types/stateTypes.ts";
 
 const DEFAULT_TIMEOUT = 3000;
 

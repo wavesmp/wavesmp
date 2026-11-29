@@ -1,6 +1,6 @@
-import { actionTypes } from "src/actionTypes";
-import type { ReducerAction } from "src/types/actionTypes";
-import type { Modal } from "src/types/stateTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { ReducerAction } from "src/types/actionTypes.ts";
+import type { Modal } from "src/types/stateTypes.ts";
 
 const initialState: Modal | null = null;
 

@@ -1,16 +1,16 @@
-import { actionTypes } from "src/actionTypes";
-import { NOW_PLAYING_NAME } from "src/constants";
-import type { ReducerAction } from "src/types/actionTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { NOW_PLAYING_NAME } from "src/constants/index.ts";
+import type { ReducerAction } from "src/types/actionTypes.ts";
 import type {
   Playlist,
   Playlists,
   Selection,
   ServerPlaylist,
-} from "src/types/playlistTypes";
-import type { Library } from "src/types/trackTypes";
-import { shouldAddToDefaultPlaylist } from "src/utils";
+} from "src/types/playlistTypes.ts";
+import type { Library } from "src/types/trackTypes.ts";
+import { shouldAddToDefaultPlaylist } from "src/utils/index.ts";
 
-import { reducerSelection } from "src/reducer/tracks/playlists/selection";
+import { reducerSelection } from "src/reducer/tracks/playlists/selection.ts";
 
 /* Maps playlist names to playlists. Playlists contain:
  * - name

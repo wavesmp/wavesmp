@@ -1,8 +1,8 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
 
-import * as actions from "src/actions/tracks/playlists/selection";
+import * as actions from "src/actions/tracks/playlists/selection.ts";
 
 describe("#selection()", () => {
   it("#selectionAdd()", () => {

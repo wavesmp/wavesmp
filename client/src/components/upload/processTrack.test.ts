@@ -1,6 +1,6 @@
 import { assert, describe, it } from "vitest";
 
-import { processTrack } from "src/components/upload/processTrack";
+import { processTrack } from "src/components/upload/processTrack.ts";
 
 /* ID3v2.3 text frame, ISO-8859-1 encoded */
 function textFrame(id: string, text: string): number[] {

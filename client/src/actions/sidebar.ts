@@ -1,5 +1,5 @@
-import { actionTypes } from "src/actionTypes";
-import type { WavesAction } from "src/types/actionTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { WavesAction } from "src/types/actionTypes.ts";
 
 function sidebarSet(
   sidebar: boolean,

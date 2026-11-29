@@ -1,7 +1,7 @@
-import type { actionTypes } from "src/actionTypes";
-import type { ServerPlaylist } from "src/types/playlistTypes";
-import type { User } from "src/types/stateTypes";
-import type { ServerTrack, Track } from "src/types/trackTypes";
+import type { actionTypes } from "src/actionTypes/index.ts";
+import type { ServerPlaylist } from "src/types/playlistTypes.ts";
+import type { User } from "src/types/stateTypes.ts";
+import type { ServerTrack, Track } from "src/types/trackTypes.ts";
 
 /*
  * Messages sent to the server, and their responses. Message types are also

@@ -1,10 +1,10 @@
 import type { JSX, ReactNode } from "react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
-import * as WavesActions from "src/actions";
-import { rootReducer } from "src/reducer";
-import type { ExtraArgument } from "src/types/actionTypes";
-import type { State } from "src/types/stateTypes";
+import * as WavesActions from "src/actions/index.ts";
+import { rootReducer } from "src/reducer/index.ts";
+import type { ExtraArgument } from "src/types/actionTypes.ts";
+import type { State } from "src/types/stateTypes.ts";
 
 import {
   AccountContext,
@@ -19,10 +19,13 @@ import {
   PlaylistsContext,
   SidebarContext,
   ToastsContext,
-} from "src/providers/contexts";
-import type { BoundActions } from "src/providers/dispatcher";
-import { bindActionCreators, createDispatcher } from "src/providers/dispatcher";
-import { storeListener } from "src/providers/listener";
+} from "src/providers/contexts.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import {
+  bindActionCreators,
+  createDispatcher,
+} from "src/providers/dispatcher.ts";
+import { storeListener } from "src/providers/listener.ts";
 
 /*
  * Holds the app state and provides it to components, one context per slice.

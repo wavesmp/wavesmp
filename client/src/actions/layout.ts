@@ -1,6 +1,6 @@
-import { actionTypes } from "src/actionTypes";
-import type { WavesAction } from "src/types/actionTypes";
-import type { Layout } from "src/types/stateTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { WavesAction } from "src/types/actionTypes.ts";
+import type { Layout } from "src/types/stateTypes.ts";
 
 function layoutSet(
   layout: Layout,

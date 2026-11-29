@@ -2,12 +2,12 @@ import type { ChangeEvent, JSX } from "react";
 import { memo, useState } from "react";
 import { useNavigate } from "react-router";
 
-import { NOW_PLAYING_NAME, routes } from "src/constants";
-import { isPlaylistNameValid } from "src/playlistName";
-import { useActions, usePlaylists } from "src/providers/hooks";
-import type { ModalProps } from "src/types/stateTypes";
+import { NOW_PLAYING_NAME, routes } from "src/constants/index.ts";
+import { isPlaylistNameValid } from "src/playlistName.ts";
+import { useActions, usePlaylists } from "src/providers/hooks.ts";
+import type { ModalProps } from "src/types/stateTypes.ts";
 
-import { ModalInput } from "src/components/modal/util";
+import { ModalInput } from "src/components/modal/util.tsx";
 
 const TITLE = "Playlist Settings";
 const ACTION = "Save";

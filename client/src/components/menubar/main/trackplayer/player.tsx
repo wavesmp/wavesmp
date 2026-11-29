@@ -1,8 +1,8 @@
 import type { JSX, Ref } from "react";
 import { memo } from "react";
 
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Playing } from "src/types/stateTypes";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Playing } from "src/types/stateTypes.ts";
 
 const MAX_TITLE_LEN = 21;
 const MAX_ARTIST_LEN = 28;

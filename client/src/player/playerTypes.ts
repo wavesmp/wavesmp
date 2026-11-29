@@ -1,4 +1,4 @@
-import type { Track } from "src/types/trackTypes";
+import type { Track } from "src/types/trackTypes.ts";
 
 type MediaListener = (ev: Event) => void;
 type OnUploadProgress = (trackId: string, progress: number) => void;

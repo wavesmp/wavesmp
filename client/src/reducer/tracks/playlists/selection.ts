@@ -1,6 +1,6 @@
-import { actionTypes } from "src/actionTypes";
-import type { WavesAction } from "src/types/actionTypes";
-import type { Playlist } from "src/types/playlistTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { WavesAction } from "src/types/actionTypes.ts";
+import type { Playlist } from "src/types/playlistTypes.ts";
 
 type SelectionAction = Extract<
   WavesAction,

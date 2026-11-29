@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-import type { NormalizedTrack } from "src/types/trackTypes";
+import type { NormalizedTrack } from "src/types/trackTypes.ts";
 
 /* Track attributes that can be edited in the table */
 type EditableAttribute = "title" | "artist" | "album" | "genre";

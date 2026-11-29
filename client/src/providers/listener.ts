@@ -1,11 +1,11 @@
-import * as WavesActions from "src/actions";
-import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants";
-import type { LocalState } from "src/localState";
-import type { Player } from "src/player";
-import type { WavesSocket } from "src/socket";
-import type { Layout } from "src/types/stateTypes";
+import * as WavesActions from "src/actions/index.ts";
+import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants/index.ts";
+import type { LocalState } from "src/localState/index.ts";
+import type { Player } from "src/player/index.ts";
+import type { WavesSocket } from "src/socket/index.ts";
+import type { Layout } from "src/types/stateTypes.ts";
 
-import type { Dispatcher } from "src/providers/dispatcher";
+import type { Dispatcher } from "src/providers/dispatcher.ts";
 
 /* store is the dispatcher (see dispatcher.ts). Router changes are handled by
  * RouterListener (see routerListener.tsx) */

@@ -1,10 +1,10 @@
 import type { JSX, MouseEvent } from "react";
 import { memo } from "react";
 
-import { CSSTransitionGroup } from "src/components/transitions";
-import { TOAST_ID_ATTR, toastTypes } from "src/constants";
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Toast, ToastType } from "src/types/stateTypes";
+import { CSSTransitionGroup } from "src/components/transitions/index.tsx";
+import { TOAST_ID_ATTR, toastTypes } from "src/constants/index.ts";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Toast, ToastType } from "src/types/stateTypes.ts";
 
 import "src/components/toasts/index.css";
 

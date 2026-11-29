@@ -1,12 +1,12 @@
 import type { JSX, ReactNode } from "react";
 import { memo } from "react";
 
-import type { PlaylistProps } from "src/selectors";
+import type { PlaylistProps } from "src/selectors/index.ts";
 
-import { ContentPage } from "src/components/contentpage";
-import type { TableProps } from "src/components/table";
-import { Table } from "src/components/table";
-import { TableBar } from "src/components/tablebar";
+import { ContentPage } from "src/components/contentpage/index.tsx";
+import type { TableProps } from "src/components/table/index.tsx";
+import { Table } from "src/components/table/index.tsx";
+import { TableBar } from "src/components/tablebar/index.tsx";
 
 import "src/components/tablepage/index.css";
 

@@ -1,12 +1,12 @@
-import type { PlaylistProps } from "src/selectors";
-import { getPlaylistSelectors } from "src/selectors";
-import type { Dispatch, Thunk } from "src/types/actionTypes";
-import type { NormalizedTrack } from "src/types/trackTypes";
-import { getPlaylistNameFromRoute } from "src/utils";
+import type { PlaylistProps } from "src/selectors/index.ts";
+import { getPlaylistSelectors } from "src/selectors/index.ts";
+import type { Dispatch, Thunk } from "src/types/actionTypes.ts";
+import type { NormalizedTrack } from "src/types/trackTypes.ts";
+import { getPlaylistNameFromRoute } from "src/utils/index.ts";
 
-import { pause, play } from "src/actions/tracks/playing";
-import { selectionClearAndAdd } from "src/actions/tracks/playlists";
-import { trackToggle } from "src/actions/tracks/toggle";
+import { pause, play } from "src/actions/tracks/playing.ts";
+import { selectionClearAndAdd } from "src/actions/tracks/playlists/index.ts";
+import { trackToggle } from "src/actions/tracks/toggle.ts";
 
 /* The current location, and navigation (see RouterListener) */
 interface KeyHistory {

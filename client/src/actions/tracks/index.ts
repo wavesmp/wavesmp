@@ -1,13 +1,13 @@
-import { actionTypes } from "src/actionTypes";
-import { UPLOADS_NAME } from "src/constants";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { UPLOADS_NAME } from "src/constants/index.ts";
 import type {
   Thunk,
   TrackInfo,
   TrackInfoUpdate,
   WavesAction,
-} from "src/types/actionTypes";
+} from "src/types/actionTypes.ts";
 
-import { toastErr } from "src/actions/toasts";
+import { toastErr } from "src/actions/toasts.ts";
 
 type TracksInfoUpdateAction = Extract<
   WavesAction,
@@ -80,16 +80,16 @@ function tracksInfoUpdate<K extends keyof TrackInfo>(
   };
 }
 
-export * from "src/actions/tracks/add";
-export * from "src/actions/tracks/delete";
-export * from "src/actions/tracks/keybindings";
-export * from "src/actions/tracks/playing";
-export * from "src/actions/tracks/playlists";
-export * from "src/actions/tracks/remove";
-export * from "src/actions/tracks/sideEffects";
-export * from "src/actions/tracks/toggle";
-export * from "src/actions/tracks/tracknext";
-export * from "src/actions/tracks/upload";
+export * from "src/actions/tracks/add.ts";
+export * from "src/actions/tracks/delete.ts";
+export * from "src/actions/tracks/keybindings.ts";
+export * from "src/actions/tracks/playing.ts";
+export * from "src/actions/tracks/playlists/index.ts";
+export * from "src/actions/tracks/remove.ts";
+export * from "src/actions/tracks/sideEffects.ts";
+export * from "src/actions/tracks/toggle.ts";
+export * from "src/actions/tracks/tracknext.ts";
+export * from "src/actions/tracks/upload.ts";
 export {
   infoUpdateAction,
   tracksInfoUpdate,

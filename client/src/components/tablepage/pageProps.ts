@@ -1,11 +1,11 @@
 import type { Location } from "react-router";
 
-import type { useSelectorState } from "src/providers/hooks";
-import type { PlaylistProps } from "src/selectors";
-import { getOrCreatePlaylistSelectors } from "src/selectors";
-import type { Layout } from "src/types/stateTypes";
+import type { useSelectorState } from "src/providers/hooks.ts";
+import type { PlaylistProps } from "src/selectors/index.ts";
+import { getOrCreatePlaylistSelectors } from "src/selectors/index.ts";
+import type { Layout } from "src/types/stateTypes.ts";
 
-import type { Column } from "src/components/table/tableTypes";
+import type { Column } from "src/components/table/tableTypes.ts";
 
 type PageState = ReturnType<typeof useSelectorState> & {
   menubar: boolean;

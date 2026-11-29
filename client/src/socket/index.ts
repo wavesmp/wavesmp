@@ -1,7 +1,7 @@
-import { actionTypes } from "src/actionTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
 
-import { AckMessenger } from "src/socket/ackMessenger";
-import { BestEffortMessenger } from "src/socket/bestEffortMessenger";
+import { AckMessenger } from "src/socket/ackMessenger.ts";
+import { BestEffortMessenger } from "src/socket/bestEffortMessenger.ts";
 import type {
   AckedMessages,
   AckedMessageType,
@@ -9,7 +9,7 @@ import type {
   BestEffortMessageType,
   PushedMessages,
   SocketMessage,
-} from "src/socket/messageTypes";
+} from "src/socket/messageTypes.ts";
 
 const RECONNECT_TIMEOUT = 5000;
 

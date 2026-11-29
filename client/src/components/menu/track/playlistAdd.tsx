@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 import { memo } from "react";
 
-import { isInternalPlaylist } from "src/playlistName";
-import { useActions, usePlaylists } from "src/providers/hooks";
-import type { MenuProps } from "src/types/stateTypes";
+import { isInternalPlaylist } from "src/playlistName.ts";
+import { useActions, usePlaylists } from "src/providers/hooks.ts";
+import type { MenuProps } from "src/types/stateTypes.ts";
 
-import { Back, PlaylistAddItem } from "src/components/menu/track/items";
+import { Back, PlaylistAddItem } from "src/components/menu/track/items.tsx";
 
 const PlaylistAdd = memo(function PlaylistAdd({
   currentPlaylist,

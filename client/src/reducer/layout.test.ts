@@ -1,11 +1,11 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import type { Layout } from "src/types/stateTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import type { Layout } from "src/types/stateTypes.ts";
 
-import { assertNewState, UNKNOWN_ACTION } from "src/testUtil";
+import { assertNewState, UNKNOWN_ACTION } from "src/testUtil/index.ts";
 
-import { layout } from "src/reducer/layout";
+import { layout } from "src/reducer/layout.ts";
 
 describe("#layout()", () => {
   let state: Layout;

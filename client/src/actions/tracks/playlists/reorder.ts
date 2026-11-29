@@ -1,4 +1,4 @@
-import type { Playlist, Selection } from "src/types/playlistTypes";
+import type { Playlist, Selection } from "src/types/playlistTypes.ts";
 
 interface Reordered {
   reordered: string[];

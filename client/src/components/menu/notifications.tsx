@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { memo } from "react";
 
-import { useActions } from "src/providers/hooks";
+import { useActions } from "src/providers/hooks.ts";
 
 const Notifications = memo(function Notifications(): JSX.Element {
   const actions = useActions();

@@ -1,4 +1,4 @@
-import type { Track } from "src/types/trackTypes";
+import type { Track } from "src/types/trackTypes.ts";
 
 const MESSAGE = "Failed to upload track";
 

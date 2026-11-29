@@ -1,9 +1,9 @@
-import { actionTypes } from "src/actionTypes";
-import { NOW_PLAYING_NAME } from "src/constants";
-import type { Thunk } from "src/types/actionTypes";
-import { shouldAddToDefaultPlaylist } from "src/utils";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { NOW_PLAYING_NAME } from "src/constants/index.ts";
+import type { Thunk } from "src/types/actionTypes.ts";
+import { shouldAddToDefaultPlaylist } from "src/utils/index.ts";
 
-import { getLibNameForPlaylistName } from "src/actions/tracks/util";
+import { getLibNameForPlaylistName } from "src/actions/tracks/util.ts";
 
 function trackToggle(
   id: string,

@@ -2,19 +2,19 @@ import { LocalStorage } from "node-localstorage";
 import * as sinon from "sinon";
 import { assert, describe, it, vi } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import { Auth } from "src/auth";
-import { LocalState } from "src/localState";
-import { Player } from "src/player";
-import { WavesSocket } from "src/socket";
-import { callThunk, deleteLocation } from "src/testUtil";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { Auth } from "src/auth/index.ts";
+import { LocalState } from "src/localState/index.ts";
+import { Player } from "src/player/index.ts";
+import { WavesSocket } from "src/socket/index.ts";
+import { callThunk, deleteLocation } from "src/testUtil/index.ts";
 import {
   TEST_IDP as testIdp,
   TEST_TOKEN as testToken,
   TEST_USER1 as testUser,
-} from "src/testUtil/testData";
+} from "src/testUtil/testData.ts";
 
-import * as actions from "src/actions/account";
+import * as actions from "src/actions/account.ts";
 
 const LOCAL_STORAGE_PATH = "./wavesmp-account-localstorage-cache";
 

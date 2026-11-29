@@ -2,11 +2,11 @@ import type { JSX, ReactNode } from "react";
 import { memo, useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router";
 
-import { useAccount } from "src/providers/hooks";
+import { useAccount } from "src/providers/hooks.ts";
 
 import "src/components/routes/index.css";
 
-import { getFrom } from "src/components/routes/routeState";
+import { getFrom } from "src/components/routes/routeState.ts";
 
 const LOADING_TIMEOUT = 4000;
 

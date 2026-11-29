@@ -1,21 +1,21 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 
-import { Auth } from "src/auth";
-import { LocalState } from "src/localState";
-import { Player } from "src/player";
-import { Provider } from "src/providers/provider";
-import { RouterListener } from "src/providers/routerListener";
-import { WavesSocket } from "src/socket";
-import type { ExtraArgument } from "src/types/actionTypes";
+import { Auth } from "src/auth/index.ts";
+import { LocalState } from "src/localState/index.ts";
+import { Player } from "src/player/index.ts";
+import { Provider } from "src/providers/provider.tsx";
+import { RouterListener } from "src/providers/routerListener.tsx";
+import { WavesSocket } from "src/socket/index.ts";
+import type { ExtraArgument } from "src/types/actionTypes.ts";
 
-import "src/styles";
+import "src/styles/index.ts";
 
-import { MainApp } from "src/components/main";
-import { PrivateRoute, PublicRoute } from "src/components/routes";
-import { Site } from "src/components/site";
+import { MainApp } from "src/components/main/index.tsx";
+import { PrivateRoute, PublicRoute } from "src/components/routes/index.tsx";
+import { Site } from "src/components/site/index.tsx";
 
-import { config } from "src/config/config";
+import { config } from "src/config/config.ts";
 
 const { googleAuthOpts, s3Opts, server, defaultTrackSource } = config;
 

@@ -1,7 +1,7 @@
 import type { ChangeEvent, JSX } from "react";
 import { memo, useEffect, useRef, useState } from "react";
 
-import type { BoundActions } from "src/providers/dispatcher";
+import type { BoundActions } from "src/providers/dispatcher.ts";
 
 interface VolumeSliderProps {
   actions: BoundActions;

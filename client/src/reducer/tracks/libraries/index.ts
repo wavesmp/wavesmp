@@ -1,7 +1,7 @@
-import type { ReducerAction } from "src/types/actionTypes";
-import type { Libraries } from "src/types/trackTypes";
+import type { ReducerAction } from "src/types/actionTypes.ts";
+import type { Libraries } from "src/types/trackTypes.ts";
 
-import { reducerLibrary } from "src/reducer/tracks/libraries/library";
+import { reducerLibrary } from "src/reducer/tracks/libraries/library.ts";
 
 const initialState: Libraries = {};
 

@@ -1,12 +1,12 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes";
-import { menuTypes } from "src/constants";
-import type { Menu } from "src/types/stateTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { menuTypes } from "src/constants/index.ts";
+import type { Menu } from "src/types/stateTypes.ts";
 
-import { assertNewState, UNKNOWN_ACTION } from "src/testUtil";
+import { assertNewState, UNKNOWN_ACTION } from "src/testUtil/index.ts";
 
-import { menu } from "src/reducer/menu";
+import { menu } from "src/reducer/menu.ts";
 
 const menu1: Menu = { type: menuTypes.TRACK, transform: "transform1" };
 

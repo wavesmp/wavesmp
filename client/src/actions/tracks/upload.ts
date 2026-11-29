@@ -1,11 +1,11 @@
-import { actionTypes } from "src/actionTypes";
-import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants";
-import { UploadError } from "src/errors";
-import type { Dispatch, Thunk } from "src/types/actionTypes";
-import type { Track, TrackSource } from "src/types/trackTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants/index.ts";
+import { UploadError } from "src/errors/index.ts";
+import type { Dispatch, Thunk } from "src/types/actionTypes.ts";
+import type { Track, TrackSource } from "src/types/trackTypes.ts";
 
-import { toastErr, toastSuccess } from "src/actions/toasts";
-import { tracksAdd } from "src/actions/tracks/add";
+import { toastErr, toastSuccess } from "src/actions/toasts.ts";
+import { tracksAdd } from "src/actions/tracks/add.ts";
 
 interface TracksUploadResult {
   uploaded: Track[];

@@ -1,11 +1,11 @@
-import { actionTypes } from "src/actionTypes";
-import { LIBRARY_NAME } from "src/constants";
-import type { DeleteErr, DeleteResult } from "src/player/playerTypes";
-import { getFilteredSelection } from "src/selectors";
-import type { Dispatch, Thunk } from "src/types/actionTypes";
-import type { Track } from "src/types/trackTypes";
+import { actionTypes } from "src/actionTypes/index.ts";
+import { LIBRARY_NAME } from "src/constants/index.ts";
+import type { DeleteErr, DeleteResult } from "src/player/playerTypes.ts";
+import { getFilteredSelection } from "src/selectors/index.ts";
+import type { Dispatch, Thunk } from "src/types/actionTypes.ts";
+import type { Track } from "src/types/trackTypes.ts";
 
-import { toastErr, toastSuccess } from "src/actions/toasts";
+import { toastErr, toastSuccess } from "src/actions/toasts.ts";
 
 interface TracksDeleteResult {
   deleted: Track[];

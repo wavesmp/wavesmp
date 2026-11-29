@@ -1,9 +1,9 @@
 import { assert, describe, it } from "vitest";
 
-import { asAction } from "src/testUtil";
-import type { ReducerAction } from "src/types/actionTypes";
+import { asAction } from "src/testUtil/index.ts";
+import type { ReducerAction } from "src/types/actionTypes.ts";
 
-import { combineReducers } from "src/reducer/combineReducers";
+import { combineReducers } from "src/reducer/combineReducers.ts";
 
 /* Test actions, which are not app actions */
 type TestAction = { type: "INCREMENT" } | { type: "SET_NAME"; name: string };

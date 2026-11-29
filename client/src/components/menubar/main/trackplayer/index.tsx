@@ -1,12 +1,12 @@
 import type { JSX, Ref } from "react";
 import { memo } from "react";
 
-import type { BoundActions } from "src/providers/dispatcher";
-import type { Selection } from "src/types/playlistTypes";
-import type { Playing } from "src/types/stateTypes";
+import type { BoundActions } from "src/providers/dispatcher.ts";
+import type { Selection } from "src/types/playlistTypes.ts";
+import type { Playing } from "src/types/stateTypes.ts";
 
-import { Options } from "src/components/menubar/main/trackplayer/options";
-import { Player } from "src/components/menubar/main/trackplayer/player";
+import { Options } from "src/components/menubar/main/trackplayer/options.tsx";
+import { Player } from "src/components/menubar/main/trackplayer/player.tsx";
 
 import "src/components/menubar/main/trackplayer/index.css";
 

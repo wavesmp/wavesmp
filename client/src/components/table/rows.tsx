@@ -5,9 +5,9 @@ import type {
   CellProps,
   EditableAttribute,
   OnItemEdit,
-} from "src/components/table/tableTypes";
+} from "src/components/table/tableTypes.ts";
 
-import { InputCell } from "src/components/table/inputcell";
+import { InputCell } from "src/components/table/inputcell.tsx";
 
 const PLAY_ICON = <i className="fa fa-lg fa-play table-play-icon" />;
 const PAUSE_ICON = <i className="fa fa-lg fa-pause table-pause-icon" />;
