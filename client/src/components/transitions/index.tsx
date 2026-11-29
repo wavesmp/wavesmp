@@ -1,7 +1,10 @@
 import type { ElementType, JSX, ReactElement, ReactNode, Ref } from "react";
 import { Children, cloneElement, isValidElement, useRef } from "react";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
-import type { CSSTransitionProps } from "react-transition-group/CSSTransition";
+import type {
+  CSSTransitionClassNames,
+  CSSTransitionProps,
+} from "react-transition-group/CSSTransition";
 
 /* A child that attaches the ref to its root element */
 type RefElement = ReactElement<{ ref?: Ref<HTMLElement> }>;
@@ -12,7 +15,7 @@ interface TransitionItemProps extends Pick<
   CSSTransitionProps<HTMLElement>,
   "in" | "onExited" | "appear" | "enter" | "exit"
 > {
-  classNames: string;
+  classNames: string | CSSTransitionClassNames;
   timeout: { enter: number; exit: number };
   children: RefElement;
 }
@@ -35,23 +38,25 @@ function TransitionItem({
 interface CSSTransitionGroupProps {
   children?: ReactNode;
   component?: ElementType;
-  transitionName: string;
+  /* A prefix for global classes (e.g. "fade" for fade-enter), or the
+   * classes themselves (e.g. from a CSS module) */
+  classNames: string | CSSTransitionClassNames;
   transitionEnterTimeout: number;
   transitionLeaveTimeout: number;
 }
 
 /*
  * Animates children as they enter and leave, keyed by their keys. Adds the
- * classes `${transitionName}-enter(-active)` and `${transitionName}-exit(-active)`
- * to each child's root element.
+ * enter and exit classes from classNames to each child's root element (for a
+ * prefix, `${classNames}-enter(-active)` and `${classNames}-exit(-active)`).
  *
- * Keeps the props of react-transition-group v1's CSSTransitionGroup, which
- * React 19 no longer supports (it relied on findDOMNode)
+ * Keeps the timeout props of react-transition-group v1's CSSTransitionGroup,
+ * which React 19 no longer supports (it relied on findDOMNode)
  */
 function CSSTransitionGroup({
   children,
   component = "span",
-  transitionName,
+  classNames,
   transitionEnterTimeout,
   transitionLeaveTimeout,
 }: CSSTransitionGroupProps): JSX.Element {
@@ -66,7 +71,7 @@ function CSSTransitionGroup({
         .map((child) => (
           <TransitionItem
             key={child.key}
-            classNames={transitionName}
+            classNames={classNames}
             timeout={timeout}
           >
             {child}

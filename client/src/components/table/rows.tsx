@@ -7,11 +7,16 @@ import type {
   OnItemEdit,
 } from "src/components/table/tableTypes.ts";
 
+import styles from "src/components/table/index.module.css";
 import { InputCell } from "src/components/table/inputcell.tsx";
 
-const PLAY_ICON = <i className="fa fa-lg fa-play table-play-icon" />;
-const PAUSE_ICON = <i className="fa fa-lg fa-pause table-pause-icon" />;
-const PLAY_PAUSE_PADDING = <span className="table-blank-icon" />;
+const PLAY_ICON = (
+  <i className={`fa fa-lg fa-play ${styles["table-play-icon"]}`} />
+);
+const PAUSE_ICON = (
+  <i className={`fa fa-lg fa-pause ${styles["table-pause-icon"]}`} />
+);
+const PLAY_PAUSE_PADDING = <span className={styles["table-blank-icon"]} />;
 
 /* Calls onChange with the track id and attribute of an edited cell */
 function useEmitChange(
@@ -79,13 +84,21 @@ const State = memo(function State({ sample }: CellProps): JSX.Element {
       content = <>{`${String(sample.uploadProgress)}%`}</>;
       break;
     default:
-      content = renderStateIcon("fa-check-circle common-table-status-ok");
+      content = renderStateIcon(
+        `fa-check-circle ${styles["common-table-status-ok"]}`,
+      );
   }
-  return <td className="common-columns-small-screen-hide">{content}</td>;
+  return (
+    <td className={styles["common-columns-small-screen-hide"]}>{content}</td>
+  );
 });
 
 const Time = memo(function Time({ sample }: CellProps): JSX.Element {
-  return <td className="common-columns-small-screen-hide">{sample.time}</td>;
+  return (
+    <td className={styles["common-columns-small-screen-hide"]}>
+      {sample.time}
+    </td>
+  );
 });
 
 const Artist = memo(function Artist({
@@ -153,7 +166,7 @@ const Genre = memo(function Genre({
 
 const CreatedAt = memo(function CreatedAt({ sample }: CellProps): JSX.Element {
   return (
-    <td className="common-columns-small-screen-hide">
+    <td className={styles["common-columns-small-screen-hide"]}>
       {sample.createdAtPretty}
     </td>
   );

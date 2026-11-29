@@ -11,7 +11,7 @@ import {
 import { useActions, usePlaying } from "src/providers/hooks.ts";
 import type { MenuProps } from "src/types/stateTypes.ts";
 
-import "src/components/menu/track/index.css";
+import styles from "src/components/menu/track/index.module.css";
 
 import {
   Download,
@@ -121,7 +121,7 @@ const Track = memo(function Track(props: MenuProps): JSX.Element {
 
   const { bulk, playlistName } = props;
   return (
-    <div className="menu-track">
+    <div className={styles["menu-track"]}>
       {!bulk && getPlayOrPauseAction()}
 
       {playlistName !== NOW_PLAYING_NAME && playlistName !== UPLOADS_NAME && (

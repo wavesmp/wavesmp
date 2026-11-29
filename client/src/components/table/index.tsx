@@ -8,10 +8,9 @@ import type { Layout } from "src/types/stateTypes.ts";
 import type { NormalizedTrack } from "src/types/trackTypes.ts";
 import { filterSelection } from "src/utils/index.ts";
 
-import "src/components/table/index.css";
-
 import { Column } from "src/components/table/column.tsx";
 import { getDragCanvas } from "src/components/table/dragbox.ts";
+import styles from "src/components/table/index.module.css";
 import { PaginationButtons } from "src/components/table/paginationButtons.tsx";
 import type {
   Column as ColumnDef,
@@ -415,14 +414,14 @@ const Table = memo(function Table({
         </thead>
         <tbody>
           {displayItems.map((sample) => {
-            let className = "";
+            const classNames = [];
             if (selection.has(sample.index)) {
-              className = "common-table-row-selected ";
+              classNames.push(styles["common-table-row-selected"]);
             }
             if (sample.index === reorderTopIndex) {
-              className += "common-table-row-reorder-bottom";
+              classNames.push(styles["common-table-row-reorder-bottom"]);
             } else if (sample.index === reorderBottomIndex) {
-              className += "common-table-row-reorder-top";
+              classNames.push(styles["common-table-row-reorder-top"]);
             }
             return (
               <tr
@@ -442,7 +441,7 @@ const Table = memo(function Table({
                 onTouchEnd={clearLongPress}
                 onTouchMove={clearLongPress}
                 onTouchCancel={clearLongPress}
-                className={className}
+                className={classNames.join(" ")}
               >
                 {columns.map((column) => (
                   <column.Component

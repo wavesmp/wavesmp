@@ -1,18 +1,17 @@
 import type { JSX, MouseEvent } from "react";
 import { memo, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { CSSTransitionGroup } from "src/components/transitions/index.tsx";
 
 import { menuTypes, routes } from "src/constants/index.ts";
 import type { BoundActions } from "src/providers/dispatcher.ts";
 import type { Selection } from "src/types/playlistTypes.ts";
 import type { Layout, Playing } from "src/types/stateTypes.ts";
 
-import "src/components/menubar/main/index.css";
-
 import LogoSvg from "src/components/menubar/common/logo-wide.svg?react";
+import styles from "src/components/menubar/main/index.module.css";
 import { TrackPlayer } from "src/components/menubar/main/trackplayer/index.tsx";
 import { TrackSlider } from "src/components/menubar/main/trackslider.tsx";
+import { CSSTransitionGroup } from "src/components/transitions/index.tsx";
 
 interface MenuBarProps {
   actions: BoundActions;
@@ -65,8 +64,8 @@ const MenuBar = memo(function MenuBar({
 
   let trackSlider = null;
   let trackPlayer = null;
-  let logoClassName = "menubar-main-logo";
-  let logoNameClassName = "menubar-main-logo-name";
+  const logoClassNames = [styles["menubar-main-logo"]];
+  const logoNameClassNames = [styles["menubar-main-logo-name"]];
   if (isPlayerVisible) {
     /* Usually, transitions are enabled when the player is visible.
      * However, disable the transition when player is becoming visible
@@ -74,12 +73,12 @@ const MenuBar = memo(function MenuBar({
      * for this case would conflict with the current one, so handle
      * it programmatically (no pure-CSS solution available AFAIK). */
     if (prevPlayerVisible || layout !== 0) {
-      logoClassName += " menubar-transition";
-      logoNameClassName += " menubar-transition";
+      logoClassNames.push(styles["menubar-transition"]);
+      logoNameClassNames.push(styles["menubar-transition"]);
     }
 
-    logoClassName += " menubar-player-visible";
-    logoNameClassName += " menubar-player-visible";
+    logoClassNames.push(styles["menubar-player-visible"]);
+    logoNameClassNames.push(styles["menubar-player-visible"]);
     trackPlayer = (
       <TrackPlayer
         key={0}
@@ -100,29 +99,29 @@ const MenuBar = memo(function MenuBar({
   }
 
   return (
-    <header className="menubar-main-header">
+    <header className={styles["menubar-main-header"]}>
       <Link to={routes.defaultRoute}>
-        <LogoSvg className={logoClassName} />
-        <span className={logoNameClassName}>WAVES</span>
+        <LogoSvg className={logoClassNames.join(" ")} />
+        <span className={logoNameClassNames.join(" ")}>WAVES</span>
       </Link>
       <CSSTransitionGroup
-        transitionName="fade"
+        classNames="fade"
         transitionEnterTimeout={800}
         transitionLeaveTimeout={300}
       >
         {trackPlayer}
       </CSSTransitionGroup>
       <i
-        className="fa fa-lg fa-globe menu-bar-icon"
+        className={`fa fa-lg fa-globe ${styles["menu-bar-icon"]}`}
         onClick={onNotificationsClick}
       />
       <i
-        className="fa fa-lg fa-user menu-bar-icon"
+        className={`fa fa-lg fa-user ${styles["menu-bar-icon"]}`}
         onClick={onUserSettingsClick}
       />
       <CSSTransitionGroup
         component="div"
-        transitionName="fade"
+        classNames="fade"
         transitionEnterTimeout={800}
         transitionLeaveTimeout={300}
       >

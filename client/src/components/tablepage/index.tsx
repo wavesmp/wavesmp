@@ -6,9 +6,9 @@ import type { PlaylistProps } from "src/selectors/index.ts";
 import { ContentPage } from "src/components/contentpage/index.tsx";
 import type { TableProps } from "src/components/table/index.tsx";
 import { Table } from "src/components/table/index.tsx";
+import tableBarStyles from "src/components/tablebar/index.module.css";
 import { TableBar } from "src/components/tablebar/index.tsx";
-
-import "src/components/tablepage/index.css";
+import styles from "src/components/tablepage/index.module.css";
 
 /* Table props that come from the loaded playlist */
 type PlaylistTableProps =
@@ -54,7 +54,7 @@ function renderShelf(): JSX.Element {
   }
   return (
     <div>
-      <div className="tablebar">
+      <div className={tableBarStyles.tablebar}>
         <div>
           <div className="shelf shelf-btn" />
           <div className="shelf shelf-btn" />
@@ -94,11 +94,11 @@ const TablePageData = memo(function TablePageData(
             routerSearchString={routerSearchString}
             onSettingsClick={onSettingsClick}
           />
-          <h3 className="tablepage-msg">No data</h3>
+          <h3 className={styles["tablepage-msg"]}>No data</h3>
         </div>
       );
     }
-    return <h3 className="tablepage-msg">{noDataMsg}</h3>;
+    return <h3 className={styles["tablepage-msg"]}>{noDataMsg}</h3>;
   }
   return (
     <>

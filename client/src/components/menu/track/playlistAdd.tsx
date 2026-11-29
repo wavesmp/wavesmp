@@ -5,6 +5,7 @@ import { isInternalPlaylist } from "src/playlistName.ts";
 import { useActions, usePlaylists } from "src/providers/hooks.ts";
 import type { MenuProps } from "src/types/stateTypes.ts";
 
+import styles from "src/components/menu/track/index.module.css";
 import { Back, PlaylistAddItem } from "src/components/menu/track/items.tsx";
 
 const PlaylistAdd = memo(function PlaylistAdd({
@@ -44,7 +45,7 @@ const PlaylistAdd = memo(function PlaylistAdd({
   }
 
   return (
-    <div className="menu-track">
+    <div className={styles["menu-track"]}>
       <Back onClick={onBackClick} />
       {getPlaylistAddItems()}
     </div>

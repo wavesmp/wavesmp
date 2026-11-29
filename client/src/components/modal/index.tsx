@@ -15,7 +15,7 @@ import { PlaylistSettings } from "src/components/modal/playlistSettings.tsx";
 import { TracksDelete } from "src/components/modal/tracksDelete.tsx";
 import { TracksUpload } from "src/components/modal/tracksUpload.tsx";
 
-import "src/components/modal/index.css";
+import styles from "src/components/modal/index.module.css";
 
 const MODALS: Record<ModalType, ComponentType<ModalProps>> = {
   [modalTypes.PLAYLIST_CLEAR]: PlaylistClear,
@@ -40,7 +40,7 @@ const Modal = memo(function Modal({
   const Component = MODALS[type];
   return (
     <>
-      <div className="fixed-full-page modal-backdrop" />
+      <div className={`fixed-full-page ${styles["modal-backdrop"]}`} />
       <Component {...modalProps} />
     </>
   );

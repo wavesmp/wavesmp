@@ -19,11 +19,10 @@ import { ContentPage } from "src/components/contentpage/index.tsx";
 import { uploadColumns } from "src/components/table/columns.ts";
 import { Table } from "src/components/table/index.tsx";
 import type { Column, OnItemEdit } from "src/components/table/tableTypes.ts";
+import styles from "src/components/upload/index.module.css";
 import { processTrack } from "src/components/upload/processTrack.ts";
 
 // import defaultTrackLogoUrl from 'src/components/upload/default-track-image.png'
-
-import "src/components/upload/index.css";
 
 const ACCEPTED_FILE_TYPES = "audio/mp3,audio/mpeg";
 const ACCEPTED_FILE_TYPE_LIST = ["audio/mp3", "audio/mpeg"];
@@ -160,9 +159,9 @@ const Upload = memo(function Upload(): JSX.Element {
     );
   }
 
-  let dropZoneClass = "upload-drop-zone";
+  let dropZoneClass = styles["upload-drop-zone"];
   if (dragging) {
-    dropZoneClass += " upload-drop-zone-dragging";
+    dropZoneClass += ` ${styles["upload-drop-zone-dragging"]}`;
   }
 
   // TODO add progress bar?
@@ -174,7 +173,7 @@ const Upload = memo(function Upload(): JSX.Element {
           <div>
             <input
               type="file"
-              className="upload-file-input"
+              className={styles["upload-file-input"]}
               name="uploads[]"
               multiple
               accept={ACCEPTED_FILE_TYPES}
@@ -182,7 +181,7 @@ const Upload = memo(function Upload(): JSX.Element {
             />
             <button
               type="button"
-              className="btn btn-sm btn-primary"
+              className="btn btn-primary btn-sm"
               disabled={uploads == null}
               onClick={onUpload}
             >
