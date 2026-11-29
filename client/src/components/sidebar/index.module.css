@@ -59,8 +59,9 @@
 }
 
 /* We use both <a> and <span> for nav links. Add span for consistency */
-:global(.nav) > li > span {
-  padding: 10px 15px;
+#sidebarContainer > ul > li > span {
+  padding-left: 15px;
+  padding-right: 15px;
 }
 
 /* Main bar transition */

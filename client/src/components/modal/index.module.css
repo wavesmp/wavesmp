@@ -49,9 +49,6 @@
   border-top: 1px solid #fff;
 }
 
-.modalFooter :global(.btn) + :global(.btn) {
-  margin: 5px;
-}
 .modalBody {
   padding: 15px;
 }
