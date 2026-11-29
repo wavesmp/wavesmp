@@ -1,5 +1,4 @@
-import * as sinon from "sinon";
-import { assert, describe, it } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import { actionTypes } from "src/actionTypes/index.ts";
 import { LIBRARY_NAME } from "src/constants/index.ts";
@@ -44,20 +43,20 @@ describe("#playlists()", () => {
       dest: testPlaylistName2,
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
     const data = { src: testPlaylistName1, dest: testPlaylistName2 };
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendAckedMessage")
-      .once()
-      .withExactArgs(actionTypes.PLAYLIST_COPY, data);
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockResolvedValue(undefined);
 
     await callThunk(thunk, dispatchMock, undefined, { ws });
 
-    dispatchMock.verify();
-    wsMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.PLAYLIST_COPY,
+      data,
+    );
   });
 
   it("#playlistDelete()", async () => {
@@ -71,21 +70,19 @@ describe("#playlists()", () => {
       playlistName: testPlaylistName1,
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendAckedMessage")
-      .once()
-      .withExactArgs(actionTypes.PLAYLIST_DELETE, {
-        playlistName: testPlaylistName1,
-      });
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockResolvedValue(undefined);
 
     await callThunk(thunk, dispatchMock, undefined, { ws });
 
-    dispatchMock.verify();
-    wsMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.PLAYLIST_DELETE,
+      { playlistName: testPlaylistName1 },
+    );
   });
 
   it("#playlistMove()", async () => {
@@ -100,22 +97,19 @@ describe("#playlists()", () => {
       dest: testPlaylistName2,
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendAckedMessage")
-      .once()
-      .withExactArgs(actionTypes.PLAYLIST_MOVE, {
-        src: testPlaylistName1,
-        dest: testPlaylistName2,
-      });
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockResolvedValue(undefined);
 
     await callThunk(thunk, dispatchMock, undefined, { ws });
 
-    dispatchMock.verify();
-    wsMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.PLAYLIST_MOVE,
+      { src: testPlaylistName1, dest: testPlaylistName2 },
+    );
   });
 
   it("#playlistAdd()", () => {
@@ -154,28 +148,27 @@ describe("#playlists()", () => {
       addTracks,
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendBestEffortMessage")
-      .once()
-      .withExactArgs(actionTypes.PLAYLIST_ADD, {
-        playlistName: dest,
-        trackIds: addTracks,
-      });
+    const sendBestEffortSpy = vi
+      .spyOn(ws, "sendBestEffortMessage")
+      .mockReturnValue(undefined);
 
     callThunk(thunk, dispatchMock, () => ({ tracks, account }), { ws });
 
-    dispatchMock.verify();
-    wsMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(sendBestEffortSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.PLAYLIST_ADD,
+      { playlistName: dest, trackIds: addTracks },
+    );
   });
 
   it("#playlistCreate()", () => {
-    const dispatchMock = sinon.mock();
+    const dispatchMock = vi.fn();
     const ws = new WavesSocket(() => ({}) as WebSocket);
-    const wsMock = sinon.mock(ws);
+    const sendBestEffortSpy = vi
+      .spyOn(ws, "sendBestEffortMessage")
+      .mockReturnValue(undefined);
 
     const playlistName = testPlaylistName1;
     const addTracks: string[] = [];
@@ -189,19 +182,12 @@ describe("#playlists()", () => {
       addTracks,
     };
 
-    dispatchMock.once().withExactArgs(action);
-
-    wsMock
-      .expects("sendBestEffortMessage")
-      .once()
-      .withExactArgs(actionTypes.PLAYLIST_ADD, {
-        playlistName,
-        trackIds: addTracks,
-      });
-
     callThunk(thunk, dispatchMock, undefined, { ws });
 
-    dispatchMock.verify();
-    wsMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(sendBestEffortSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.PLAYLIST_ADD,
+      { playlistName, trackIds: addTracks },
+    );
   });
 });

@@ -1,5 +1,4 @@
-import * as sinon from "sinon";
-import { assert, describe, it } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import { actionTypes } from "src/actionTypes/index.ts";
 import { LIBRARY_NAME, toastTypes } from "src/constants/index.ts";
@@ -28,25 +27,24 @@ describe("#sideEffects()", () => {
   it("#download()", async () => {
     const player = new Player({});
 
-    const dispatchMock = sinon.mock();
-    const dispatchExpect = dispatchMock.twice();
+    const dispatchMock = vi.fn();
 
     const thunk = actions.download(track1.id);
 
-    const playerMock = sinon.mock(player);
-    playerMock.expects("download").once().withExactArgs(track1);
+    const downloadSpy = vi.spyOn(player, "download").mockResolvedValue();
 
     const tracks = { libraries };
     await callThunk(thunk, dispatchMock, () => ({ tracks }), { player });
 
-    const firstDisptachCall = dispatchExpect.firstCall;
-    const firstCallArgs = firstDisptachCall.args;
+    const firstCallArgs = dispatchMock.mock.calls[0];
+    assert.isDefined(firstCallArgs);
     assert.lengthOf(firstCallArgs, 1);
     const firstCallArg = firstCallArgs[0] as Thunk<void>;
     callThunk(firstCallArg, dispatchMock);
 
-    const secondDispatchCall = dispatchExpect.secondCall;
-    const secondCallArgs = secondDispatchCall.args;
+    expect(dispatchMock).toHaveBeenCalledTimes(2);
+    const secondCallArgs = dispatchMock.mock.calls[1];
+    assert.isDefined(secondCallArgs);
     assert.lengthOf(secondCallArgs, 1);
     const secondCallArg = secondCallArgs[0] as { type: string; toast: Toast };
     assert.lengthOf(Object.keys(secondCallArg), 2);
@@ -57,7 +55,6 @@ describe("#sideEffects()", () => {
     assert.strictEqual(secondCallToast.msg, "Download started");
     assert.isNumber(secondCallToast.id);
 
-    playerMock.verify();
-    dispatchMock.verify();
+    expect(downloadSpy).toHaveBeenCalledExactlyOnceWith(track1);
   });
 });

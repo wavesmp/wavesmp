@@ -1,5 +1,4 @@
-import * as sinon from "sinon";
-import { assert, describe, it } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import { actionTypes } from "src/actionTypes/index.ts";
 import {
@@ -55,11 +54,10 @@ describe("#router()", () => {
       search: testSearch,
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
     callThunk(thunk, dispatchMock);
-    dispatchMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
   });
 
   it("Router change on custom playlist", () => {
@@ -76,11 +74,10 @@ describe("#router()", () => {
       search: testSearch,
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
     callThunk(thunk, dispatchMock);
-    dispatchMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
   });
 
   it("Router change on library playlist", () => {
@@ -110,19 +107,14 @@ describe("#router()", () => {
         ascending,
       };
 
-      const dispatchMock = sinon.mock();
-      const dispatchExpect = dispatchMock.twice();
+      const dispatchMock = vi.fn();
 
       const getState = (): unknown => ({ tracks: { libraries } });
       callThunk(thunk, dispatchMock, getState);
 
-      const firstDispatchCall = dispatchExpect.firstCall;
-      assert.isTrue(firstDispatchCall.calledWithExactly(firstAction));
-
-      const secondDispatchCall = dispatchExpect.secondCall;
-      assert.isTrue(secondDispatchCall.calledWithExactly(secondAction));
-
-      dispatchMock.verify();
+      expect(dispatchMock).toHaveBeenCalledTimes(2);
+      expect(dispatchMock).toHaveBeenNthCalledWith(1, firstAction);
+      expect(dispatchMock).toHaveBeenNthCalledWith(2, secondAction);
     }
   });
 });
