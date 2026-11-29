@@ -91,7 +91,7 @@ const PlaylistBar = memo(function PlaylistBar({
           </span>
         </li>
         {playlistObjs.map((playlist) => (
-          <li key={playlist.name} className="sidebar-playlist">
+          <li key={playlist.name}>
             <Link
               to={{
                 pathname: `/playlist/${playlist.name}`,
