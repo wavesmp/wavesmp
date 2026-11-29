@@ -8,8 +8,6 @@ import type { Playing } from "src/types/stateTypes.ts";
 import { Options } from "src/components/menubar/main/trackplayer/options.tsx";
 import { Player } from "src/components/menubar/main/trackplayer/player.tsx";
 
-import "src/components/menubar/main/trackplayer/index.css";
-
 interface TrackPlayerProps {
   ref?: Ref<HTMLDivElement>;
   menubar: boolean;

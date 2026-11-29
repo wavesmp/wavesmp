@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { memo } from "react";
+import type { CSSTransitionClassNames } from "react-transition-group/CSSTransition";
 
 import { CSSTransitionGroup } from "src/components/transitions/index.tsx";
 import {
@@ -10,10 +11,23 @@ import type { BoundActions } from "src/providers/dispatcher.ts";
 import type { Playlists } from "src/types/playlistTypes.ts";
 import type { Playing } from "src/types/stateTypes.ts";
 
-import "src/components/sidebar/index.css";
-
+import styles from "src/components/sidebar/index.module.css";
 import { MainBar } from "src/components/sidebar/main.tsx";
 import { PlaylistBar } from "src/components/sidebar/playlist.tsx";
+
+const mainBarTransition: CSSTransitionClassNames = {
+  enter: styles["mainbartransition-enter"],
+  enterActive: styles["mainbartransition-enter-active"],
+  exit: styles["mainbartransition-exit"],
+  exitActive: styles["mainbartransition-exit-active"],
+};
+
+const playlistBarTransition: CSSTransitionClassNames = {
+  enter: styles["playlistbartransition-enter"],
+  enterActive: styles["playlistbartransition-enter-active"],
+  exit: styles["playlistbartransition-exit"],
+  exitActive: styles["playlistbartransition-exit-active"],
+};
 
 interface SideBarProps {
   actions: BoundActions;
@@ -51,14 +65,14 @@ const SideBar = memo(function SideBar(props: SideBarProps): JSX.Element {
   return (
     <span>
       <CSSTransitionGroup
-        transitionName="mainbartransition"
+        classNames={mainBarTransition}
         transitionEnterTimeout={SIDEBAR_ENTER_TIMEOUT}
         transitionLeaveTimeout={SIDEBAR_LEAVE_TIMEOUT}
       >
         {mainBar}
       </CSSTransitionGroup>
       <CSSTransitionGroup
-        transitionName="playlistbartransition"
+        classNames={playlistBarTransition}
         transitionEnterTimeout={SIDEBAR_ENTER_TIMEOUT}
         transitionLeaveTimeout={SIDEBAR_LEAVE_TIMEOUT}
       >

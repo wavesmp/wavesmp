@@ -4,6 +4,8 @@ import { memo } from "react";
 import { ALL_COLUMNS } from "src/constants/index.ts";
 import type { BoundActions } from "src/providers/dispatcher.ts";
 
+import styles from "src/components/settings/index.module.css";
+
 const COLUMN_NAME_ATTR = "data-columnname";
 
 interface ColumnSettingsProps {
@@ -41,31 +43,35 @@ const ColumnSettings = memo(function ColumnSettings(
   const activeColumns = ALL_COLUMNS.filter((x) => columns.has(x));
 
   return (
-    <div className="settings-columns">
-      <div className="settings-column">
-        <label className="settings-column-label">Hidden Columns</label>
+    <div className={styles["settings-columns"]}>
+      <div className={styles["settings-column"]}>
+        <label className={styles["settings-column-label"]}>
+          Hidden Columns
+        </label>
         {hiddenColumns.map((sample) => (
           <div
             key={sample}
-            className="settings-column-item"
+            className={styles["settings-column-item"]}
             data-columnname={sample}
             onClick={addColumn}
           >
-            <i className="fa fa-lg fa-plus settings-add-icon" />
+            <i className={`fa fa-lg fa-plus ${styles["settings-add-icon"]}`} />
             &nbsp;&nbsp;{sample}
           </div>
         ))}
       </div>
-      <div className="settings-column">
-        <label className="settings-column-label">Active Columns</label>
+      <div className={styles["settings-column"]}>
+        <label className={styles["settings-column-label"]}>
+          Active Columns
+        </label>
         {activeColumns.map((sample) => (
           <div
             key={sample}
-            className="settings-column-item"
+            className={styles["settings-column-item"]}
             data-columnname={sample}
             onClick={removeColumn}
           >
-            <i className="fa fa-lg fa-times settings-del-icon" />
+            <i className={`fa fa-lg fa-times ${styles["settings-del-icon"]}`} />
             &nbsp;&nbsp;{sample}
           </div>
         ))}

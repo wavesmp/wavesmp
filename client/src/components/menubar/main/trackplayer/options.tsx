@@ -6,6 +6,8 @@ import type { BoundActions } from "src/providers/dispatcher.ts";
 import type { Selection } from "src/types/playlistTypes.ts";
 import type { MenuProps } from "src/types/stateTypes.ts";
 
+import styles from "src/components/menubar/main/trackplayer/index.module.css";
+
 interface TrackInfoProps {
   filteredSelection: Selection;
 }
@@ -13,7 +15,7 @@ interface TrackInfoProps {
 const TrackInfo = memo(function TrackInfo(props: TrackInfoProps): JSX.Element {
   const { filteredSelection } = props;
   return (
-    <div className="trackplayer-info-title">
+    <div className={styles["trackplayer-info-title"]}>
       {filteredSelection.size} Selected
     </div>
   );
@@ -32,8 +34,11 @@ const LeftButtons = memo(function LeftButtons(
   };
 
   return (
-    <div className="trackplayer-left">
-      <i className="fa fa-lg fa-arrow-left trackplayer-btn" onClick={onBack} />
+    <div className={styles["trackplayer-left"]}>
+      <i
+        className={`fa fa-lg fa-arrow-left ${styles["trackplayer-btn"]}`}
+        onClick={onBack}
+      />
     </div>
   );
 });
@@ -75,9 +80,9 @@ const RightButtons = memo(function RightButtons({
   };
 
   return (
-    <div className="trackplayer-right">
+    <div className={styles["trackplayer-right"]}>
       <i
-        className="fa fa-lg fa-ellipsis-v trackplayer-btn"
+        className={`fa fa-lg fa-ellipsis-v ${styles["trackplayer-btn"]}`}
         onClick={onOptionsClick}
       />
     </div>
@@ -94,7 +99,7 @@ const Options = memo(function Options({
 }: OptionsProps): JSX.Element {
   const { actions, filteredSelection, index, playlistName } = props;
   return (
-    <div className="trackplayer" ref={ref}>
+    <div className={styles.trackplayer} ref={ref}>
       <LeftButtons actions={actions} />
       <TrackInfo filteredSelection={filteredSelection} />
       <RightButtons

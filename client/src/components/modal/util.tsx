@@ -4,6 +4,8 @@ import { memo } from "react";
 import { MODAL_DATA_VALUE } from "src/constants/index.ts";
 import type { BoundActions } from "src/providers/dispatcher.ts";
 
+import styles from "src/components/modal/index.module.css";
+
 /* Returns whether to close the modal */
 type ModalHandler = () => boolean | Promise<boolean>;
 
@@ -45,15 +47,19 @@ const Modal = memo(function Modal(props: ModalProps): JSX.Element {
   const { title, disabled, actionTitle, deleteTitle, children } = props;
   return (
     <div className="fixed-full-page modal">
-      <div className="modal-dialog">
-        <div className="modal-content" data-toggle={MODAL_DATA_VALUE}>
-          <div className="modal-header">
-            <button type="button" className="modal-close" onClick={onClose}>
+      <div className={styles["modal-dialog"]}>
+        <div className={styles["modal-content"]} data-toggle={MODAL_DATA_VALUE}>
+          <div className={styles["modal-header"]}>
+            <button
+              type="button"
+              className={styles["modal-close"]}
+              onClick={onClose}
+            >
               <span>&times;</span>
             </button>
-            <h4 className="modal-title">{title}</h4>
+            <h4 className={styles["modal-title"]}>{title}</h4>
           </div>
-          <div className="modal-body">{children}</div>
+          <div className={styles["modal-body"]}>{children}</div>
           <ModalFooter
             disabled={disabled}
             actionTitle={actionTitle}
@@ -83,7 +89,7 @@ const ModalFooter = memo(function ModalFooter(
   const { deleteTitle, onDelete, actionTitle, onAction, onClose, disabled } =
     props;
   return (
-    <div className="modal-footer">
+    <div className={styles["modal-footer"]}>
       <button
         type="button"
         disabled={disabled}
@@ -133,9 +139,9 @@ const ModalInput = memo(function ModalInput(
   const { label, value, placeholder, onChange, ...rest } = props;
   return (
     <Modal {...rest}>
-      <div className="modal-input-container">
-        <label className="modal-input-label">{label}</label>
-        <div className="modal-input">
+      <div className={styles["modal-input-container"]}>
+        <label className={styles["modal-input-label"]}>{label}</label>
+        <div className={styles["modal-input"]}>
           <input
             className="form-input"
             value={value}

@@ -2,7 +2,7 @@ import type { ChangeEvent, JSX, KeyboardEvent, ReactNode } from "react";
 import { memo, useState } from "react";
 import { useNavigate } from "react-router";
 
-import "src/components/tablebar/index.css";
+import styles from "src/components/tablebar/index.module.css";
 
 interface TableBarProps {
   buttons?: ReactNode;
@@ -52,20 +52,20 @@ const TableBar = memo(function TableBar({
   if (onSettingsClick) {
     settingsComponent = (
       <i
-        className="fa fa-lg fa-cog tablebar-cog-icon"
+        className={`fa fa-lg fa-cog ${styles["tablebar-cog-icon"]}`}
         onClick={onSettingsClick}
       />
     );
   }
 
   return (
-    <div className="tablebar">
+    <div className={styles.tablebar}>
       <div>{buttons}</div>
-      <div className="tablebar-search-box">
+      <div className={styles["tablebar-search-box"]}>
         {settingsComponent}
-        <i className="fa fa-lg fa-search tablebar-search-icon" />
+        <i className={`fa fa-lg fa-search ${styles["tablebar-search-icon"]}`} />
         <input
-          className="tablebar-input"
+          className={styles["tablebar-input"]}
           type="text"
           value={searchValue}
           onKeyDown={onKeyDown}
@@ -73,7 +73,7 @@ const TableBar = memo(function TableBar({
         />
         {searchValue && (
           <i
-            className="fa fa-lg fa-times tablebar-reset-icon"
+            className={`fa fa-lg fa-times ${styles["tablebar-reset-icon"]}`}
             onClick={onSearchReset}
           />
         )}

@@ -13,7 +13,7 @@ import { Track } from "src/components/menu/track/index.tsx";
 import { PlaylistAdd } from "src/components/menu/track/playlistAdd.tsx";
 import { UserSettings } from "src/components/menu/usersettings.tsx";
 
-import "src/components/menu/index.css";
+import styles from "src/components/menu/index.module.css";
 
 const MENUS: Record<MenuType, ComponentType<MenuProps>> = {
   [menuTypes.TRACK]: Track,
@@ -22,7 +22,7 @@ const MENUS: Record<MenuType, ComponentType<MenuProps>> = {
   [menuTypes.USER_SETTINGS]: UserSettings,
 };
 
-const EMPTY_MENU = <menu className="menu" />;
+const EMPTY_MENU = <menu className={styles.menu} />;
 
 interface MenuComponentProps {
   menu: MenuState[];
@@ -44,7 +44,7 @@ const Menu = memo(function Menu({ menu }: MenuComponentProps): JSX.Element {
 
   return (
     <menu
-      className="menu menu-active"
+      className={`${styles.menu} ${styles["menu-active"]}`}
       data-toggle={MENU_DATA_VALUE}
       style={style}
       onContextMenu={onContextMenu}

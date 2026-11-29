@@ -8,8 +8,6 @@ import {
   useToasts,
 } from "src/providers/hooks.ts";
 
-import "src/components/site/index.css";
-
 import { Boundary } from "src/components/boundary/index.tsx";
 import { MenuBar } from "src/components/menubar/site/index.tsx";
 import { Preview } from "src/components/site/preview.tsx";

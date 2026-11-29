@@ -3,6 +3,8 @@ import { memo, useEffect, useRef, useState } from "react";
 
 import type { BoundActions } from "src/providers/dispatcher.ts";
 
+import styles from "src/components/settings/index.module.css";
+
 interface VolumeSliderProps {
   actions: BoundActions;
 }
@@ -42,22 +44,22 @@ const VolumeSlider = memo(function VolumeSlider({
     }
   }
 
-  let iconClass = "fa fa-lg fa-volume-up settings-volume-icon";
+  let iconClass = `fa fa-lg fa-volume-up ${styles["settings-volume-icon"]}`;
   if (volume <= 0) {
-    iconClass = "fa fa-lg fa-volume-off settings-volume-icon";
+    iconClass = `fa fa-lg fa-volume-off ${styles["settings-volume-icon"]}`;
   } else if (volume < 0.5) {
-    iconClass = "fa fa-lg fa-volume-down settings-volume-icon";
+    iconClass = `fa fa-lg fa-volume-down ${styles["settings-volume-icon"]}`;
   }
 
   return (
-    <div className="settings-slider-wrapper">
+    <div className={styles["settings-slider-wrapper"]}>
       <i className={iconClass} onClick={onResetVolume} />
       <input
         type="range"
         min="0.0"
         max="1.0"
         step="0.001"
-        className="settings-volume-slider"
+        className={styles["settings-volume-slider"]}
         value={volume}
         onChange={onVolumeInputChange}
       />

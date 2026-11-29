@@ -1,6 +1,8 @@
 import type { ChangeEvent, JSX, KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
+import styles from "src/components/table/index.module.css";
+
 interface InputCellProps {
   editable: boolean;
   title?: string;
@@ -51,7 +53,7 @@ function InputCell({
     return (
       <input
         ref={inputRef}
-        className="table-input"
+        className={styles["table-input"]}
         type="text"
         onBlur={onBlur}
         onKeyDown={onKeyDown}
