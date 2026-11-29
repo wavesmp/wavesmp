@@ -2,6 +2,7 @@
   text-align: center;
 }
 
-:global(.fa).routesLoadingIcon {
+/* The element selector outranks font awesome's .fa font size */
+i.routesLoadingIcon {
   font-size: 150px;
 }
