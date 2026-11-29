@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { memo } from "react";
 import { Link } from "react-router";
 
-import "src/components/table/paginationButtons.css";
+import styles from "src/components/table/paginationButtons.module.css";
 
 /* Should be an odd integer */
 const MAX_PAGINATION_BUTTONS = 5;
@@ -39,10 +39,7 @@ const PaginationButtons = memo(function PaginationButtons(
     if (pageNum > lastPage) {
       break;
     }
-    let className = "";
-    if (pageNum === currentPage) {
-      className = "active";
-    }
+    const className = pageNum === currentPage ? styles.active : "";
     qp.set("page", pageNum.toString());
     paginationButtons.push({
       className,
@@ -54,15 +51,15 @@ const PaginationButtons = memo(function PaginationButtons(
     return null;
   }
 
-  const previousPageClass = currentPage === 0 ? "disabled" : "";
-  const nextPageClass = currentPage === lastPage ? "disabled" : "";
+  const previousPageClass = currentPage === 0 ? styles.disabled : "";
+  const nextPageClass = currentPage === lastPage ? styles.disabled : "";
   qp.set("page", (currentPage - 1).toString());
   const prevSearch = qp.toString();
   qp.set("page", (currentPage + 1).toString());
   const nextSearch = qp.toString();
   return (
     <div className="text-center">
-      <ul className="pagination">
+      <ul className={styles.pagination}>
         <li>
           <Link
             to={{ pathname, search: prevSearch }}

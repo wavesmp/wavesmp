@@ -5,6 +5,8 @@ import { Link, useNavigate } from "react-router";
 import { routes } from "src/constants/index.ts";
 import { useAccount, useActions } from "src/providers/hooks.ts";
 
+import styles from "src/components/menu/index.module.css";
+
 const UserSettings = memo(function UserSettings(): JSX.Element {
   const navigate = useNavigate();
   const actions = useActions();
@@ -22,26 +24,26 @@ const UserSettings = memo(function UserSettings(): JSX.Element {
   };
 
   return (
-    <ul className="menu-bar">
-      <li className="menu-bar-header">
+    <ul className={styles["menu-bar"]}>
+      <li className={styles["menu-bar-header"]}>
         {userName}
-        <i className="fa fa-user menu-bar-item-icon" />
+        <i className={`fa fa-user ${styles["menu-bar-item-icon"]}`} />
       </li>
-      <li className="menu-bar-divider" />
+      <li className={styles["menu-bar-divider"]} />
       <li>
         <Link
-          className="menu-bar-item"
+          className={styles["menu-bar-item"]}
           to={routes.settings}
           onClick={onSettingsClick}
         >
           Account Settings
-          <i className="fa fa-cog menu-bar-item-icon" />
+          <i className={`fa fa-cog ${styles["menu-bar-item-icon"]}`} />
         </Link>
       </li>
       <li>
-        <div className="menu-bar-item" onClick={signOut}>
+        <div className={styles["menu-bar-item"]} onClick={signOut}>
           Sign Out
-          <i className="fa fa-sign-out menu-bar-item-icon" />
+          <i className={`fa fa-sign-out ${styles["menu-bar-item-icon"]}`} />
         </div>
       </li>
     </ul>

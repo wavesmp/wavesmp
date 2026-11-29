@@ -19,20 +19,26 @@
   border-top-color: #19b698;
 }
 
-.table > tbody > tr.common-table-row-selected > td:first-child {
+:global(.table) > tbody > tr.common-table-row-selected > td:first-child {
   padding-top: 1px;
 }
 
-.table > tbody > tr.common-table-row-selected > td:last-child {
+:global(.table) > tbody > tr.common-table-row-selected > td:last-child {
   padding-bottom: 1px;
 }
 
 @media only screen and (min-width: 768px) {
-  .table > tbody > tr.common-table-row-selected > td,
-  .table > tbody > tr.common-table-row-selected > td:first-child,
-  .table > tbody > tr.common-table-row-selected > td:last-child {
+  :global(.table) > tbody > tr.common-table-row-selected > td,
+  :global(.table) > tbody > tr.common-table-row-selected > td:first-child,
+  :global(.table) > tbody > tr.common-table-row-selected > td:last-child {
     padding: 7px;
   }
+}
+
+/* Keep the selected color on hover. The global .table-hover rule in
+ * src/styles/tables.css no longer matches the local class */
+:global(.table-hover) > tbody > tr.common-table-row-selected:hover {
+  background-color: var(--selected-color);
 }
 
 .common-columns-small-screen-hide {

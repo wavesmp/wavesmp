@@ -4,6 +4,8 @@ import { memo } from "react";
 import type { BoundActions } from "src/providers/dispatcher.ts";
 import type { Playing } from "src/types/stateTypes.ts";
 
+import styles from "src/components/menubar/main/trackplayer/index.module.css";
+
 const MAX_TITLE_LEN = 21;
 const MAX_ARTIST_LEN = 28;
 
@@ -27,8 +29,8 @@ const TrackInfo = memo(function TrackInfo(props: TrackInfoProps): JSX.Element {
   const trackArtist = shorten(props.trackArtist, MAX_ARTIST_LEN);
   return (
     <div>
-      <div className="trackplayer-info-title">{trackTitle}</div>
-      <div className="trackplayer-info-artist">{trackArtist}</div>
+      <div className={styles["trackplayer-info-title"]}>{trackTitle}</div>
+      <div className={styles["trackplayer-info-artist"]}>{trackArtist}</div>
     </div>
   );
 });
@@ -56,21 +58,27 @@ const LeftButtons = memo(function LeftButtons(
   let playOrPauseClass;
   let onPlayPauseClick;
   if (isPlaying) {
-    playOrPauseClass = "fa fa-lg fa-pause trackplayer-btn";
+    playOrPauseClass = `fa fa-lg fa-pause ${styles["trackplayer-btn"]}`;
     onPlayPauseClick = (): void => {
       actions.pause();
     };
   } else {
-    playOrPauseClass = "fa fa-lg fa-play trackplayer-btn";
+    playOrPauseClass = `fa fa-lg fa-play ${styles["trackplayer-btn"]}`;
     onPlayPauseClick = (): void => {
       void actions.play();
     };
   }
   return (
-    <div className="trackplayer-left">
-      <i className="fa fa-backward trackplayer-btn" onClick={onTrackPrevious} />
+    <div className={styles["trackplayer-left"]}>
+      <i
+        className={`fa fa-backward ${styles["trackplayer-btn"]}`}
+        onClick={onTrackPrevious}
+      />
       <i className={playOrPauseClass} onClick={onPlayPauseClick} />
-      <i className="fa fa-forward trackplayer-btn" onClick={onTrackNext} />
+      <i
+        className={`fa fa-forward ${styles["trackplayer-btn"]}`}
+        onClick={onTrackNext}
+      />
     </div>
   );
 });
@@ -97,17 +105,17 @@ const RightButtons = memo(function RightButtons(
   const { playing } = props;
   const { repeat, shuffle } = playing;
 
-  let repeatButtonClass = "fa fa-lg fa-repeat trackplayer-btn";
+  let repeatButtonClass = `fa fa-lg fa-repeat ${styles["trackplayer-btn"]}`;
   if (repeat) {
-    repeatButtonClass += " trackplayer-btn-active";
+    repeatButtonClass += ` ${styles["trackplayer-btn-active"]}`;
   }
 
-  let shuffleButtonClass = "fa fa-lg fa-random trackplayer-btn";
+  let shuffleButtonClass = `fa fa-lg fa-random ${styles["trackplayer-btn"]}`;
   if (shuffle) {
-    shuffleButtonClass += " trackplayer-btn-active";
+    shuffleButtonClass += ` ${styles["trackplayer-btn-active"]}`;
   }
   return (
-    <div className="trackplayer-right">
+    <div className={styles["trackplayer-right"]}>
       <i className={shuffleButtonClass} onClick={onShuffleClick} />
       <i className={repeatButtonClass} onClick={onRepeatClick} />
     </div>
@@ -125,7 +133,7 @@ const Player = memo(function Player({
   const { playing, actions } = props;
   const { track } = playing;
   return (
-    <div className="trackplayer" ref={ref}>
+    <div className={styles.trackplayer} ref={ref}>
       <LeftButtons playing={playing} actions={actions} />
       <TrackInfo trackTitle={track?.title} trackArtist={track?.artist} />
       <RightButtons playing={playing} actions={actions} />

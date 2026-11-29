@@ -4,8 +4,7 @@ import { Navigate, useLocation } from "react-router";
 
 import { useAccount } from "src/providers/hooks.ts";
 
-import "src/components/routes/index.css";
-
+import styles from "src/components/routes/index.module.css";
 import { getFrom } from "src/components/routes/routeState.ts";
 
 const LOADING_TIMEOUT = 4000;
@@ -16,8 +15,10 @@ interface RouteProps {
 
 function LoadingComponent(): JSX.Element {
   return (
-    <div className="absolute-center routes-loading">
-      <i className="fa fa-spinner fa-pulse routes-loading-icon" />
+    <div className={`absolute-center ${styles["routes-loading"]}`}>
+      <i
+        className={`fa fa-spinner fa-pulse ${styles["routes-loading-icon"]}`}
+      />
       <h1>Taking longer than usual...</h1>
     </div>
   );

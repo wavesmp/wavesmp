@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from "react-router";
 import type { BoundActions } from "src/providers/dispatcher.ts";
 
 import { getFrom } from "src/components/routes/routeState.ts";
+import styles from "src/components/site/index.module.css";
 
 // import { UserInput } from "src/components/site/userInput";
 
@@ -66,16 +67,16 @@ const SignIn = memo(function SignIn({ actions }: SignInProps): JSX.Element {
   // <div className='site-idp-separator'/>
 
   return (
-    <div className="site-main-left">
+    <div className={styles["site-main-left"]}>
       <h1>
         <strong>Waves Music Player</strong>
       </h1>
       <h2>Your Music</h2>
       <h2>On Any Device</h2>
       <h2>On Any Platform</h2>
-      <div className="site-login-separator" />
+      <div className={styles["site-login-separator"]} />
       <h3>Start playing now</h3>
-      <div className="site-google-button" ref={googleButtonRef} />
+      <div className={styles["site-google-button"]} ref={googleButtonRef} />
     </div>
   );
 });

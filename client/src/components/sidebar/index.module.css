@@ -59,7 +59,7 @@
 }
 
 /* We use both <a> and <span> for nav links. Add span for consistency */
-.nav > li > span {
+:global(.nav) > li > span {
   padding: 10px 15px;
 }
 

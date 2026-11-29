@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 
 import type { BoundActions } from "src/providers/dispatcher.ts";
 
+import styles from "src/components/settings/index.module.css";
 import type { Column } from "src/components/table/tableTypes.ts";
 
 interface SelectSettingsProps {
@@ -57,10 +58,10 @@ const SelectSettings = memo(function SelectSettings(
   } = props;
   return (
     <>
-      <div className="settings-columns">
-        <div className="settings-column">
+      <div className={styles["settings-columns"]}>
+        <div className={styles["settings-column"]}>
           <label>Theme</label>
-          <div className="settings-select-width">
+          <div className={styles["settings-select-width"]}>
             <select
               value={theme}
               onChange={onThemeChange}
@@ -71,9 +72,9 @@ const SelectSettings = memo(function SelectSettings(
             </select>
           </div>
         </div>
-        <div className="settings-column">
+        <div className={styles["settings-column"]}>
           <label>Rows Per Page</label>
-          <div className="settings-select-width">
+          <div className={styles["settings-select-width"]}>
             <select
               value={rowsPerPage ?? undefined}
               onChange={onRowsPerPageChange}
@@ -87,10 +88,10 @@ const SelectSettings = memo(function SelectSettings(
           </div>
         </div>
       </div>
-      <div className="settings-columns">
-        <div className="settings-column">
+      <div className={styles["settings-columns"]}>
+        <div className={styles["settings-column"]}>
           <label>Library Sort Key</label>
-          <div className="settings-select-width">
+          <div className={styles["settings-select-width"]}>
             <select
               className="form-input"
               value={librarySortKey}
@@ -104,7 +105,7 @@ const SelectSettings = memo(function SelectSettings(
             </select>
           </div>
         </div>
-        <div className="settings-column">
+        <div className={styles["settings-column"]}>
           <label>Library Sort Order</label>
           <button
             type="button"
@@ -123,8 +124,8 @@ const SelectSettings = memo(function SelectSettings(
           </button>
         </div>
       </div>
-      <div className="settings-columns">
-        <div className="settings-column">
+      <div className={styles["settings-columns"]}>
+        <div className={styles["settings-column"]}>
           <label>Actions</label>
           <button
             type="button"
@@ -134,7 +135,7 @@ const SelectSettings = memo(function SelectSettings(
             <i className="fa fa-lg fa-sign-out" /> Sign Out
           </button>
         </div>
-        <div className="settings-column">Version: 1.0.58</div>
+        <div className={styles["settings-column"]}>Version: 1.0.58</div>
       </div>
     </>
   );

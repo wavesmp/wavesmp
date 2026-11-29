@@ -15,8 +15,6 @@ import { VolumeSlider } from "src/components/settings/volumeslider.tsx";
 import { libraryColumns } from "src/components/table/columns.ts";
 import type { Column } from "src/components/table/tableTypes.ts";
 
-import "src/components/settings/index.css";
-
 const Settings = memo(function Settings(): JSX.Element {
   const actions = useActions();
   const selectorState = useSelectorState();

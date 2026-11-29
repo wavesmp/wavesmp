@@ -6,6 +6,8 @@ import * as constants from "src/constants/index.ts";
 import type { BoundActions } from "src/providers/dispatcher.ts";
 import type { Playlist, Playlists } from "src/types/playlistTypes.ts";
 
+import styles from "src/components/sidebar/index.module.css";
+
 interface PlaylistBarProps {
   ref?: Ref<HTMLDivElement>;
   actions: BoundActions;
@@ -64,17 +66,17 @@ const PlaylistBar = memo(function PlaylistBar({
       p.name !== constants.LIBRARY_NAME &&
       p.name !== constants.UPLOADS_NAME,
   );
-  let className = "sidebar-container-wide";
+  let className = styles["sidebar-container-wide"];
   if (isSliderVisible) {
-    className += " sidebar-container-player-visible";
+    className += ` ${styles["sidebar-container-player-visible"]}`;
   }
   return (
-    <div id="sidebar-container" className={className} ref={ref}>
+    <div id={styles["sidebar-container"]} className={className} ref={ref}>
       <ul className="nav">
         <li>
           <span onClick={onBackClick}>
             <i className="fa-fw fa fa-lg fa-arrow-left" />
-            <span className="sidebar-back-text">Back</span>
+            <span className={styles["sidebar-back-text"]}>Back</span>
           </span>
         </li>
         <li className="sidebar-playlist">

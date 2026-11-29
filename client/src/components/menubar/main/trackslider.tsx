@@ -4,7 +4,7 @@ import { memo, useEffect, useState } from "react";
 import type { BoundActions } from "src/providers/dispatcher.ts";
 import type { Track } from "src/types/trackTypes.ts";
 
-import "src/components/menubar/main/trackslider.css";
+import styles from "src/components/menubar/main/trackslider.module.css";
 
 interface TrackSliderProps {
   ref?: Ref<HTMLInputElement>;
@@ -64,7 +64,7 @@ const TrackSlider = memo(function TrackSlider({
       onTouchStart={onMouseDown}
       onTouchEnd={onMouseUp}
       onChange={onChange}
-      className="trackslider"
+      className={styles.trackslider}
     />
   );
 });

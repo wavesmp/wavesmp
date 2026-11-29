@@ -3,7 +3,7 @@ import { memo } from "react";
 
 import { useLayout, usePlaying, useSidebar } from "src/providers/hooks.ts";
 
-import "src/components/contentpage/index.css";
+import styles from "src/components/contentpage/index.module.css";
 
 interface ContentPageProps {
   title: string;
@@ -19,30 +19,27 @@ const ContentPage = memo(function ContentPage({
   const playing = usePlaying();
   const isSliderVisible = playing.track != null;
 
-  let className;
+  const classNames = [styles["contentpage-container"]];
   /* Usually, transitions are enabled on this element. However,
    * disable the transitions when moving from layouts, so that
    * the element can snap into place. Adding a new transition
    * for this case would conflict with the current one, so handle
    * it programmatically (no pure-CSS solution available AFAIK) */
   if (layout > 1) {
-    className = "contentpage-container-transition ";
-  } else {
-    className = "";
+    classNames.push(styles["contentpage-container-transition"]);
   }
-  className += "contentpage-container contentpage-container-";
-  if (sidebar) {
-    className += "wide";
-  } else {
-    className += "narrow";
-  }
+  classNames.push(
+    sidebar
+      ? styles["contentpage-container-wide"]
+      : styles["contentpage-container-narrow"],
+  );
   if (isSliderVisible) {
-    className += " contentpage-container-player-visible";
+    classNames.push(styles["contentpage-container-player-visible"]);
   }
   return (
-    <div className={className}>
-      <div className="contentpage-panel">
-        <div className="contentpage-title">
+    <div className={classNames.join(" ")}>
+      <div className={styles["contentpage-panel"]}>
+        <div className={styles["contentpage-title"]}>
           <h1>{title}</h1>
         </div>
         {children}
