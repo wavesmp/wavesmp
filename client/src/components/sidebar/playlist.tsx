@@ -79,7 +79,7 @@ const PlaylistBar = memo(function PlaylistBar({
             <span className={styles.sidebarBackText}>Back</span>
           </span>
         </li>
-        <li className="sidebar-playlist">
+        <li>
           <span
             onClick={onNewPlaylistClick}
             onDragOver={onDragOver}
