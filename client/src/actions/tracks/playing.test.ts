@@ -1,5 +1,4 @@
-import * as sinon from "sinon";
-import { assert, describe, it } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import { actionTypes } from "src/actionTypes/index.ts";
 import { Player } from "src/player/index.ts";
@@ -10,50 +9,45 @@ import * as actions from "src/actions/tracks/playing.ts";
 describe("#playing()", () => {
   it("#pause()", () => {
     const player = new Player({});
-    const playerMock = sinon.mock(player);
-    playerMock.expects("pause").once().withExactArgs();
+    const pauseSpy = vi.spyOn(player, "pause").mockReturnValue(undefined);
 
-    const dispatchMock = sinon.mock();
+    const dispatchMock = vi.fn();
     assert.isDefined(actionTypes.PLAYING_PAUSE);
-    dispatchMock.once().withExactArgs({
-      type: actionTypes.PLAYING_PAUSE,
-    });
 
     const thunk = actions.pause();
     callThunk(thunk, dispatchMock, undefined, { player });
 
-    dispatchMock.verify();
-    playerMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith({
+      type: actionTypes.PLAYING_PAUSE,
+    });
+    expect(pauseSpy).toHaveBeenCalledExactlyOnceWith();
   });
 
   it("#play()", async () => {
     const player = new Player({});
-    const playerMock = sinon.mock(player);
-    playerMock.expects("play").once().withExactArgs();
+    const playSpy = vi.spyOn(player, "play").mockResolvedValue();
 
-    const dispatchMock = sinon.mock();
+    const dispatchMock = vi.fn();
     assert.isDefined(actionTypes.PLAYING_PLAY);
-    dispatchMock.once().withExactArgs({
-      type: actionTypes.PLAYING_PLAY,
-    });
 
     const thunk = actions.play();
     await callThunk(thunk, dispatchMock, undefined, { player });
 
-    dispatchMock.verify();
-    playerMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith({
+      type: actionTypes.PLAYING_PLAY,
+    });
+    expect(playSpy).toHaveBeenCalledExactlyOnceWith();
   });
 
   it("#seek()", () => {
     const newTime = 3;
     const player = new Player({});
-    const playerMock = sinon.mock(player);
-    playerMock.expects("seek").once().withExactArgs(newTime);
+    const seekSpy = vi.spyOn(player, "seek").mockResolvedValue();
 
     const thunk = actions.seek(newTime);
     callThunk(thunk, undefined, undefined, { player });
 
-    playerMock.verify();
+    expect(seekSpy).toHaveBeenCalledExactlyOnceWith(newTime);
   });
 
   it("#repeatToggle()", () => {

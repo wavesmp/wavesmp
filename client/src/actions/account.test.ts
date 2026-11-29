@@ -1,6 +1,5 @@
 import { LocalStorage } from "node-localstorage";
-import * as sinon from "sinon";
-import { assert, describe, it, vi } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import { actionTypes } from "src/actionTypes/index.ts";
 import { Auth } from "src/auth/index.ts";
@@ -49,31 +48,20 @@ describe("#account()", () => {
       settings: { columns, rowsPerPage, theme },
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
-    const localStateMock = sinon.mock(localState);
-    const localStateExpect = localStateMock.expects("setItem").thrice();
+    const setItemSpy = vi.spyOn(localState, "setItem").mockResolvedValue();
 
     callThunk(thunk, dispatchMock, undefined, { localState });
 
-    const firstLocalStateCall = localStateExpect.firstCall;
-    assert.isTrue(
-      firstLocalStateCall.calledWithExactly("columns", [...columns]),
-    );
-
-    const secondLocalStateCall = localStateExpect.secondCall;
-    assert.isTrue(
-      secondLocalStateCall.calledWithExactly("rowsPerPage", rowsPerPage),
-    );
-
-    const thirdLocalStateCall = localStateExpect.thirdCall;
-    assert.isTrue(thirdLocalStateCall.calledWithExactly("theme", theme));
+    expect(setItemSpy).toHaveBeenCalledTimes(3);
+    expect(setItemSpy).toHaveBeenNthCalledWith(1, "columns", [...columns]);
+    expect(setItemSpy).toHaveBeenNthCalledWith(2, "rowsPerPage", rowsPerPage);
+    expect(setItemSpy).toHaveBeenNthCalledWith(3, "theme", theme);
 
     assert.strictEqual(mockDoc.documentElement.className, "theme-testTheme");
 
-    dispatchMock.verify();
-    localStateMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
     deleteLocation(localStorage);
   });
 
@@ -87,30 +75,27 @@ describe("#account()", () => {
 
     const action = { type: actionTypes.ACCOUNT_LOGIN, user: null };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
-    const authMock = sinon.mock(auth);
-    authMock.expects("signOut").once().withExactArgs(testIdp);
+    const signOutSpy = vi.spyOn(auth, "signOut").mockResolvedValue();
 
-    const localStateMock = sinon.mock(localState);
-    localStateMock
-      .expects("getItem")
-      .once()
-      .withExactArgs("lastIdp")
-      .returns(testIdp);
-    localStateMock.expects("setItem").once().withExactArgs("lastIdp", "");
+    const getItemSpy = vi
+      .spyOn(localState, "getItem")
+      .mockResolvedValue(testIdp);
+    const setItemSpy = vi.spyOn(localState, "setItem").mockResolvedValue();
 
-    const wsMock = sinon.mock(ws);
-    wsMock.expects("setOnConnect").once().withExactArgs(null);
+    const setOnConnectSpy = vi
+      .spyOn(ws, "setOnConnect")
+      .mockReturnValue(undefined);
 
     await callThunk(thunk, dispatchMock, undefined, { auth, ws, localState });
 
-    dispatchMock.verify();
-    authMock.verify();
-    localStateMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(signOutSpy).toHaveBeenCalledExactlyOnceWith(testIdp);
+    expect(getItemSpy).toHaveBeenCalledExactlyOnceWith("lastIdp");
+    expect(setItemSpy).toHaveBeenCalledExactlyOnceWith("lastIdp", "");
+    expect(setOnConnectSpy).toHaveBeenCalledExactlyOnceWith(null);
     deleteLocation(localStorage);
-    wsMock.verify();
   });
 
   it("sign in auth not verified", async () => {
@@ -119,24 +104,15 @@ describe("#account()", () => {
 
     const thunk = actions.signIn(testIdp);
 
-    const authMock = sinon.mock(auth);
-    authMock.expects("signIn").once().withExactArgs(testIdp);
-    authMock
-      .expects("tryAutoLogin")
-      .once()
-      .withExactArgs(testIdp)
-      .returns(testToken);
+    const signInSpy = vi.spyOn(auth, "signIn").mockResolvedValue("");
+    const tryAutoLoginSpy = vi
+      .spyOn(auth, "tryAutoLogin")
+      .mockResolvedValue(testToken);
 
-    const wsMock = sinon.mock(ws);
     const loginErr = new Error("Waves internal server error");
-    wsMock
-      .expects("sendAckedMessage")
-      .once()
-      .withExactArgs(actionTypes.ACCOUNT_LOGIN, {
-        token: testToken,
-        idp: testIdp,
-      })
-      .rejects(loginErr);
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockRejectedValue(loginErr);
 
     try {
       await callThunk(thunk, undefined, undefined, { auth, ws });
@@ -145,8 +121,12 @@ describe("#account()", () => {
       assert.strictEqual(err, loginErr);
     }
 
-    authMock.verify();
-    wsMock.verify();
+    expect(signInSpy).toHaveBeenCalledExactlyOnceWith(testIdp);
+    expect(tryAutoLoginSpy).toHaveBeenCalledExactlyOnceWith(testIdp);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.ACCOUNT_LOGIN,
+      { token: testToken, idp: testIdp },
+    );
   });
 
   it("sign in successful", async () => {
@@ -160,35 +140,20 @@ describe("#account()", () => {
 
     const action = { type: actionTypes.ACCOUNT_LOGIN, user: testUser };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
-    const authMock = sinon.mock(auth);
-    authMock.expects("signIn").once().withExactArgs(testIdp);
-    authMock
-      .expects("tryAutoLogin")
-      .once()
-      .withExactArgs(testIdp)
-      .returns(testToken);
+    const signInSpy = vi.spyOn(auth, "signIn").mockResolvedValue("");
+    const tryAutoLoginSpy = vi
+      .spyOn(auth, "tryAutoLogin")
+      .mockResolvedValue(testToken);
 
-    const localStateMock = sinon.mock(localState);
-    localStateMock.expects("setItem").once().withExactArgs("lastIdp", testIdp);
+    const setItemSpy = vi.spyOn(localState, "setItem").mockResolvedValue();
 
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendAckedMessage")
-      .once()
-      .withExactArgs(actionTypes.ACCOUNT_LOGIN, {
-        token: testToken,
-        idp: testIdp,
-      })
-      .resolves(testUser);
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockResolvedValue(testUser);
 
-    const playerMock = sinon.mock(player);
-    playerMock
-      .expects("login")
-      .once()
-      .withExactArgs(testIdp, testUser.idpId, testToken);
+    const loginSpy = vi.spyOn(player, "login").mockReturnValue(undefined);
 
     await callThunk(thunk, dispatchMock, undefined, {
       auth,
@@ -197,11 +162,19 @@ describe("#account()", () => {
       ws,
     });
 
-    dispatchMock.verify();
-    authMock.verify();
-    wsMock.verify();
-    playerMock.verify();
-    localStateMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(signInSpy).toHaveBeenCalledExactlyOnceWith(testIdp);
+    expect(tryAutoLoginSpy).toHaveBeenCalledExactlyOnceWith(testIdp);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.ACCOUNT_LOGIN,
+      { token: testToken, idp: testIdp },
+    );
+    expect(loginSpy).toHaveBeenCalledExactlyOnceWith(
+      testIdp,
+      testUser.idpId,
+      testToken,
+    );
+    expect(setItemSpy).toHaveBeenCalledExactlyOnceWith("lastIdp", testIdp);
 
     deleteLocation(localStorage);
   });
@@ -211,11 +184,9 @@ describe("#account()", () => {
     const element = {} as HTMLElement;
     const onSignIn = (): void => undefined;
 
-    const authMock = sinon.mock(auth);
-    authMock
-      .expects("renderButton")
-      .once()
-      .withExactArgs(testIdp, element, onSignIn);
+    const renderButtonSpy = vi
+      .spyOn(auth, "renderButton")
+      .mockReturnValue(undefined);
 
     callThunk(
       actions.renderSignInButton(testIdp, element, onSignIn),
@@ -224,6 +195,10 @@ describe("#account()", () => {
       { auth },
     );
 
-    authMock.verify();
+    expect(renderButtonSpy).toHaveBeenCalledExactlyOnceWith(
+      testIdp,
+      element,
+      onSignIn,
+    );
   });
 });

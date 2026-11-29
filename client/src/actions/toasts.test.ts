@@ -1,5 +1,4 @@
-import * as sinon from "sinon";
-import { assert, describe, it } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import { actionTypes } from "src/actionTypes/index.ts";
 import { callThunk } from "src/testUtil/index.ts";
@@ -16,20 +15,15 @@ describe("#toasts()", () => {
     const firstAction = { type: actionTypes.TOAST_ADD, toast };
     const secondAction = { type: actionTypes.TOAST_REMOVE, id: toast.id };
 
-    const dispatchMock = sinon.mock();
-    const dispatchExpect = dispatchMock.twice();
+    const dispatchMock = vi.fn();
 
     callThunk(thunk, dispatchMock);
 
     await sleep(timeout + 1);
 
-    const firstDispatchCall = dispatchExpect.firstCall;
-    assert.isTrue(firstDispatchCall.calledWithExactly(firstAction));
-
-    const secondDispatchCall = dispatchExpect.secondCall;
-    assert.isTrue(secondDispatchCall.calledWithExactly(secondAction));
-
-    dispatchMock.verify();
+    expect(dispatchMock).toHaveBeenCalledTimes(2);
+    expect(dispatchMock).toHaveBeenNthCalledWith(1, firstAction);
+    expect(dispatchMock).toHaveBeenNthCalledWith(2, secondAction);
   });
 
   it("#toastRemove()", () => {

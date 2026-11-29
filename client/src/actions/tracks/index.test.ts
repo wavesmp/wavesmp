@@ -1,5 +1,4 @@
-import * as sinon from "sinon";
-import { assert, describe, it } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import { actionTypes } from "src/actionTypes/index.ts";
 import {
@@ -47,34 +46,30 @@ describe("#tracks()", () => {
     assert.isDefined(actionTypes.TRACK_TOGGLE);
     const thunk = actions.trackToggle(track2.id, testPlaylistName2, testIndex);
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs({
+    const dispatchMock = vi.fn();
+
+    const sendBestEffortSpy = vi
+      .spyOn(ws, "sendBestEffortMessage")
+      .mockReturnValue(undefined);
+
+    const trackToggleSpy = vi.spyOn(player, "trackToggle").mockResolvedValue();
+
+    const playing = { playlist: testPlaylistName1 };
+    const tracks = { playing, libraries };
+    callThunk(thunk, dispatchMock, () => ({ tracks }), { player, ws });
+
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith({
       type: actionTypes.TRACK_TOGGLE,
       playlistName: testPlaylistName2,
       index: testIndex,
       track: track2,
       oldPlaylistName: testPlaylistName1,
     });
-
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendBestEffortMessage")
-      .once()
-      .withExactArgs(actionTypes.PLAYLIST_ADD, {
-        playlistName: NOW_PLAYING_NAME,
-        trackIds: [track2.id],
-      });
-
-    const playerMock = sinon.mock(player);
-    playerMock.expects("trackToggle").once().withExactArgs(track2);
-
-    const playing = { playlist: testPlaylistName1 };
-    const tracks = { playing, libraries };
-    callThunk(thunk, dispatchMock, () => ({ tracks }), { player, ws });
-
-    dispatchMock.verify();
-    playerMock.verify();
-    wsMock.verify();
+    expect(trackToggleSpy).toHaveBeenCalledExactlyOnceWith(track2);
+    expect(sendBestEffortSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.PLAYLIST_ADD,
+      { playlistName: NOW_PLAYING_NAME, trackIds: [track2.id] },
+    );
   });
 
   it("track toggle default playlist", () => {
@@ -85,24 +80,22 @@ describe("#tracks()", () => {
     const thunk = actions.trackToggle(track2.id, NOW_PLAYING_NAME, testIndex);
 
     assert.isDefined(actionTypes.TRACK_TOGGLE);
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs({
+    const dispatchMock = vi.fn();
+
+    const trackToggleSpy = vi.spyOn(player, "trackToggle").mockResolvedValue();
+
+    const playing = { playlist: testPlaylistName1 };
+    const tracks = { playing, libraries };
+    callThunk(thunk, dispatchMock, () => ({ tracks }), { player });
+
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith({
       type: actionTypes.TRACK_TOGGLE,
       playlistName: NOW_PLAYING_NAME,
       index: testIndex,
       track: track2,
       oldPlaylistName: testPlaylistName1,
     });
-
-    const playerMock = sinon.mock(player);
-    playerMock.expects("trackToggle").once().withExactArgs(track2);
-
-    const playing = { playlist: testPlaylistName1 };
-    const tracks = { playing, libraries };
-    callThunk(thunk, dispatchMock, () => ({ tracks }), { player });
-
-    dispatchMock.verify();
-    playerMock.verify();
+    expect(trackToggleSpy).toHaveBeenCalledExactlyOnceWith(track2);
   });
 
   it("track next on playlist without search", async () => {
@@ -114,28 +107,14 @@ describe("#tracks()", () => {
 
     assert.isDefined(actionTypes.TRACK_NEXT);
     const expectedTrack = normalizeTrack(track2, 1);
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs({
-      type: actionTypes.TRACK_NEXT,
-      nextTrack: expectedTrack,
-      playlistName,
-    });
+    const dispatchMock = vi.fn();
 
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendBestEffortMessage")
-      .once()
-      .withExactArgs(actionTypes.PLAYLIST_ADD, {
-        playlistName: NOW_PLAYING_NAME,
-        trackIds: [track2.id],
-      });
+    const sendBestEffortSpy = vi
+      .spyOn(ws, "sendBestEffortMessage")
+      .mockReturnValue(undefined);
 
     const isPlaying = true;
-    const playerMock = sinon.mock(player);
-    playerMock
-      .expects("trackNext")
-      .once()
-      .withExactArgs(expectedTrack, isPlaying);
+    const trackNextSpy = vi.spyOn(player, "trackNext").mockResolvedValue();
 
     const playing = { playlist: playlistName, isPlaying, shuffle: false };
     const playlist = {
@@ -147,9 +126,19 @@ describe("#tracks()", () => {
     const tracks = { playing, playlists, libraries };
     await callThunk(thunk, dispatchMock, () => ({ tracks }), { player, ws });
 
-    dispatchMock.verify();
-    playerMock.verify();
-    wsMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith({
+      type: actionTypes.TRACK_NEXT,
+      nextTrack: expectedTrack,
+      playlistName,
+    });
+    expect(trackNextSpy).toHaveBeenCalledExactlyOnceWith(
+      expectedTrack,
+      isPlaying,
+    );
+    expect(sendBestEffortSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.PLAYLIST_ADD,
+      { playlistName: NOW_PLAYING_NAME, trackIds: [track2.id] },
+    );
   });
 
   it("track prev on default playlist with search", async () => {
@@ -174,19 +163,10 @@ describe("#tracks()", () => {
     const thunk = actions.trackPrevious(URLSearchParams);
 
     assert.isDefined(actionTypes.TRACK_NEXT);
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs({
-      type: actionTypes.TRACK_NEXT,
-      nextTrack: expectedTrack1,
-      playlistName,
-    });
+    const dispatchMock = vi.fn();
 
     const isPlaying = true;
-    const playerMock = sinon.mock(player);
-    playerMock
-      .expects("trackNext")
-      .once()
-      .withExactArgs(expectedTrack1, isPlaying);
+    const trackNextSpy = vi.spyOn(player, "trackNext").mockResolvedValue();
 
     const playing = { playlist: playlistName, isPlaying, shuffle: false };
     const playlist = {
@@ -198,8 +178,15 @@ describe("#tracks()", () => {
     const tracks = { playing, playlists, libraries: librariesCopy };
     await callThunk(thunk, dispatchMock, () => ({ tracks }), { player });
 
-    dispatchMock.verify();
-    playerMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith({
+      type: actionTypes.TRACK_NEXT,
+      nextTrack: expectedTrack1,
+      playlistName,
+    });
+    expect(trackNextSpy).toHaveBeenCalledExactlyOnceWith(
+      expectedTrack1,
+      isPlaying,
+    );
   });
 
   it("initial library add", () => {
@@ -220,12 +207,11 @@ describe("#tracks()", () => {
 
     const action = { type: actionTypes.TRACKS_ADD, lib: updatedLib, libName };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
     callThunk(thunk, dispatchMock, getState);
 
-    dispatchMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
   });
 
   it("library update", () => {
@@ -252,12 +238,11 @@ describe("#tracks()", () => {
       libName,
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
     callThunk(thunk, dispatchMock, getState);
 
-    dispatchMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
   });
 
   it("#tracksUpload()", async () => {
@@ -289,69 +274,69 @@ describe("#tracks()", () => {
 
     const thunk = actions.tracksUpload(sourceType);
 
-    const playerMock = sinon.mock(player);
-    playerMock
-      .expects("upload")
-      .once()
-      .withExactArgs(sourceType, uploadValues)
-      .returns(uploadValues.map((uploadValue) => Promise.resolve(uploadValue)));
+    /* The fixture's file is partial, so cast to the upload return type */
+    const uploadResults = uploadValues.map((uploadValue) =>
+      Promise.resolve(uploadValue),
+    ) as unknown as ReturnType<Player["upload"]>;
+    const uploadSpy = vi.spyOn(player, "upload").mockReturnValue(uploadResults);
 
     assert.isDefined(actionTypes.TRACKS_ADD);
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendAckedMessage")
-      .once()
-      .withExactArgs(actionTypes.TRACKS_ADD, {
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockResolvedValue(undefined);
+
+    const pauseSpy = vi.spyOn(player, "pause").mockReturnValue(undefined);
+
+    const dispatchMock = vi.fn();
+
+    await callThunk(thunk, dispatchMock, getState, { player, ws });
+
+    expect(uploadSpy).toHaveBeenCalledExactlyOnceWith(sourceType, uploadValues);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.TRACKS_ADD,
+      {
         /* The server gets the track info, without the file */
         tracks: uploadValues.map((uploadValue) => {
           const track: Partial<typeof uploadValue> = { ...uploadValue };
           delete track.file;
           return track;
         }),
-      });
+      },
+    );
+    expect(pauseSpy).toHaveBeenCalledExactlyOnceWith();
 
-    playerMock.expects("pause").once().withExactArgs();
-
-    const dispatchMock = sinon.mock();
-    const dispatchExpect = dispatchMock.exactly(6);
-
-    await callThunk(thunk, dispatchMock, getState, { player, ws });
+    expect(dispatchMock).toHaveBeenCalledTimes(6);
+    const dispatchCalls = dispatchMock.mock.calls;
 
     assert.isDefined(actionTypes.TRACKS_INFO_UPDATE);
     const uploadIds = Object.keys(uploads);
-    const firstDispatchCall = dispatchExpect.firstCall;
-    assert.isTrue(
-      firstDispatchCall.calledWithExactly({
-        type: actionTypes.TRACKS_INFO_UPDATE,
-        ids: uploadIds,
-        key: "state",
-        value: "uploading",
-        libName: UPLOADS_NAME,
-      }),
-    );
+    expect(dispatchMock).toHaveBeenNthCalledWith(1, {
+      type: actionTypes.TRACKS_INFO_UPDATE,
+      ids: uploadIds,
+      key: "state",
+      value: "uploading",
+      libName: UPLOADS_NAME,
+    });
 
-    const secondDispatchCall = dispatchExpect.secondCall;
-    assert.isTrue(
-      secondDispatchCall.calledWithExactly({
-        type: actionTypes.TRACKS_INFO_UPDATE,
-        ids: uploadIds,
-        key: "uploadProgress",
-        value: 0,
-        libName: UPLOADS_NAME,
-      }),
-    );
+    expect(dispatchMock).toHaveBeenNthCalledWith(2, {
+      type: actionTypes.TRACKS_INFO_UPDATE,
+      ids: uploadIds,
+      key: "uploadProgress",
+      value: 0,
+      libName: UPLOADS_NAME,
+    });
 
     assert.isDefined(actionTypes.TOAST_ADD);
-    const thirdDispatchCall = dispatchExpect.thirdCall;
-    const thirdCallArgs = thirdDispatchCall.args;
+    const thirdCallArgs = dispatchCalls[2];
+    assert.isDefined(thirdCallArgs);
     assert.lengthOf(thirdCallArgs, 1);
     const thirdCallArg: unknown = thirdCallArgs[0];
     /* Toast add function */
     assert.isFunction(thirdCallArg);
 
     assert.isDefined(actionTypes.TOAST_ADD);
-    const fourthDispatchCall = dispatchExpect.getCall(3);
-    const fourthCallArgs = fourthDispatchCall.args;
+    const fourthCallArgs = dispatchCalls[3];
+    assert.isDefined(fourthCallArgs);
     assert.lengthOf(fourthCallArgs, 1);
     const fourthCallArg: unknown = fourthCallArgs[0];
     /* Toast add function */
@@ -359,24 +344,17 @@ describe("#tracks()", () => {
 
     assert.isDefined(actionTypes.TRACKS_DELETE);
     const uploadedIds = new Set(uploadIds);
-    const fifthDispatchCall = dispatchExpect.getCall(4);
-    assert.isTrue(
-      fifthDispatchCall.calledWithExactly({
-        type: actionTypes.TRACKS_DELETE,
-        deleteIds: uploadedIds,
-        libName: UPLOADS_NAME,
-      }),
-    );
+    expect(dispatchMock).toHaveBeenNthCalledWith(5, {
+      type: actionTypes.TRACKS_DELETE,
+      deleteIds: uploadedIds,
+      libName: UPLOADS_NAME,
+    });
 
-    const sixthDispatchCall = dispatchExpect.getCall(5);
-    const sixthCallArgs = sixthDispatchCall.args;
+    const sixthCallArgs = dispatchCalls[5];
+    assert.isDefined(sixthCallArgs);
     assert.lengthOf(sixthCallArgs, 1);
     const sixthCallArg: unknown = sixthCallArgs[0];
     assert.isFunction(sixthCallArg);
-
-    dispatchMock.verify();
-    playerMock.verify();
-    wsMock.verify();
   });
 
   it("#tracksRemove()", async () => {
@@ -414,25 +392,25 @@ describe("#tracks()", () => {
       index: null,
     };
 
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendAckedMessage")
-      .once()
-      .withExactArgs(actionTypes.TRACKS_REMOVE, {
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockResolvedValue(undefined);
+
+    await callThunk(thunk, dispatchMock, () => ({ tracks, account }), { ws });
+
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.TRACKS_REMOVE,
+      {
         playlistName: testPlaylistName1,
         selection: [
           [0, track1.id],
           [1, track2.id],
         ],
-      });
-
-    await callThunk(thunk, dispatchMock, () => ({ tracks, account }), { ws });
-
-    dispatchMock.verify();
-    wsMock.verify();
+      },
+    );
   });
 
   it("#tracksInfoUpdate()", async () => {
@@ -451,19 +429,19 @@ describe("#tracks()", () => {
     const thunk = actions.tracksInfoUpdate(id, key, value, libName);
 
     assert.isDefined(actionTypes.TRACKS_INFO_UPDATE);
-    const dispatchMock = sinon.mock();
-    dispatchMock.once().withExactArgs(action);
+    const dispatchMock = vi.fn();
 
-    const wsMock = sinon.mock(ws);
-    wsMock
-      .expects("sendAckedMessage")
-      .once()
-      .withExactArgs(actionTypes.TRACKS_INFO_UPDATE, { id, key, value });
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockResolvedValue(undefined);
 
     await callThunk(thunk, dispatchMock, undefined, { ws });
 
-    dispatchMock.verify();
-    wsMock.verify();
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith(action);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.TRACKS_INFO_UPDATE,
+      { id, key, value },
+    );
   });
 
   it("#tracksLocalInfoUpdate()", () => {
