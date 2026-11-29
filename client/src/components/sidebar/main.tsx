@@ -26,9 +26,9 @@ const MainBar = memo(function MainBar({
   };
 
   const { pathname, playlists, isSliderVisible } = props;
-  let className = styles["sidebar-container-narrow"];
+  let className = styles.sidebarContainerNarrow;
   if (isSliderVisible) {
-    className += ` ${styles["sidebar-container-player-visible"]}`;
+    className += ` ${styles.sidebarContainerPlayerVisible}`;
   }
 
   const menuBarItems = [
@@ -46,7 +46,7 @@ const MainBar = memo(function MainBar({
     },
   ];
   return (
-    <div id={styles["sidebar-container"]} className={className} ref={ref}>
+    <div id={styles.sidebarContainer} className={className} ref={ref}>
       <ul className="nav">
         {menuBarItems.map((sample) => (
           <PlaylistLink
@@ -65,9 +65,7 @@ const MainBar = memo(function MainBar({
         <li>
           <Link
             className={
-              pathname === constants.routes.upload
-                ? styles["sidebar-active"]
-                : ""
+              pathname === constants.routes.upload ? styles.sidebarActive : ""
             }
             to={constants.routes.upload}
           >
@@ -77,9 +75,7 @@ const MainBar = memo(function MainBar({
         <li>
           <Link
             className={
-              pathname === constants.routes.settings
-                ? styles["sidebar-active"]
-                : ""
+              pathname === constants.routes.settings ? styles.sidebarActive : ""
             }
             to={constants.routes.settings}
           >
@@ -102,8 +98,7 @@ const PlaylistLink = memo(function PlaylistLink(
   props: PlaylistLinkProps,
 ): JSX.Element {
   const { itemPathname, playlist, pathname, className } = props;
-  const activeClassName =
-    pathname === itemPathname ? styles["sidebar-active"] : "";
+  const activeClassName = pathname === itemPathname ? styles.sidebarActive : "";
   const search = playlist?.search ?? "";
   const to = { pathname: itemPathname, search };
   return (

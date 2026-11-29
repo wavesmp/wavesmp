@@ -53,7 +53,7 @@ function renderShelf(): JSX.Element {
   }
   return (
     <div>
-      <div className={styles["tablepage-tablebar"]}>
+      <div className={styles.tablepageTablebar}>
         <div>
           <div className="shelf shelf-btn" />
           <div className="shelf shelf-btn" />
@@ -93,11 +93,11 @@ const TablePageData = memo(function TablePageData(
             routerSearchString={routerSearchString}
             onSettingsClick={onSettingsClick}
           />
-          <h3 className={styles["tablepage-msg"]}>No data</h3>
+          <h3 className={styles.tablepageMsg}>No data</h3>
         </div>
       );
     }
-    return <h3 className={styles["tablepage-msg"]}>{noDataMsg}</h3>;
+    return <h3 className={styles.tablepageMsg}>{noDataMsg}</h3>;
   }
   return (
     <>

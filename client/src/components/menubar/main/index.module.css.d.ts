@@ -1,10 +1,10 @@
 declare const styles: {
-  readonly "menu-bar-icon": string;
-  readonly "menubar-main-header": string;
-  readonly "menubar-main-logo": string;
-  readonly "menubar-main-logo-name": string;
-  readonly "menubar-player-visible": string;
-  readonly "menubar-transition": string;
+  readonly menuBarIcon: string;
+  readonly menubarMainHeader: string;
+  readonly menubarMainLogo: string;
+  readonly menubarMainLogoName: string;
+  readonly menubarPlayerVisible: string;
+  readonly menubarTransition: string;
 };
 
 export = styles;

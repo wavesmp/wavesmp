@@ -9,18 +9,18 @@ interface UserInputProps {
 }
 
 const UserInput = memo(function UserInput(props: UserInputProps): JSX.Element {
-  let iconClass = `fa fa-lg fa-fw common-tablemenubar-input-icon ${styles["site-input-icon"]} `;
+  let iconClass = `fa fa-lg fa-fw common-tablemenubar-input-icon ${styles.siteInputIcon} `;
   const { placeholder, iconClass: additionalIconClass } = props;
   if (additionalIconClass) {
     iconClass += additionalIconClass;
   }
 
   return (
-    <div className={styles["site-input-box"]}>
+    <div className={styles.siteInputBox}>
       <i className={iconClass} />
       <input
         type="text"
-        className={styles["site-input"]}
+        className={styles.siteInput}
         placeholder={placeholder}
       />
     </div>

@@ -9,11 +9,8 @@ interface ItemProps {
 
 function LibraryDelete({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
-      <i className={`fa fa-lg fa-trash-o ${styles["menu-track-delete"]}`} />
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
+      <i className={`fa fa-lg fa-trash-o ${styles.menuTrackDelete}`} />
       &nbsp;&nbsp;Delete
     </li>
   );
@@ -21,11 +18,8 @@ function LibraryDelete({ onClick }: ItemProps): JSX.Element {
 
 function PlaylistRemove({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
-      <i className={`fa fa-lg fa-times ${styles["menu-track-remove"]}`} />
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
+      <i className={`fa fa-lg fa-times ${styles.menuTrackRemove}`} />
       &nbsp;&nbsp;Remove
     </li>
   );
@@ -33,11 +27,8 @@ function PlaylistRemove({ onClick }: ItemProps): JSX.Element {
 
 function Download({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
-      <i className={`fa fa-lg fa-download ${styles["menu-track-download"]}`} />
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
+      <i className={`fa fa-lg fa-download ${styles.menuTrackDownload}`} />
       &nbsp;&nbsp;Download
     </li>
   );
@@ -45,11 +36,8 @@ function Download({ onClick }: ItemProps): JSX.Element {
 
 function PlaylistAdd({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
-      <i className={`fa fa-lg fa-plus-circle ${styles["menu-track-add"]}`} />
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
+      <i className={`fa fa-lg fa-plus-circle ${styles.menuTrackAdd}`} />
       &nbsp;&nbsp;Add to Playlist...
     </li>
   );
@@ -57,12 +45,9 @@ function PlaylistAdd({ onClick }: ItemProps): JSX.Element {
 
 function Back({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
       <i
-        className={`fa fa-lg fa-chevron-circle-left ${styles["menu-track-back"]}`}
+        className={`fa fa-lg fa-chevron-circle-left ${styles.menuTrackBack}`}
       />
       &nbsp;&nbsp;Back
     </li>
@@ -71,11 +56,8 @@ function Back({ onClick }: ItemProps): JSX.Element {
 
 function NowPlayingAdd({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
-      <i className={`fa fa-lg fa-plus ${styles["menu-track-add"]}`} />
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
+      <i className={`fa fa-lg fa-plus ${styles.menuTrackAdd}`} />
       &nbsp;&nbsp;Add to Now Playing
     </li>
   );
@@ -83,11 +65,8 @@ function NowPlayingAdd({ onClick }: ItemProps): JSX.Element {
 
 function Play({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
-      <i className={`fa fa-lg fa-play ${styles["menu-track-play"]}`} />
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
+      <i className={`fa fa-lg fa-play ${styles.menuTrackPlay}`} />
       &nbsp;&nbsp;Play
     </li>
   );
@@ -95,11 +74,8 @@ function Play({ onClick }: ItemProps): JSX.Element {
 
 function Pause({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
-      <i className={`fa fa-lg fa-pause ${styles["menu-track-pause"]}`} />
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
+      <i className={`fa fa-lg fa-pause ${styles.menuTrackPause}`} />
       &nbsp;&nbsp;Pause
     </li>
   );
@@ -107,11 +83,8 @@ function Pause({ onClick }: ItemProps): JSX.Element {
 
 function PlayResume({ onClick }: ItemProps): JSX.Element {
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
-      <i className={`fa fa-lg fa-play-circle ${styles["menu-track-play"]}`} />
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
+      <i className={`fa fa-lg fa-play-circle ${styles.menuTrackPlay}`} />
       &nbsp;&nbsp;Resume
     </li>
   );
@@ -132,10 +105,7 @@ const PlaylistAddItem = memo(function PlaylistAddItem(
 
   const { name } = props;
   return (
-    <li
-      className={`btn btn-default ${styles["menu-track-item"]}`}
-      onClick={onClick}
-    >
+    <li className={`btn btn-default ${styles.menuTrackItem}`} onClick={onClick}>
       <i className="fa fa-lg fa-list" />
       &nbsp;&nbsp;{name}
     </li>

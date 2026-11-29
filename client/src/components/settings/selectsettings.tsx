@@ -58,10 +58,10 @@ const SelectSettings = memo(function SelectSettings(
   } = props;
   return (
     <>
-      <div className={styles["settings-columns"]}>
-        <div className={styles["settings-column"]}>
+      <div className={styles.settingsColumns}>
+        <div className={styles.settingsColumn}>
           <label>Theme</label>
-          <div className={styles["settings-select-width"]}>
+          <div className={styles.settingsSelectWidth}>
             <select
               value={theme}
               onChange={onThemeChange}
@@ -72,9 +72,9 @@ const SelectSettings = memo(function SelectSettings(
             </select>
           </div>
         </div>
-        <div className={styles["settings-column"]}>
+        <div className={styles.settingsColumn}>
           <label>Rows Per Page</label>
-          <div className={styles["settings-select-width"]}>
+          <div className={styles.settingsSelectWidth}>
             <select
               value={rowsPerPage ?? undefined}
               onChange={onRowsPerPageChange}
@@ -88,10 +88,10 @@ const SelectSettings = memo(function SelectSettings(
           </div>
         </div>
       </div>
-      <div className={styles["settings-columns"]}>
-        <div className={styles["settings-column"]}>
+      <div className={styles.settingsColumns}>
+        <div className={styles.settingsColumn}>
           <label>Library Sort Key</label>
-          <div className={styles["settings-select-width"]}>
+          <div className={styles.settingsSelectWidth}>
             <select
               className="form-input"
               value={librarySortKey}
@@ -105,7 +105,7 @@ const SelectSettings = memo(function SelectSettings(
             </select>
           </div>
         </div>
-        <div className={styles["settings-column"]}>
+        <div className={styles.settingsColumn}>
           <label>Library Sort Order</label>
           <button
             type="button"
@@ -124,8 +124,8 @@ const SelectSettings = memo(function SelectSettings(
           </button>
         </div>
       </div>
-      <div className={styles["settings-columns"]}>
-        <div className={styles["settings-column"]}>
+      <div className={styles.settingsColumns}>
+        <div className={styles.settingsColumn}>
           <label>Actions</label>
           <button
             type="button"
@@ -135,7 +135,7 @@ const SelectSettings = memo(function SelectSettings(
             <i className="fa fa-lg fa-sign-out" /> Sign Out
           </button>
         </div>
-        <div className={styles["settings-column"]}>Version: 1.0.58</div>
+        <div className={styles.settingsColumn}>Version: 1.0.58</div>
       </div>
     </>
   );

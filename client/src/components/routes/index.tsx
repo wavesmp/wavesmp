@@ -15,10 +15,8 @@ interface RouteProps {
 
 function LoadingComponent(): JSX.Element {
   return (
-    <div className={`absolute-center ${styles["routes-loading"]}`}>
-      <i
-        className={`fa fa-spinner fa-pulse ${styles["routes-loading-icon"]}`}
-      />
+    <div className={`absolute-center ${styles.routesLoading}`}>
+      <i className={`fa fa-spinner fa-pulse ${styles.routesLoadingIcon}`} />
       <h1>Taking longer than usual...</h1>
     </div>
   );

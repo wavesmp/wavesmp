@@ -66,17 +66,17 @@ const PlaylistBar = memo(function PlaylistBar({
       p.name !== constants.LIBRARY_NAME &&
       p.name !== constants.UPLOADS_NAME,
   );
-  let className = styles["sidebar-container-wide"];
+  let className = styles.sidebarContainerWide;
   if (isSliderVisible) {
-    className += ` ${styles["sidebar-container-player-visible"]}`;
+    className += ` ${styles.sidebarContainerPlayerVisible}`;
   }
   return (
-    <div id={styles["sidebar-container"]} className={className} ref={ref}>
+    <div id={styles.sidebarContainer} className={className} ref={ref}>
       <ul className="nav">
         <li>
           <span onClick={onBackClick}>
             <i className="fa-fw fa fa-lg fa-arrow-left" />
-            <span className={styles["sidebar-back-text"]}>Back</span>
+            <span className={styles.sidebarBackText}>Back</span>
           </span>
         </li>
         <li className="sidebar-playlist">

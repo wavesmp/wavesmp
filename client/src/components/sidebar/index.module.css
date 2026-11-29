@@ -1,5 +1,5 @@
 /* Mobile sidebar. Collapses to the bottom */
-#sidebar-container {
+#sidebarContainer {
   float: left;
   background: var(--sidebar-color);
   bottom: 0px;
@@ -8,8 +8,8 @@
   text-align: center;
 }
 
-#sidebar-container > ul > li > a,
-#sidebar-container > ul > li > span {
+#sidebarContainer > ul > li > a,
+#sidebarContainer > ul > li > span {
   font-family: "Open Sans", sans-serif;
   border: 0;
   padding-top: 15px;
@@ -23,7 +23,7 @@
   overflow: hidden;
 }
 
-#sidebar-container .sidebar-active {
+#sidebarContainer .sidebarActive {
   /* Active matches body-color to look pressed */
   background-color: var(--body-color);
   color: var(--sidebar-color-active-icon);
@@ -31,29 +31,29 @@
 }
 
 /* float left collapses sidebar to bottom */
-#sidebar-container > ul > li {
+#sidebarContainer > ul > li {
   float: left;
   padding-left: 0px;
   min-width: var(--sidebar-width);
 }
 
 /* When in wide view (e.g. viewing playlists), stack sidebar items */
-#sidebar-container.sidebar-container-wide > ul > li {
+#sidebarContainer.sidebarContainerWide > ul > li {
   float: none;
 }
 
-#sidebar-container > ul > li > a:hover,
-#sidebar-container > ul > li > span:hover {
+#sidebarContainer > ul > li > a:hover,
+#sidebarContainer > ul > li > span:hover {
   background: var(--sidebar-color-hover);
   color: var(--sidebar-icons-color-hover);
 }
 
-#sidebar-container.sidebar-container-wide > ul > li > a,
-#sidebar-container.sidebar-container-wide > ul > li > span {
+#sidebarContainer.sidebarContainerWide > ul > li > a,
+#sidebarContainer.sidebarContainerWide > ul > li > span {
   text-align: left;
 }
 
-#sidebar-container.sidebar-container-wide > ul > li {
+#sidebarContainer.sidebarContainerWide > ul > li {
   background: var(--sidebar-color);
   color: var(--sidebar-icons-color);
 }
@@ -64,48 +64,48 @@
 }
 
 /* Main bar transition */
-#sidebar-container.mainbartransition-enter {
+#sidebarContainer.mainbartransitionEnter {
   bottom: 0px;
   transform: translateY(100%);
 }
 
-#sidebar-container.mainbartransition-enter.mainbartransition-enter-active {
+#sidebarContainer.mainbartransitionEnter.mainbartransitionEnterActive {
   bottom: 0px;
   transform: translateY(0%);
   transition: transform var(--sidebar-leave-timeout) ease
     var(--sidebar-leave-timeout);
 }
 
-#sidebar-container.mainbartransition-exit {
+#sidebarContainer.mainbartransitionExit {
   bottom: 0px;
   transform: translateY(0%);
 }
 
-#sidebar-container.mainbartransition-exit.mainbartransition-exit-active {
+#sidebarContainer.mainbartransitionExit.mainbartransitionExitActive {
   bottom: 0px;
   transform: translateY(100%);
   transition: transform var(--sidebar-leave-timeout) ease;
 }
 
 /* Playlist bar transition */
-#sidebar-container.playlistbartransition-enter {
+#sidebarContainer.playlistbartransitionEnter {
   bottom: 0px;
   transform: translateY(100%);
 }
 
-#sidebar-container.playlistbartransition-enter.playlistbartransition-enter-active {
+#sidebarContainer.playlistbartransitionEnter.playlistbartransitionEnterActive {
   bottom: 0px;
   transform: translateY(0%);
   transition: transform var(--sidebar-leave-timeout) ease
     var(--sidebar-leave-timeout);
 }
 
-#sidebar-container.playlistbartransition-exit {
+#sidebarContainer.playlistbartransitionExit {
   bottom: 0px;
   transform: translateY(0%);
 }
 
-#sidebar-container.playlistbartransition-exit.playlistbartransition-exit-active {
+#sidebarContainer.playlistbartransitionExit.playlistbartransitionExitActive {
   bottom: 0px;
   transform: translateY(100%);
   transition: transform var(--sidebar-leave-timeout) ease;
@@ -113,40 +113,40 @@
 
 @media only screen and (min-width: 768px) {
   /* Desktop */
-  #sidebar-container {
+  #sidebarContainer {
     height: 100%;
     top: var(--menubar-height);
     transition: top 0.8s cubic-bezier(0.02, 0.01, 0.47, 1);
   }
 
-  #sidebar-container.sidebar-container-narrow {
+  #sidebarContainer.sidebarContainerNarrow {
     width: var(--sidebar-width);
   }
 
-  #sidebar-container.sidebar-container-wide {
+  #sidebarContainer.sidebarContainerWide {
     width: var(--playlistbar-width);
   }
 
-  #sidebar-container.sidebar-container-player-visible {
+  #sidebarContainer.sidebarContainerPlayerVisible {
     top: calc(var(--menubar-height) + var(--trackslider-width));
   }
 
-  #sidebar-container > ul > li {
+  #sidebarContainer > ul > li {
     width: 100%;
   }
 
-  #sidebar-container.sidebar-container-wide > ul > li > a,
-  #sidebar-container.sidebar-container-wide > ul > li > span {
+  #sidebarContainer.sidebarContainerWide > ul > li > a,
+  #sidebarContainer.sidebarContainerWide > ul > li > span {
     padding: 20px 15px;
   }
 
   /* Main bar transition */
-  #sidebar-container.mainbartransition-enter {
+  #sidebarContainer.mainbartransitionEnter {
     width: var(--transitionbar-width);
     transform: rotateY(90deg);
   }
 
-  #sidebar-container.mainbartransition-enter.mainbartransition-enter-active {
+  #sidebarContainer.mainbartransitionEnter.mainbartransitionEnterActive {
     width: var(--sidebar-width);
     transform: rotateY(0deg);
     transition:
@@ -154,12 +154,12 @@
       width var(--sidebar-leave-timeout) ease var(--sidebar-leave-timeout);
   }
 
-  #sidebar-container.mainbartransition-exit {
+  #sidebarContainer.mainbartransitionExit {
     width: var(--sidebar-width);
     transform: rotateY(0deg);
   }
 
-  #sidebar-container.mainbartransition-exit.mainbartransition-exit-active {
+  #sidebarContainer.mainbartransitionExit.mainbartransitionExitActive {
     width: var(--transitionbar-width);
     transform: rotateY(90deg);
     transition:
@@ -168,12 +168,12 @@
   }
 
   /* Playlist bar transition */
-  #sidebar-container.playlistbartransition-enter {
+  #sidebarContainer.playlistbartransitionEnter {
     width: var(--transitionbar-width);
     transform: rotateY(90deg);
   }
 
-  #sidebar-container.playlistbartransition-enter.playlistbartransition-enter-active {
+  #sidebarContainer.playlistbartransitionEnter.playlistbartransitionEnterActive {
     width: var(--playlistbar-width);
     transform: rotateY(0deg);
     transition:
@@ -181,12 +181,12 @@
       width var(--sidebar-leave-timeout) ease var(--sidebar-leave-timeout);
   }
 
-  #sidebar-container.playlistbartransition-exit {
+  #sidebarContainer.playlistbartransitionExit {
     width: var(--playlistbar-width);
     transform: rotateY(0deg);
   }
 
-  #sidebar-container.playlistbartransition-exit.playlistbartransition-exit-active {
+  #sidebarContainer.playlistbartransitionExit.playlistbartransitionExitActive {
     width: var(--transitionbar-width);
     transform: rotateY(90deg);
     transition:
@@ -195,6 +195,6 @@
   }
 }
 
-.sidebar-back-text {
+.sidebarBackText {
   padding: 0px 15px;
 }

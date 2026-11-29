@@ -47,19 +47,19 @@ const Modal = memo(function Modal(props: ModalProps): JSX.Element {
   const { title, disabled, actionTitle, deleteTitle, children } = props;
   return (
     <div className="fixed-full-page modal">
-      <div className={styles["modal-dialog"]}>
-        <div className={styles["modal-content"]} data-toggle={MODAL_DATA_VALUE}>
-          <div className={styles["modal-header"]}>
+      <div className={styles.modalDialog}>
+        <div className={styles.modalContent} data-toggle={MODAL_DATA_VALUE}>
+          <div className={styles.modalHeader}>
             <button
               type="button"
-              className={styles["modal-close"]}
+              className={styles.modalClose}
               onClick={onClose}
             >
               <span>&times;</span>
             </button>
-            <h4 className={styles["modal-title"]}>{title}</h4>
+            <h4 className={styles.modalTitle}>{title}</h4>
           </div>
-          <div className={styles["modal-body"]}>{children}</div>
+          <div className={styles.modalBody}>{children}</div>
           <ModalFooter
             disabled={disabled}
             actionTitle={actionTitle}
@@ -89,7 +89,7 @@ const ModalFooter = memo(function ModalFooter(
   const { deleteTitle, onDelete, actionTitle, onAction, onClose, disabled } =
     props;
   return (
-    <div className={styles["modal-footer"]}>
+    <div className={styles.modalFooter}>
       <button
         type="button"
         disabled={disabled}
@@ -139,9 +139,9 @@ const ModalInput = memo(function ModalInput(
   const { label, value, placeholder, onChange, ...rest } = props;
   return (
     <Modal {...rest}>
-      <div className={styles["modal-input-container"]}>
-        <label className={styles["modal-input-label"]}>{label}</label>
-        <div className={styles["modal-input"]}>
+      <div className={styles.modalInputContainer}>
+        <label className={styles.modalInputLabel}>{label}</label>
+        <div className={styles.modalInput}>
           <input
             className="form-input"
             value={value}

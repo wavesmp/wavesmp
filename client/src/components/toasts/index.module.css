@@ -1,52 +1,52 @@
-.toasts-container {
+.toastsContainer {
   position: fixed;
   top: 12px;
   right: 12px;
 }
 
-.toast-container {
+.toastContainer {
   display: flex;
   background-color: var(--toast-background-color);
   margin-bottom: 10px;
   border-radius: 5px;
 }
 
-.toast-bar {
+.toastBar {
   width: 5px;
   border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
 }
 
-.toast-bar-success {
+.toastBarSuccess {
   background-color: var(--toast-success-color);
 }
 
-.toast-bar-error {
+.toastBarError {
   background-color: var(--toast-error-color);
 }
 
-.toast-content {
+.toastContent {
   display: flex;
   align-items: center;
 }
 
-.toast-icon-container {
+.toastIconContainer {
   margin: 20px;
 }
 
-.toast-icon-container-success {
+.toastIconContainerSuccess {
   color: var(--toast-success-color);
 }
 
-.toast-icon-container-error {
+.toastIconContainerError {
   color: var(--toast-error-color);
 }
 
-.toast-text-container {
+.toastTextContainer {
   margin: 12px 5px;
   color: var(--toast-text-color);
 }
 
-.toast-close {
+.toastClose {
   margin: 20px 15px 20px 30px;
 }

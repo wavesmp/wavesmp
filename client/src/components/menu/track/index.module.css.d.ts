@@ -1,13 +1,13 @@
 declare const styles: {
-  readonly "menu-track": string;
-  readonly "menu-track-add": string;
-  readonly "menu-track-back": string;
-  readonly "menu-track-delete": string;
-  readonly "menu-track-download": string;
-  readonly "menu-track-item": string;
-  readonly "menu-track-pause": string;
-  readonly "menu-track-play": string;
-  readonly "menu-track-remove": string;
+  readonly menuTrack: string;
+  readonly menuTrackAdd: string;
+  readonly menuTrackBack: string;
+  readonly menuTrackDelete: string;
+  readonly menuTrackDownload: string;
+  readonly menuTrackItem: string;
+  readonly menuTrackPause: string;
+  readonly menuTrackPlay: string;
+  readonly menuTrackRemove: string;
 };
 
 export = styles;

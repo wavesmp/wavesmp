@@ -64,8 +64,8 @@ const MenuBar = memo(function MenuBar({
 
   let trackSlider = null;
   let trackPlayer = null;
-  const logoClassNames = [styles["menubar-main-logo"]];
-  const logoNameClassNames = [styles["menubar-main-logo-name"]];
+  const logoClassNames = [styles.menubarMainLogo];
+  const logoNameClassNames = [styles.menubarMainLogoName];
   if (isPlayerVisible) {
     /* Usually, transitions are enabled when the player is visible.
      * However, disable the transition when player is becoming visible
@@ -73,12 +73,12 @@ const MenuBar = memo(function MenuBar({
      * for this case would conflict with the current one, so handle
      * it programmatically (no pure-CSS solution available AFAIK). */
     if (prevPlayerVisible || layout !== 0) {
-      logoClassNames.push(styles["menubar-transition"]);
-      logoNameClassNames.push(styles["menubar-transition"]);
+      logoClassNames.push(styles.menubarTransition);
+      logoNameClassNames.push(styles.menubarTransition);
     }
 
-    logoClassNames.push(styles["menubar-player-visible"]);
-    logoNameClassNames.push(styles["menubar-player-visible"]);
+    logoClassNames.push(styles.menubarPlayerVisible);
+    logoNameClassNames.push(styles.menubarPlayerVisible);
     trackPlayer = (
       <TrackPlayer
         key={0}
@@ -99,7 +99,7 @@ const MenuBar = memo(function MenuBar({
   }
 
   return (
-    <header className={styles["menubar-main-header"]}>
+    <header className={styles.menubarMainHeader}>
       <Link to={routes.defaultRoute}>
         <LogoSvg className={logoClassNames.join(" ")} />
         <span className={logoNameClassNames.join(" ")}>WAVES</span>
@@ -112,11 +112,11 @@ const MenuBar = memo(function MenuBar({
         {trackPlayer}
       </CSSTransitionGroup>
       <i
-        className={`fa fa-lg fa-globe ${styles["menu-bar-icon"]}`}
+        className={`fa fa-lg fa-globe ${styles.menuBarIcon}`}
         onClick={onNotificationsClick}
       />
       <i
-        className={`fa fa-lg fa-user ${styles["menu-bar-icon"]}`}
+        className={`fa fa-lg fa-user ${styles.menuBarIcon}`}
         onClick={onUserSettingsClick}
       />
       <CSSTransitionGroup

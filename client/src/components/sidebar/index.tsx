@@ -16,17 +16,17 @@ import { MainBar } from "src/components/sidebar/main.tsx";
 import { PlaylistBar } from "src/components/sidebar/playlist.tsx";
 
 const mainBarTransition: CSSTransitionClassNames = {
-  enter: styles["mainbartransition-enter"],
-  enterActive: styles["mainbartransition-enter-active"],
-  exit: styles["mainbartransition-exit"],
-  exitActive: styles["mainbartransition-exit-active"],
+  enter: styles.mainbartransitionEnter,
+  enterActive: styles.mainbartransitionEnterActive,
+  exit: styles.mainbartransitionExit,
+  exitActive: styles.mainbartransitionExitActive,
 };
 
 const playlistBarTransition: CSSTransitionClassNames = {
-  enter: styles["playlistbartransition-enter"],
-  enterActive: styles["playlistbartransition-enter-active"],
-  exit: styles["playlistbartransition-exit"],
-  exitActive: styles["playlistbartransition-exit-active"],
+  enter: styles.playlistbartransitionEnter,
+  enterActive: styles.playlistbartransitionEnterActive,
+  exit: styles.playlistbartransitionExit,
+  exitActive: styles.playlistbartransitionExitActive,
 };
 
 interface SideBarProps {

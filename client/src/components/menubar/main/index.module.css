@@ -1,4 +1,4 @@
-.menubar-main-header {
+.menubarMainHeader {
   min-height: var(--menubar-height);
   /* Needed to hide content in case user scrolls up */
   background: var(--body-color);
@@ -8,7 +8,7 @@
 }
 
 /* Logo */
-.menubar-main-logo {
+.menubarMainLogo {
   display: inline;
   position: relative;
   width: 102px;
@@ -20,7 +20,7 @@
   fill: var(--title-color);
 }
 
-.menubar-main-logo.menubar-player-visible.menubar-transition {
+.menubarMainLogo.menubarPlayerVisible.menubarTransition {
   transition:
     opacity 1s ease,
     left 1s ease,
@@ -28,7 +28,7 @@
     transform 1s ease;
 }
 
-.menubar-main-logo.menubar-player-visible {
+.menubarMainLogo.menubarPlayerVisible {
   left: 0px;
   width: 0px;
   opacity: 0;
@@ -36,7 +36,7 @@
 }
 
 @media only screen and (min-width: 516px) {
-  .menubar-main-logo.menubar-player-visible {
+  .menubarMainLogo.menubarPlayerVisible {
     opacity: 1;
     width: 102px;
     left: 0;
@@ -45,18 +45,18 @@
 }
 
 @media only screen and (min-width: 768px) {
-  .menubar-main-logo.menubar-player-visible {
+  .menubarMainLogo.menubarPlayerVisible {
     left: 36px;
     transform: scaleX(1);
   }
 }
 
 /* Logo name */
-.menubar-main-logo-name.menubar-player-visible {
+.menubarMainLogoName.menubarPlayerVisible {
   transition: opacity 1s ease;
 }
 
-.menubar-main-logo-name {
+.menubarMainLogoName {
   opacity: 1;
   position: absolute;
   top: 22px;
@@ -71,17 +71,17 @@
   transform: scaleX(2);
 }
 
-.menubar-main-logo-name.menubar-player-visible {
+.menubarMainLogoName.menubarPlayerVisible {
   opacity: 0;
 }
 
 @media only screen and (min-width: 1025px) {
-  .menubar-main-logo-name.menubar-player-visible {
+  .menubarMainLogoName.menubarPlayerVisible {
     opacity: 1;
   }
 }
 
-.menu-bar-icon {
+.menuBarIcon {
   margin: 20px 20px 0 0;
   list-style: none;
   font-size: 14px;
@@ -93,7 +93,7 @@
 }
 
 @media only screen and (min-width: 516px) {
-  .menu-bar-icon {
+  .menuBarIcon {
     opacity: 1;
     pointer-events: auto;
   }

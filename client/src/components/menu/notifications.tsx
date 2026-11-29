@@ -13,28 +13,28 @@ const Notifications = memo(function Notifications(): JSX.Element {
   };
 
   return (
-    <ul className={styles["menu-bar"]}>
-      <li className={styles["menu-bar-header"]}>
+    <ul className={styles.menuBar}>
+      <li className={styles.menuBarHeader}>
         Notifications
-        <i className={`fa fa-globe ${styles["menu-bar-item-icon"]}`} />
+        <i className={`fa fa-globe ${styles.menuBarItemIcon}`} />
       </li>
-      <li className={styles["menu-bar-divider"]} />
+      <li className={styles.menuBarDivider} />
       <li>
-        <div className={styles["menu-bar-item"]} onClick={onUnsupportedClick}>
+        <div className={styles.menuBarItem} onClick={onUnsupportedClick}>
           File name mismatches
-          <i className={`fa fa-file-text ${styles["menu-bar-item-icon"]}`} />
+          <i className={`fa fa-file-text ${styles.menuBarItemIcon}`} />
         </div>
       </li>
       <li>
-        <div className={styles["menu-bar-item"]} onClick={onUnsupportedClick}>
+        <div className={styles.menuBarItem} onClick={onUnsupportedClick}>
           Missing metadata
-          <i className={`fa fa-tags ${styles["menu-bar-item-icon"]}`} />
+          <i className={`fa fa-tags ${styles.menuBarItemIcon}`} />
         </div>
       </li>
       <li>
-        <div className={styles["menu-bar-item"]} onClick={onUnsupportedClick}>
+        <div className={styles.menuBarItem} onClick={onUnsupportedClick}>
           Missing files
-          <i className={`fa fa-file-o ${styles["menu-bar-item-icon"]}`} />
+          <i className={`fa fa-file-o ${styles.menuBarItemIcon}`} />
         </div>
       </li>
     </ul>

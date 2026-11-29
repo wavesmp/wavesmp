@@ -1,6 +1,6 @@
 declare const styles: {
-  readonly "tablepage-msg": string;
-  readonly "tablepage-tablebar": string;
+  readonly tablepageMsg: string;
+  readonly tablepageTablebar: string;
 };
 
 export = styles;

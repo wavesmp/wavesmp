@@ -1,14 +1,14 @@
 declare const styles: {
-  readonly "settings-add-icon": string;
-  readonly "settings-column": string;
-  readonly "settings-column-item": string;
-  readonly "settings-column-label": string;
-  readonly "settings-columns": string;
-  readonly "settings-del-icon": string;
-  readonly "settings-select-width": string;
-  readonly "settings-slider-wrapper": string;
-  readonly "settings-volume-icon": string;
-  readonly "settings-volume-slider": string;
+  readonly settingsAddIcon: string;
+  readonly settingsColumn: string;
+  readonly settingsColumnItem: string;
+  readonly settingsColumnLabel: string;
+  readonly settingsColumns: string;
+  readonly settingsDelIcon: string;
+  readonly settingsSelectWidth: string;
+  readonly settingsSliderWrapper: string;
+  readonly settingsVolumeIcon: string;
+  readonly settingsVolumeSlider: string;
 };
 
 export = styles;

@@ -24,26 +24,26 @@ const UserSettings = memo(function UserSettings(): JSX.Element {
   };
 
   return (
-    <ul className={styles["menu-bar"]}>
-      <li className={styles["menu-bar-header"]}>
+    <ul className={styles.menuBar}>
+      <li className={styles.menuBarHeader}>
         {userName}
-        <i className={`fa fa-user ${styles["menu-bar-item-icon"]}`} />
+        <i className={`fa fa-user ${styles.menuBarItemIcon}`} />
       </li>
-      <li className={styles["menu-bar-divider"]} />
+      <li className={styles.menuBarDivider} />
       <li>
         <Link
-          className={styles["menu-bar-item"]}
+          className={styles.menuBarItem}
           to={routes.settings}
           onClick={onSettingsClick}
         >
           Account Settings
-          <i className={`fa fa-cog ${styles["menu-bar-item-icon"]}`} />
+          <i className={`fa fa-cog ${styles.menuBarItemIcon}`} />
         </Link>
       </li>
       <li>
-        <div className={styles["menu-bar-item"]} onClick={signOut}>
+        <div className={styles.menuBarItem} onClick={signOut}>
           Sign Out
-          <i className={`fa fa-sign-out ${styles["menu-bar-item-icon"]}`} />
+          <i className={`fa fa-sign-out ${styles.menuBarItemIcon}`} />
         </div>
       </li>
     </ul>

@@ -1,7 +1,7 @@
 declare const styles: {
-  readonly "site-input": string;
-  readonly "site-input-box": string;
-  readonly "site-input-icon": string;
+  readonly siteInput: string;
+  readonly siteInputBox: string;
+  readonly siteInputIcon: string;
 };
 
 export = styles;

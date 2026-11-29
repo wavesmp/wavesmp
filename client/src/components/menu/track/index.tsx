@@ -121,7 +121,7 @@ const Track = memo(function Track(props: MenuProps): JSX.Element {
 
   const { bulk, playlistName } = props;
   return (
-    <div className={styles["menu-track"]}>
+    <div className={styles.menuTrack}>
       {!bulk && getPlayOrPauseAction()}
 
       {playlistName !== NOW_PLAYING_NAME && playlistName !== UPLOADS_NAME && (

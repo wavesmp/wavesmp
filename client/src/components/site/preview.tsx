@@ -13,14 +13,14 @@ const Preview = memo(function Preview(props: PreviewProps): JSX.Element {
   const { theme } = props;
   const imgSrc = theme === "dark" ? wmpDarkImgUrl : wmpLightImgUrl;
   return (
-    <div className={styles["site-main-right"]}>
-      <div className={styles["site-main-browser"]}>
-        <div className={styles["site-main-browser-bar"]}>
-          <div className={styles["site-main-browser-close"]} />
-          <div className={styles["site-main-browser-min"]} />
-          <div className={styles["site-main-browser-max"]} />
+    <div className={styles.siteMainRight}>
+      <div className={styles.siteMainBrowser}>
+        <div className={styles.siteMainBrowserBar}>
+          <div className={styles.siteMainBrowserClose} />
+          <div className={styles.siteMainBrowserMin} />
+          <div className={styles.siteMainBrowserMax} />
         </div>
-        <img src={imgSrc} className={styles["site-main-browser-img"]} />
+        <img src={imgSrc} className={styles.siteMainBrowserImg} />
       </div>
     </div>
   );

@@ -1,8 +1,8 @@
-.site-input-box {
+.siteInputBox {
   margin-top: 19px;
 }
 
-.site-input-box input {
+.siteInputBox input {
   width: 100%;
   background-color: var(--input-background-color);
   color: #fff;
@@ -10,13 +10,13 @@
   border-radius: 4px;
 }
 
-.site-input-icon {
+.siteInputIcon {
   position: relative;
   top: 0px;
   left: 10px;
 }
 
-.site-input {
+.siteInput {
   line-height: 35px;
   padding-left: 43px;
   margin-left: -25px;

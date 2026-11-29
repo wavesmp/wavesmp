@@ -1,4 +1,4 @@
-.menu-track {
+.menuTrack {
   margin: 0px;
   padding: 5px 0px;
   width: var(--menu-width);
@@ -8,7 +8,7 @@
   border-radius: 4px;
 }
 
-.menu-track-item {
+.menuTrackItem {
   display: block;
   padding: 3px 20px;
   clear: both;
@@ -21,34 +21,34 @@
   cursor: pointer;
 }
 
-.menu-track-item:hover {
+.menuTrackItem:hover {
   color: #262626;
   background-color: var(--dropdown-color-light);
 }
 
-.menu-track-delete {
+.menuTrackDelete {
   color: #696969;
 }
 
-.menu-track-remove {
+.menuTrackRemove {
   color: #c11313;
 }
 
-.menu-track-play {
+.menuTrackPlay {
   color: #52ca19;
 }
-.menu-track-pause {
+.menuTrackPause {
   color: #f17b10;
 }
 
-.menu-track-add {
+.menuTrackAdd {
   color: #4aa3df;
 }
 
-.menu-track-download {
+.menuTrackDownload {
   color: #505050;
 }
 
-.menu-track-back {
+.menuTrackBack {
   color: #4aa3df;
 }

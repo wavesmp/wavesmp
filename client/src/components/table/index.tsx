@@ -416,12 +416,12 @@ const Table = memo(function Table({
           {displayItems.map((sample) => {
             const classNames = [];
             if (selection.has(sample.index)) {
-              classNames.push(styles["common-table-row-selected"]);
+              classNames.push(styles.commonTableRowSelected);
             }
             if (sample.index === reorderTopIndex) {
-              classNames.push(styles["common-table-row-reorder-bottom"]);
+              classNames.push(styles.commonTableRowReorderBottom);
             } else if (sample.index === reorderBottomIndex) {
-              classNames.push(styles["common-table-row-reorder-top"]);
+              classNames.push(styles.commonTableRowReorderTop);
             }
             return (
               <tr

@@ -40,7 +40,7 @@ const Modal = memo(function Modal({
   const Component = MODALS[type];
   return (
     <>
-      <div className={`fixed-full-page ${styles["modal-backdrop"]}`} />
+      <div className={`fixed-full-page ${styles.modalBackdrop}`} />
       <Component {...modalProps} />
     </>
   );

@@ -32,20 +32,20 @@ const Column = memo(function Column({
   if (sortKey === attribute) {
     if (ascending) {
       qp.set("order", "desc");
-      iconClass = `fa fa-sort-asc ${styles["table-sortable-icon"]}`;
+      iconClass = `fa fa-sort-asc ${styles.tableSortableIcon}`;
     } else {
       qp.set("order", "asc");
-      iconClass = `fa fa-sort-desc ${styles["table-sortable-icon"]}`;
+      iconClass = `fa fa-sort-desc ${styles.tableSortableIcon}`;
     }
   } else {
     qp.set("sortKey", attribute);
-    iconClass = `fa fa-sort ${styles["table-sortable-icon"]}`;
+    iconClass = `fa fa-sort ${styles.tableSortableIcon}`;
   }
 
   return (
     <th>
       <Link
-        className={styles["table-sortable"]}
+        className={styles.tableSortable}
         to={{ pathname, search: qp.toString() }}
       >
         {title}

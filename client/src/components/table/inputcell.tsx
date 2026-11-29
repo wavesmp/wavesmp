@@ -53,7 +53,7 @@ function InputCell({
     return (
       <input
         ref={inputRef}
-        className={styles["table-input"]}
+        className={styles.tableInput}
         type="text"
         onBlur={onBlur}
         onKeyDown={onKeyDown}

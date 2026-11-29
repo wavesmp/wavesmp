@@ -19,27 +19,27 @@ const ContentPage = memo(function ContentPage({
   const playing = usePlaying();
   const isSliderVisible = playing.track != null;
 
-  const classNames = [styles["contentpage-container"]];
+  const classNames = [styles.contentpageContainer];
   /* Usually, transitions are enabled on this element. However,
    * disable the transitions when moving from layouts, so that
    * the element can snap into place. Adding a new transition
    * for this case would conflict with the current one, so handle
    * it programmatically (no pure-CSS solution available AFAIK) */
   if (layout > 1) {
-    classNames.push(styles["contentpage-container-transition"]);
+    classNames.push(styles.contentpageContainerTransition);
   }
   classNames.push(
     sidebar
-      ? styles["contentpage-container-wide"]
-      : styles["contentpage-container-narrow"],
+      ? styles.contentpageContainerWide
+      : styles.contentpageContainerNarrow,
   );
   if (isSliderVisible) {
-    classNames.push(styles["contentpage-container-player-visible"]);
+    classNames.push(styles.contentpageContainerPlayerVisible);
   }
   return (
     <div className={classNames.join(" ")}>
-      <div className={styles["contentpage-panel"]}>
-        <div className={styles["contentpage-title"]}>
+      <div className={styles.contentpagePanel}>
+        <div className={styles.contentpageTitle}>
           <h1>{title}</h1>
         </div>
         {children}
