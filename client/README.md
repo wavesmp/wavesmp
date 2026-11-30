@@ -14,9 +14,9 @@ same strict compiler and lint settings as jettison-ui. The app entrypoint is
 
 - `src/components`, `src/styles`: React components and global styles
 - `src/actions`: action creators and thunks
-- `src/actionTypes`: action types. Some are also server message types
+- `src/actionTypes.ts`: action types. Some are also server message types
 - `src/auth`: Google sign in
-- `src/constants`, `src/errors`, `src/utils`: shared code
+- `src/constants.ts`, `src/errors.ts`, `src/utils.ts`: shared code
 - `src/localState`: settings persisted in localStorage
 - `src/player`: S3 and local file audio players
 - `src/reducer`, `src/selectors`: app state, provided by `src/providers` (React Context)
@@ -24,8 +24,8 @@ same strict compiler and lint settings as jettison-ui. The app entrypoint is
 - `src/testUtil`: shared test helpers and data
 - `src/types`: types of the state, actions, tracks and playlists
 
-Modules import each other with the `src/` alias (e.g. `src/constants`). Tests
-live next to the code as `*.test.ts` and run with vitest.
+Modules import each other with the `src/` alias (e.g. `src/constants.ts`).
+Tests live next to the code as `*.test.ts` and run with vitest.
 
 `npm run format` also sorts imports with prettier-plugin-organize-imports, as
 in jettison-ui. It only sorts within groups separated by blank lines, so keep

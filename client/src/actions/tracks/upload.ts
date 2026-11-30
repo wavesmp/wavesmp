@@ -1,6 +1,6 @@
-import { actionTypes } from "src/actionTypes/index.ts";
-import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants/index.ts";
-import { UploadError } from "src/errors/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants.ts";
+import { UploadError } from "src/errors.ts";
 import type { Dispatch, Thunk } from "src/types/actionTypes.ts";
 import type { Track, TrackSource } from "src/types/trackTypes.ts";
 

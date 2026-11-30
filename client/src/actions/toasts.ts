@@ -1,5 +1,5 @@
-import { actionTypes } from "src/actionTypes/index.ts";
-import { toastTypes } from "src/constants/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { toastTypes } from "src/constants.ts";
 import type { Thunk, WavesAction } from "src/types/actionTypes.ts";
 import type { Toast } from "src/types/stateTypes.ts";
 

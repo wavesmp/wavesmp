@@ -1,4 +1,4 @@
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import type { DisplayItem, WavesAction } from "src/types/actionTypes.ts";
 
 function selectionAdd(

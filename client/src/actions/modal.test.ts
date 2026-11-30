@@ -1,6 +1,6 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import { TEST_MODAL1 as testModal } from "src/testUtil/testData.ts";
 
 import * as actions from "src/actions/modal.ts";

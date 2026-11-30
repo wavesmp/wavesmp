@@ -1,5 +1,5 @@
-import { actionTypes } from "src/actionTypes/index.ts";
-import { MENU_WIDTH } from "src/constants/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { MENU_WIDTH } from "src/constants.ts";
 import type { WavesAction } from "src/types/actionTypes.ts";
 import type { Menu } from "src/types/stateTypes.ts";
 

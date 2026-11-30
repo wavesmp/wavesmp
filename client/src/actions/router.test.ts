@@ -1,20 +1,20 @@
 import { assert, describe, expect, it, vi } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import {
   LIBRARY_NAME,
   NOW_PLAYING_NAME,
   UPLOADS_NAME,
   routes,
-} from "src/constants/index.ts";
-import { callThunk, newTrackId } from "src/testUtil/index.ts";
+} from "src/constants.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
   TEST_PLAYLIST_NAME1 as testPlaylistName,
   TEST_SEARCH as testSearch,
 } from "src/testUtil/testData.ts";
-import { getPlaylistNameFromRoute } from "src/utils/index.ts";
+import { callThunk, newTrackId } from "src/testUtil/testUtil.ts";
+import { getPlaylistNameFromRoute } from "src/utils.ts";
 
 const track1 = { ...baseTrack1, id: newTrackId() };
 const track2 = { ...baseTrack2, id: newTrackId() };

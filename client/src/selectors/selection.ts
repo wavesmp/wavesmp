@@ -1,6 +1,6 @@
 import type { Selection } from "src/types/playlistTypes.ts";
 import type { SelectorState } from "src/types/stateTypes.ts";
-import { filterSelection } from "src/utils/index.ts";
+import { filterSelection } from "src/utils.ts";
 
 import { getPlaylistSearch } from "src/selectors/base.ts";
 import type { PlaylistProps } from "src/selectors/playlist.ts";

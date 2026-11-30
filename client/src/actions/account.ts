@@ -1,7 +1,7 @@
-import { actionTypes } from "src/actionTypes/index.ts";
-import type { Auth } from "src/auth/index.ts";
-import type { Player } from "src/player/index.ts";
-import type { WavesSocket } from "src/socket/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import type { Auth } from "src/auth/auth.ts";
+import type { Player } from "src/player/player.ts";
+import type { WavesSocket } from "src/socket/wavesSocket.ts";
 import type { Dispatch, Thunk, WavesAction } from "src/types/actionTypes.ts";
 import type { AccountSettings } from "src/types/stateTypes.ts";
 

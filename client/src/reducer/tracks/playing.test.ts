@@ -1,17 +1,17 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
-import {
-  UNKNOWN_ACTION,
-  asAction,
-  assertNewState,
-  newTrackId,
-} from "src/testUtil/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
   TEST_PLAYLIST_NAME1 as playlistName1,
 } from "src/testUtil/testData.ts";
+import {
+  UNKNOWN_ACTION,
+  asAction,
+  assertNewState,
+  newTrackId,
+} from "src/testUtil/testUtil.ts";
 import type { Playing } from "src/types/stateTypes.ts";
 
 import { reducerPlaying as playing } from "src/reducer/tracks/playing.ts";

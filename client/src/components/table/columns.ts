@@ -6,7 +6,7 @@ import {
   Name,
   State,
   Time,
-} from "src/components/table/rows.tsx";
+} from "src/components/table/TableCells.tsx";
 import type { Column } from "src/components/table/tableTypes.ts";
 
 const playlistColumns: Column[] = [

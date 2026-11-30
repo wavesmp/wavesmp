@@ -1,6 +1,6 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 
 import * as actions from "src/actions/tracks/playlists/selection.ts";
 

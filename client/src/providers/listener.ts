@@ -1,8 +1,8 @@
-import * as WavesActions from "src/actions/index.ts";
-import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants/index.ts";
-import type { LocalState } from "src/localState/index.ts";
-import type { Player } from "src/player/index.ts";
-import type { WavesSocket } from "src/socket/index.ts";
+import * as WavesActions from "src/actions/actions.ts";
+import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants.ts";
+import type { LocalState } from "src/localState/localState.ts";
+import type { Player } from "src/player/player.ts";
+import type { WavesSocket } from "src/socket/wavesSocket.ts";
 import type { Layout } from "src/types/stateTypes.ts";
 
 import type { Dispatcher } from "src/providers/dispatcher.ts";

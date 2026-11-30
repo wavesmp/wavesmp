@@ -1,4 +1,4 @@
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import type { MediaListener } from "src/player/playerTypes.ts";
 import type { Thunk, WavesAction } from "src/types/actionTypes.ts";
 

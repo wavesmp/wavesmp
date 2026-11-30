@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
+import checkFile from "eslint-plugin-check-file";
 import importPlugin from "eslint-plugin-import";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -44,6 +45,7 @@ export default defineConfig([
       react,
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
+      "check-file": checkFile,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
@@ -75,12 +77,24 @@ export default defineConfig([
         {
           patterns: [
             {
-              group: ["./*", "../*"],
+              group: [".", "..", "./*", "../*"],
               message:
                 "Relative imports (including type imports) are not allowed. Use path aliases instead.",
               allowTypeImports: false, // Explicitly catches `import type`
             },
           ],
+        },
+      ],
+      "check-file/no-index": "error",
+      "check-file/filename-naming-convention": [
+        "error",
+        {
+          "**/!(main).tsx": "PASCAL_CASE",
+          "**/*.module.css.d.ts": "PASCAL_CASE",
+          "**/!(*.module.css.d).ts": "CAMEL_CASE",
+        },
+        {
+          ignoreMiddleExtensions: true,
         },
       ],
     },

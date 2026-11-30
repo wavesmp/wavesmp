@@ -1,4 +1,4 @@
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import type { Thunk } from "src/types/actionTypes.ts";
 import type { Library, ServerTrack, Track } from "src/types/trackTypes.ts";
 

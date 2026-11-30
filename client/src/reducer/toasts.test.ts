@@ -1,13 +1,13 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import type { Toast } from "src/types/stateTypes.ts";
 
-import { assertNewState, UNKNOWN_ACTION } from "src/testUtil/index.ts";
 import {
   TEST_TOAST1 as toast1,
   TEST_TOAST2 as toast2,
 } from "src/testUtil/testData.ts";
+import { assertNewState, UNKNOWN_ACTION } from "src/testUtil/testUtil.ts";
 
 import { toasts } from "src/reducer/toasts.ts";
 

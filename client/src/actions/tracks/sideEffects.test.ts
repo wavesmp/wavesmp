@@ -1,13 +1,13 @@
 import { assert, describe, expect, it, vi } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
-import { LIBRARY_NAME, toastTypes } from "src/constants/index.ts";
-import { Player } from "src/player/index.ts";
-import { callThunk, newTrackId } from "src/testUtil/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { LIBRARY_NAME, toastTypes } from "src/constants.ts";
+import { Player } from "src/player/player.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
 } from "src/testUtil/testData.ts";
+import { callThunk, newTrackId } from "src/testUtil/testUtil.ts";
 import type { Thunk } from "src/types/actionTypes.ts";
 import type { Toast } from "src/types/stateTypes.ts";
 

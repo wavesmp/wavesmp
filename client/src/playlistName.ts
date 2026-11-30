@@ -1,4 +1,4 @@
-import * as constants from "src/constants/index.ts";
+import * as constants from "src/constants.ts";
 
 /* Minimal validation. Server also validates */
 function isPlaylistNameValid(name: string): boolean {
