@@ -1,10 +1,10 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import type { Account } from "src/types/stateTypes.ts";
 
-import { assertNewState, UNKNOWN_ACTION } from "src/testUtil/index.ts";
 import { TEST_USER1 as user } from "src/testUtil/testData.ts";
+import { assertNewState, UNKNOWN_ACTION } from "src/testUtil/testUtil.ts";
 
 import { account } from "src/reducer/account.ts";
 

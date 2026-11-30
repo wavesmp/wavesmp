@@ -1,8 +1,8 @@
 import { assert, describe, expect, it, vi } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
-import { callThunk } from "src/testUtil/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import { TEST_TOAST1 as toast1 } from "src/testUtil/testData.ts";
+import { callThunk } from "src/testUtil/testUtil.ts";
 
 import * as actions from "src/actions/toasts.ts";
 

@@ -1,6 +1,6 @@
 import type { Location } from "react-router";
 
-import { routes } from "src/constants/index.ts";
+import { routes } from "src/constants.ts";
 
 /* Where to go after signing in. PrivateRoute stores it in the location
  * state when redirecting to the site */

@@ -1,13 +1,13 @@
-import { actionTypes } from "src/actionTypes/index.ts";
-import { NOW_PLAYING_NAME } from "src/constants/index.ts";
-import { getOrCreatePlaylistSelectors } from "src/selectors/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { NOW_PLAYING_NAME } from "src/constants.ts";
+import { getOrCreatePlaylistSelectors } from "src/selectors/selectors.ts";
 import type { Dispatch, GetState, Thunk } from "src/types/actionTypes.ts";
 import type { Playlist } from "src/types/playlistTypes.ts";
 import type { Library, NormalizedTrack } from "src/types/trackTypes.ts";
-import { normalizeTrack, shouldAddToDefaultPlaylist } from "src/utils/index.ts";
+import { normalizeTrack, shouldAddToDefaultPlaylist } from "src/utils.ts";
 
-import type { Player } from "src/player/index.ts";
-import type { WavesSocket } from "src/socket/index.ts";
+import type { Player } from "src/player/player.ts";
+import type { WavesSocket } from "src/socket/wavesSocket.ts";
 
 import { toastErr } from "src/actions/toasts.ts";
 import { getLibNameForPlaylistName } from "src/actions/tracks/util.ts";

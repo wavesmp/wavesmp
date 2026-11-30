@@ -1,4 +1,4 @@
-import type { menuTypes, modalTypes, toastTypes } from "src/constants/index.ts";
+import type { menuTypes, modalTypes, toastTypes } from "src/constants.ts";
 
 import type { Playlists } from "src/types/playlistTypes.ts";
 import type {

@@ -1,4 +1,4 @@
-import { LIBRARY_NAME } from "src/constants/index.ts";
+import { LIBRARY_NAME } from "src/constants.ts";
 import type { Thunk } from "src/types/actionTypes.ts";
 
 import { toastErr, toastSuccess } from "src/actions/toasts.ts";

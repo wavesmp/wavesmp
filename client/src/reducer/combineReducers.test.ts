@@ -1,6 +1,6 @@
 import { assert, describe, it } from "vitest";
 
-import { asAction } from "src/testUtil/index.ts";
+import { asAction } from "src/testUtil/testUtil.ts";
 import type { ReducerAction } from "src/types/actionTypes.ts";
 
 import { combineReducers } from "src/reducer/combineReducers.ts";

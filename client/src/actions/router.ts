@@ -1,8 +1,8 @@
-import { actionTypes } from "src/actionTypes/index.ts";
-import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants/index.ts";
-import { getOrCreatePlaylistSelectors } from "src/selectors/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants.ts";
+import { getOrCreatePlaylistSelectors } from "src/selectors/selectors.ts";
 import type { Thunk } from "src/types/actionTypes.ts";
-import { getPlaylistNameFromRoute } from "src/utils/index.ts";
+import { getPlaylistNameFromRoute } from "src/utils.ts";
 
 /* Applies the url's search and sort to its playlist */
 function routerChange(

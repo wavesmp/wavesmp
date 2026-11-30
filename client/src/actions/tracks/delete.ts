@@ -1,7 +1,7 @@
-import { actionTypes } from "src/actionTypes/index.ts";
-import { LIBRARY_NAME } from "src/constants/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { LIBRARY_NAME } from "src/constants.ts";
 import type { DeleteErr, DeleteResult } from "src/player/playerTypes.ts";
-import { getFilteredSelection } from "src/selectors/index.ts";
+import { getFilteredSelection } from "src/selectors/selectors.ts";
 import type { Dispatch, Thunk } from "src/types/actionTypes.ts";
 import type { Track } from "src/types/trackTypes.ts";
 

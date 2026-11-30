@@ -1,16 +1,16 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
-import {
-  UNKNOWN_ACTION,
-  assertNewState,
-  newTrackId,
-} from "src/testUtil/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import {
   TEST_TRACK1 as baseTrack1,
   TEST_TRACK2 as baseTrack2,
   TEST_TRACK1_UPDATE as update1,
 } from "src/testUtil/testData.ts";
+import {
+  UNKNOWN_ACTION,
+  assertNewState,
+  newTrackId,
+} from "src/testUtil/testUtil.ts";
 import type { Libraries } from "src/types/trackTypes.ts";
 
 const track1 = { ...baseTrack1, id: newTrackId() };
@@ -22,7 +22,7 @@ const testLib = {
   [track2.id]: track2,
 };
 
-import { reducerLibraries as libraries } from "src/reducer/tracks/libraries/index.ts";
+import { reducerLibraries as libraries } from "src/reducer/tracks/libraries/libraries.ts";
 
 describe("#libraries()", () => {
   let state: Libraries;

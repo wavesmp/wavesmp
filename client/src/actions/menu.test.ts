@@ -1,7 +1,7 @@
 import { assert, describe, it, vi } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
-import { menuTypes } from "src/constants/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { menuTypes } from "src/constants.ts";
 import type { Menu } from "src/types/stateTypes.ts";
 
 import * as actions from "src/actions/menu.ts";

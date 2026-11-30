@@ -1,4 +1,4 @@
-import type { actionTypes } from "src/actionTypes/index.ts";
+import type { actionTypes } from "src/actionTypes.ts";
 import type { ServerPlaylist } from "src/types/playlistTypes.ts";
 import type { User } from "src/types/stateTypes.ts";
 import type { ServerTrack, Track } from "src/types/trackTypes.ts";

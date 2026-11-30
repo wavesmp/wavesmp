@@ -9,7 +9,7 @@
  *
  * The provider subscribes to publish each new state to React.
  */
-import type * as WavesActions from "src/actions/index.ts";
+import type * as WavesActions from "src/actions/actions.ts";
 import type {
   Dispatch,
   ExtraArgument,

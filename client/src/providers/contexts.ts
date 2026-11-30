@@ -4,7 +4,7 @@
  */
 import { createContext } from "react";
 
-import { rootReducer } from "src/reducer/index.ts";
+import { rootReducer } from "src/reducer/rootReducer.ts";
 import type { State } from "src/types/stateTypes.ts";
 
 import type { BoundActions } from "src/providers/dispatcher.ts";

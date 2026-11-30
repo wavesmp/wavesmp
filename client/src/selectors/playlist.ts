@@ -4,7 +4,7 @@ import { createSelector } from "reselect";
 import type { Playlist, Selection } from "src/types/playlistTypes.ts";
 import type { SelectorState } from "src/types/stateTypes.ts";
 import type { Library, NormalizedTrack } from "src/types/trackTypes.ts";
-import { normalizeTrack } from "src/utils/index.ts";
+import { normalizeTrack } from "src/utils.ts";
 
 import { _getPlaylist, getRowsPerPage } from "src/selectors/base.ts";
 

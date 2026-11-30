@@ -1,4 +1,4 @@
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import type { WavesAction } from "src/types/actionTypes.ts";
 import type { Modal } from "src/types/stateTypes.ts";
 

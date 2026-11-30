@@ -1,8 +1,8 @@
 import { assert, describe, expect, it, vi } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
-import { Player } from "src/player/index.ts";
-import { callThunk } from "src/testUtil/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { Player } from "src/player/player.ts";
+import { callThunk } from "src/testUtil/testUtil.ts";
 
 import * as actions from "src/actions/tracks/playing.ts";
 

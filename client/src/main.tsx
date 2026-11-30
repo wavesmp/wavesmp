@@ -1,19 +1,19 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 
-import { Auth } from "src/auth/index.ts";
-import { LocalState } from "src/localState/index.ts";
-import { Player } from "src/player/index.ts";
-import { Provider } from "src/providers/provider.tsx";
-import { RouterListener } from "src/providers/routerListener.tsx";
-import { WavesSocket } from "src/socket/index.ts";
+import { Auth } from "src/auth/auth.ts";
+import { LocalState } from "src/localState/localState.ts";
+import { Player } from "src/player/player.ts";
+import { Provider } from "src/providers/Provider.tsx";
+import { RouterListener } from "src/providers/RouterListener.tsx";
+import { WavesSocket } from "src/socket/wavesSocket.ts";
 import type { ExtraArgument } from "src/types/actionTypes.ts";
 
-import "src/styles/index.ts";
+import "src/styles/styles.ts";
 
-import { MainApp } from "src/components/main/index.tsx";
-import { PrivateRoute, PublicRoute } from "src/components/routes/index.tsx";
-import { Site } from "src/components/site/index.tsx";
+import { MainApp } from "src/components/main/MainApp.tsx";
+import { PrivateRoute, PublicRoute } from "src/components/routes/Routes.tsx";
+import { Site } from "src/components/site/Site.tsx";
 
 import { config } from "src/config/config.ts";
 

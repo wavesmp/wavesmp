@@ -1,8 +1,8 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 
-import { assertNewState, UNKNOWN_ACTION } from "src/testUtil/index.ts";
+import { assertNewState, UNKNOWN_ACTION } from "src/testUtil/testUtil.ts";
 
 import { sidebar } from "src/reducer/sidebar.ts";
 

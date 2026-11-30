@@ -1,7 +1,7 @@
-import { actionTypes } from "src/actionTypes/index.ts";
-import { NOW_PLAYING_NAME } from "src/constants/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
+import { NOW_PLAYING_NAME } from "src/constants.ts";
 import type { Thunk } from "src/types/actionTypes.ts";
-import { shouldAddToDefaultPlaylist } from "src/utils/index.ts";
+import { shouldAddToDefaultPlaylist } from "src/utils.ts";
 
 import { getLibNameForPlaylistName } from "src/actions/tracks/util.ts";
 

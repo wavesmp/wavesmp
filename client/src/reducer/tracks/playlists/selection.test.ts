@@ -1,10 +1,10 @@
 import { assert, describe, it } from "vitest";
 
-import { actionTypes } from "src/actionTypes/index.ts";
+import { actionTypes } from "src/actionTypes.ts";
 import type { Playlist } from "src/types/playlistTypes.ts";
 
-import { assertNewState } from "src/testUtil/index.ts";
 import { TEST_PLAYLIST_NAME1 as playlistName } from "src/testUtil/testData.ts";
+import { assertNewState } from "src/testUtil/testUtil.ts";
 
 import { reducerSelection as selection } from "src/reducer/tracks/playlists/selection.ts";
 
