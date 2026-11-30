@@ -179,6 +179,151 @@ describe("#account()", () => {
     deleteLocation(localStorage);
   });
 
+  it("sign in with password successful", async () => {
+    const ws = new WavesSocket(() => ({}) as WebSocket);
+    const auth = new Auth({});
+    const localStorage = new LocalStorage(LOCAL_STORAGE_PATH);
+    const localState = new LocalState(localStorage);
+    const player = new Player({});
+    const email = "test@wavesmusicplayer.com";
+    const password = "testPassword";
+
+    const thunk = actions.signInWithPassword(testIdp, email, password);
+
+    const dispatchMock = vi.fn();
+
+    const signInSpy = vi
+      .spyOn(auth, "signInWithPassword")
+      .mockResolvedValue(testToken);
+    vi.spyOn(auth, "tryAutoLogin").mockResolvedValue(testToken);
+    const setItemSpy = vi.spyOn(localState, "setItem").mockResolvedValue();
+    const sendAckedSpy = vi
+      .spyOn(ws, "sendAckedMessage")
+      .mockResolvedValue(testUser);
+    const loginSpy = vi.spyOn(player, "login").mockReturnValue(undefined);
+
+    await callThunk(thunk, dispatchMock, undefined, {
+      auth,
+      player,
+      localState,
+      ws,
+    });
+
+    expect(signInSpy).toHaveBeenCalledExactlyOnceWith(testIdp, email, password);
+    expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
+      actionTypes.ACCOUNT_LOGIN,
+      { token: testToken, idp: testIdp },
+    );
+    expect(loginSpy).toHaveBeenCalledExactlyOnceWith(
+      testIdp,
+      testUser.idpId,
+      testToken,
+    );
+    expect(dispatchMock).toHaveBeenCalledExactlyOnceWith({
+      type: actionTypes.ACCOUNT_LOGIN,
+      user: testUser,
+    });
+    expect(setItemSpy).toHaveBeenCalledExactlyOnceWith("lastIdp", testIdp);
+
+    deleteLocation(localStorage);
+  });
+
+  it("sign in with password failure is not remembered", async () => {
+    const auth = new Auth({});
+    const localStorage = new LocalStorage(LOCAL_STORAGE_PATH);
+    const localState = new LocalState(localStorage);
+    const signInErr = new Error("Incorrect username or password.");
+
+    vi.spyOn(auth, "signInWithPassword").mockRejectedValue(signInErr);
+    const setItemSpy = vi.spyOn(localState, "setItem").mockResolvedValue();
+
+    await expect(
+      callThunk(
+        actions.signInWithPassword(testIdp, "email", "password"),
+        undefined,
+        undefined,
+        { auth, localState },
+      ),
+    ).rejects.toBe(signInErr);
+    expect(setItemSpy).not.toHaveBeenCalled();
+
+    deleteLocation(localStorage);
+  });
+
+  it("password account thunks call auth", async () => {
+    const auth = new Auth({});
+    const email = "test@wavesmusicplayer.com";
+    const extra = { auth };
+
+    vi.spyOn(auth, "hasIdp").mockReturnValue(true);
+    const signUpSpy = vi
+      .spyOn(auth, "signUp")
+      .mockResolvedValue({ confirmed: false });
+    const confirmSpy = vi.spyOn(auth, "confirmSignUp").mockResolvedValue();
+    const resendSpy = vi.spyOn(auth, "resendSignUpCode").mockResolvedValue();
+    const forgotSpy = vi.spyOn(auth, "forgotPassword").mockResolvedValue();
+    const resetSpy = vi
+      .spyOn(auth, "confirmForgotPassword")
+      .mockResolvedValue();
+
+    assert.isTrue(
+      callThunk(actions.isIdpEnabled(testIdp), undefined, undefined, extra),
+    );
+    assert.deepEqual(
+      await callThunk(
+        actions.signUp(testIdp, email, "password", "name"),
+        undefined,
+        undefined,
+        extra,
+      ),
+      { confirmed: false },
+    );
+    await callThunk(
+      actions.confirmSignUp(testIdp, email, "123456"),
+      undefined,
+      undefined,
+      extra,
+    );
+    await callThunk(
+      actions.resendSignUpCode(testIdp, email),
+      undefined,
+      undefined,
+      extra,
+    );
+    await callThunk(
+      actions.forgotPassword(testIdp, email),
+      undefined,
+      undefined,
+      extra,
+    );
+    await callThunk(
+      actions.confirmForgotPassword(testIdp, email, "654321", "newPassword"),
+      undefined,
+      undefined,
+      extra,
+    );
+
+    expect(signUpSpy).toHaveBeenCalledExactlyOnceWith(
+      testIdp,
+      email,
+      "password",
+      "name",
+    );
+    expect(confirmSpy).toHaveBeenCalledExactlyOnceWith(
+      testIdp,
+      email,
+      "123456",
+    );
+    expect(resendSpy).toHaveBeenCalledExactlyOnceWith(testIdp, email);
+    expect(forgotSpy).toHaveBeenCalledExactlyOnceWith(testIdp, email);
+    expect(resetSpy).toHaveBeenCalledExactlyOnceWith(
+      testIdp,
+      email,
+      "654321",
+      "newPassword",
+    );
+  });
+
   it("#renderSignInButton()", () => {
     const auth = new Auth({});
     const element = {} as HTMLElement;

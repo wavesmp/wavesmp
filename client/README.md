@@ -15,7 +15,7 @@ same strict compiler and lint settings as jettison-ui. The app entrypoint is
 - `src/components`, `src/styles`: React components and global styles
 - `src/actions`: action creators and thunks
 - `src/actionTypes.ts`: action types. Some are also server message types
-- `src/auth`: Google sign in
+- `src/auth`: Google and email/password (Cognito) sign in
 - `src/constants.ts`, `src/errors.ts`, `src/utils.ts`: shared code
 - `src/localState`: settings persisted in localStorage
 - `src/player`: S3 and local file audio players

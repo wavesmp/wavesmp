@@ -17,10 +17,14 @@ import { Site } from "src/components/site/Site.tsx";
 
 import { config } from "src/config/config.ts";
 
-const { googleAuthOpts, s3Opts, server, defaultTrackSource } = config;
+const { googleAuthOpts, cognitoAuthOpts, s3Opts, server, defaultTrackSource } =
+  config;
 
 const ws = new WavesSocket(() => new WebSocket(server));
-const auth = new Auth({ google: googleAuthOpts });
+const auth = new Auth(
+  { google: googleAuthOpts, cognito: cognitoAuthOpts },
+  localStorage,
+);
 const player = new Player({ s3: s3Opts, file: undefined, defaultTrackSource });
 const localState = new LocalState(localStorage);
 

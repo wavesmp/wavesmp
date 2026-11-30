@@ -8,6 +8,12 @@ const config: Config = {
     client_id: "REPLACE_ME",
     /* Additional opts here, if needed */
   },
+  /* Optional email/password sign in with a Cognito user pool.
+   * Remove to only offer Google sign in. See aws/README.md */
+  cognitoAuthOpts: {
+    region: "REPLACE_ME",
+    clientId: "REPLACE_ME",
+  },
   s3Opts: {
     /* Role ARN for storing tracks in S3 */
     roleArn: "REPLACE_ME",

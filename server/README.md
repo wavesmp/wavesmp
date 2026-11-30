@@ -6,6 +6,7 @@ Websocket server for the Waves client
 
 - Rename `src/config/config.example.json` as `src/config/config.json`
 - Substitute Google client id in the `config.json`
+- For email/password sign in, fill in the `auth.cognito` section (Cognito user pool region, id and app client ids). Remove it to disable
 - Update the MySQL url if needed
 
 ## Environment Variables

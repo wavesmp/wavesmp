@@ -101,6 +101,8 @@ pub struct WavesMessageAccount {
 pub enum WavesMessageAccountIDP {
     #[serde(rename = "google")]
     Google,
+    #[serde(rename = "cognito")]
+    Cognito,
     Testing,
 }
 
@@ -181,4 +183,6 @@ pub enum WavesError {
     InvalidMessageType(WavesMessageType),
     #[error("user is unauthorized")]
     Unauthorized,
+    #[error("identity provider is not configured: {0:?}")]
+    IdpNotConfigured(WavesMessageAccountIDP),
 }

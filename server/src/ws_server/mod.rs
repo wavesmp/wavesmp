@@ -1,3 +1,4 @@
+use crate::auth::WavesAuth;
 use crate::database::Database;
 use crate::ws_server::waves_message_handler::handle_waves_messages;
 use crate::ws_server::waves_message_handler::send_waves_message;
@@ -10,7 +11,6 @@ use fastwebsockets::FragmentCollector;
 use fastwebsockets::Frame;
 use fastwebsockets::upgrade::UpgradeFut;
 use fastwebsockets::upgrade::upgrade;
-use google_oauth::AsyncClient;
 use http_body_util::Empty;
 use hyper::Request;
 use hyper::Response;
@@ -30,7 +30,7 @@ pub mod waves_message_types;
 /// the waves messages. Returns the response to complete the upgrade handshake
 pub(crate) fn upgrade_ws_connection(
     req: &mut Request<Incoming>,
-    auth_client: AsyncClient,
+    auth: WavesAuth,
     db: Database,
 ) -> Result<Response<Empty<Bytes>>> {
     let (response, fut) = match upgrade(req) {
@@ -45,7 +45,7 @@ pub(crate) fn upgrade_ws_connection(
     };
 
     tokio::spawn(async move {
-        match handle_ws_connection(fut, auth_client, db).await {
+        match handle_ws_connection(fut, auth, db).await {
             Ok(()) => {
                 info!("finished handling websocket connection")
             }
@@ -58,15 +58,11 @@ pub(crate) fn upgrade_ws_connection(
     Ok(response)
 }
 
-async fn handle_ws_connection(
-    fut: UpgradeFut,
-    auth_client: AsyncClient,
-    db: Database,
-) -> Result<()> {
+async fn handle_ws_connection(fut: UpgradeFut, auth: WavesAuth, db: Database) -> Result<()> {
     let ws = fut.await?;
     let mut ws = FragmentCollector::new(ws);
 
-    if let Err(e) = handle_waves_messages(&mut ws, &auth_client, &db).await {
+    if let Err(e) = handle_waves_messages(&mut ws, &auth, &db).await {
         error!("failed to handle ws messages: {:?}", e);
 
         if let Err(send_error) = send_error_message(&mut ws, e).await {

@@ -8,19 +8,20 @@ Manages your personal music collection on the cloud.
 - Responsive web design supports multiple screen sizes
 - Client directly talks to the cloud to manage music. Stream anywhere
 - Music metadata is stored locally to quickly view your entire library
-- Supports multiple users by integrating with identity providers (e.g. Google)
+- Supports multiple users by integrating with identity providers (Google, or email/password through Cognito)
 
 # Requirements
 
 - Kubernetes
 - [Google Auth Client ID](https://developers.google.com/identity/sign-in/web/sign-in)
-- [S3 bucket configured for Google auth](./aws)
+- Optionally, a Cognito user pool for email/password sign in
+- [S3 bucket configured for Google (and optionally Cognito) auth](./aws)
 
 # Instructions
 
 - Optionally, run the `scripts/backups/restore.sh <bucket_name>` script if restoring from an s3 bucket
 - Rename `./k8s/examples/waves-server-rust-config-map.example.yaml` as `./k8s/waves-server-rust-config-map.yaml`
-- Substitute Google client id in the copied yaml
+- Substitute Google client id in the copied yaml. Fill in the `cognito` section for email/password sign in, or remove it
 - Apply the k8s manifest in the `./k8s` directory
 
 # Publishing Images

@@ -35,6 +35,24 @@
   min-height: 44px;
 }
 
+/* A line on each side of the "OR" between sign in options */
+.siteIdpSeparator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+  margin: 19px 0 0;
+  color: var(--text-color);
+}
+
+.siteIdpSeparator::before,
+.siteIdpSeparator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--separator-color);
+}
+
 .siteMainBrowser {
   width: 100%;
   border: 5px solid var(--separator-color);

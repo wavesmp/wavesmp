@@ -5,6 +5,13 @@
       "client_ids": [
         "REPLACE_ME"
       ]
+    },
+    "cognito": {
+      "region": "REPLACE_ME",
+      "user_pool_id": "REPLACE_ME",
+      "client_ids": [
+        "REPLACE_ME"
+      ]
     }
   },
   "db": {

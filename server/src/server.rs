@@ -1,9 +1,9 @@
+use crate::auth::WavesAuth;
 use crate::database::Database;
 use crate::http_server::handle_http_request;
 use crate::ws_server::upgrade_ws_connection;
 use anyhow::Result;
 use fastwebsockets::upgrade::is_upgrade_request;
-use google_oauth::AsyncClient;
 use http_body_util::Empty;
 use hyper::Request;
 use hyper::Response;
@@ -25,12 +25,12 @@ pub const WS_PATH: &str = "/ws";
 pub async fn serve(
     mut rx_shutdown: Receiver<bool>,
     address: &SocketAddr,
-    auth_client: AsyncClient,
+    auth: WavesAuth,
     db: Database,
 ) -> Result<()> {
     info!("starting server on address={}", address);
     let listener = TcpListener::bind(address).await?;
-    let waves_service = WavesService { auth_client, db };
+    let waves_service = WavesService { auth, db };
 
     loop {
         tokio::select! {
@@ -62,7 +62,7 @@ pub async fn serve(
 
 #[derive(Clone)]
 struct WavesService {
-    auth_client: AsyncClient,
+    auth: WavesAuth,
     db: Database,
 }
 
@@ -73,8 +73,7 @@ impl Service<Request<Incoming>> for WavesService {
 
     fn call(&self, mut req: Request<Incoming>) -> Self::Future {
         if req.uri().path() == WS_PATH && is_upgrade_request(&req) {
-            let response =
-                upgrade_ws_connection(&mut req, self.auth_client.clone(), self.db.clone());
+            let response = upgrade_ws_connection(&mut req, self.auth.clone(), self.db.clone());
             return Box::pin(async { response });
         }
 

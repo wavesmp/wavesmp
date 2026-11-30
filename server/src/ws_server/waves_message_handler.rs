@@ -1,3 +1,4 @@
+use crate::auth::WavesAuth;
 use crate::database::Database;
 use crate::database::types::WavesTrackDB;
 use crate::database::types::WavesUserDB;
@@ -20,7 +21,6 @@ use fastwebsockets::FragmentCollector;
 use fastwebsockets::Frame;
 use fastwebsockets::OpCode;
 use fastwebsockets::Payload;
-use google_oauth::AsyncClient;
 use hyper::upgrade::Upgraded;
 use hyper_util::rt::TokioIo;
 use log::error;
@@ -36,12 +36,12 @@ pub const SERVER_VERSION: &str = "1.0.56";
 // todo set up ping/pong
 pub async fn handle_waves_messages(
     ws: &mut FragmentCollector<TokioIo<Upgraded>>,
-    auth_client: &AsyncClient,
+    auth: &WavesAuth,
     db: &Database,
 ) -> Result<()> {
     let mut user: Option<WavesUserDB> = None;
     while let Some(message) = get_waves_message(ws).await? {
-        if let Err(e) = handle_waves_message(ws, auth_client, db, &mut user, &message).await {
+        if let Err(e) = handle_waves_message(ws, auth, db, &mut user, &message).await {
             error!("failed to handle ws message: {:?}", e);
 
             if let Err(send_error) = send_error_message(ws, &message, e).await {
@@ -70,7 +70,7 @@ async fn send_error_message(
 
 async fn handle_waves_message(
     ws: &mut FragmentCollector<TokioIo<Upgraded>>,
-    auth_client: &AsyncClient,
+    auth: &WavesAuth,
     db: &Database,
     user: &mut Option<WavesUserDB>,
     message: &WavesMessage,
@@ -78,7 +78,7 @@ async fn handle_waves_message(
     match &message.message_type {
         WavesMessageType::Account => {
             let account_message = WavesMessageAccount::deserialize(&message.data)?;
-            let auth_user = handle_auth_login(auth_client, &account_message).await?;
+            let auth_user = handle_auth_login(auth, &account_message).await?;
             let db_user = db.get_user(&auth_user.idp, &auth_user.idp_id).await?;
             let external_user = db_user.map(WavesUserExternal::from);
             let external_user_response = WavesMessage {
@@ -91,7 +91,7 @@ async fn handle_waves_message(
         }
         WavesMessageType::AccountDelete => {
             let account_message = WavesMessageAccount::deserialize(&message.data)?;
-            let auth_user = handle_auth_login(auth_client, &account_message).await?;
+            let auth_user = handle_auth_login(auth, &account_message).await?;
             db.delete_user(&auth_user.idp, &auth_user.idp_id).await?;
 
             let delete_response = WavesMessage {
@@ -105,7 +105,7 @@ async fn handle_waves_message(
         WavesMessageType::AccountLogin => {
             // authenticate
             let account_login_message = WavesMessageAccount::deserialize(&message.data)?;
-            let auth_user = handle_auth_login(auth_client, &account_login_message).await?;
+            let auth_user = handle_auth_login(auth, &account_login_message).await?;
             let auth_user = user.insert(auth_user);
             db.create_or_update_user(auth_user).await?;
             info!("got login for auth_user={}", auth_user.idp_id);
@@ -328,12 +328,13 @@ async fn handle_waves_message(
 }
 
 async fn handle_auth_login(
-    auth_client: &AsyncClient,
+    auth: &WavesAuth,
     account_login_message: &WavesMessageAccount,
 ) -> Result<WavesUserDB> {
     match account_login_message.idp {
         WavesMessageAccountIDP::Google => {
-            let google_payload = auth_client
+            let google_payload = auth
+                .google
                 .validate_id_token(&account_login_message.token)
                 .await?;
             let user = WavesUserDB {
@@ -341,6 +342,19 @@ async fn handle_auth_login(
                 idp_id: google_payload.sub,
                 name: google_payload.name,
                 email: google_payload.email,
+            };
+            Ok(user)
+        }
+        WavesMessageAccountIDP::Cognito => {
+            let cognito = auth.cognito.as_ref().ok_or(WavesError::IdpNotConfigured(
+                WavesMessageAccountIDP::Cognito,
+            ))?;
+            let claims = cognito.verify(&account_login_message.token).await?;
+            let user = WavesUserDB {
+                idp: "cognito".to_string(),
+                idp_id: claims.sub,
+                name: claims.name,
+                email: claims.email,
             };
             Ok(user)
         }

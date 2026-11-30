@@ -9,7 +9,8 @@
         "s3:DeleteObject"
       ],
       "Resource": [
-        "arn:aws:s3:::BUCKET_NAME/google/${accounts.google.com:sub}/*"
+        "arn:aws:s3:::BUCKET_NAME/google/${accounts.google.com:sub}/*",
+        "arn:aws:s3:::BUCKET_NAME/cognito/${cognito-idp.REGION.amazonaws.com/USER_POOL_ID:sub}/*"
       ],
       "Effect": "Allow"
     }

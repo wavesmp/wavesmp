@@ -1,25 +1,57 @@
-import type { GoogleAuthOpts } from "src/config/configTypes.ts";
+import type {
+  CognitoAuthOpts,
+  GoogleAuthOpts,
+} from "src/config/configTypes.ts";
 
+import type { SignUpResult } from "src/auth/cognito.ts";
+import { Cognito } from "src/auth/cognito.ts";
 import { Google } from "src/auth/google.ts";
 
 /* Identity providers and their options */
 interface AuthOpts {
   google?: GoogleAuthOpts;
+  /* Email/password sign in */
+  cognito?: CognitoAuthOpts;
 }
 
 type Idp = keyof AuthOpts;
 
-class Auth {
-  idps: Partial<Record<Idp, Google>>;
+/* What every identity provider supports */
+interface IdentityProvider {
+  signIn: () => Promise<string>;
+  signOut: () => Promise<void>;
+  tryAutoLogin: () => Promise<string | null>;
+  renderButton: (
+    element: HTMLElement,
+    onSignIn: (token: string) => void,
+  ) => void;
+}
 
-  constructor(authOpts: AuthOpts) {
+class Auth {
+  idps: Partial<Record<Idp, IdentityProvider>>;
+  cognito: Cognito | null;
+
+  /* storage keeps the Cognito session across page loads */
+  constructor(authOpts: AuthOpts, storage: Storage | null = null) {
     this.idps = {};
+    this.cognito = null;
     if (authOpts.google) {
       this.idps.google = new Google(authOpts.google);
     }
+    if (authOpts.cognito) {
+      if (!storage) {
+        throw new Error("Cognito sign in requires storage");
+      }
+      this.cognito = new Cognito(authOpts.cognito, storage);
+      this.idps.cognito = this.cognito;
+    }
   }
 
-  getIdp(idp: string): Google {
+  hasIdp(idp: string): boolean {
+    return idp in this.idps;
+  }
+
+  getIdp(idp: string): IdentityProvider {
     const provider = idp in this.idps ? this.idps[idp as Idp] : undefined;
     if (!provider) {
       throw new Error(`Unknown identity provider: ${idp}`);
@@ -27,8 +59,54 @@ class Auth {
     return provider;
   }
 
+  /* The identity provider for email/password sign in */
+  getPasswordIdp(idp: string): Cognito {
+    if (idp !== "cognito" || !this.cognito) {
+      throw new Error(`Not a password identity provider: ${idp}`);
+    }
+    return this.cognito;
+  }
+
   async signIn(idp: string): Promise<string> {
     return this.getIdp(idp).signIn();
+  }
+
+  async signInWithPassword(
+    idp: string,
+    email: string,
+    password: string,
+  ): Promise<string> {
+    return this.getPasswordIdp(idp).signInWithPassword(email, password);
+  }
+
+  async signUp(
+    idp: string,
+    email: string,
+    password: string,
+    name: string,
+  ): Promise<SignUpResult> {
+    return this.getPasswordIdp(idp).signUp(email, password, name);
+  }
+
+  async confirmSignUp(idp: string, email: string, code: string): Promise<void> {
+    await this.getPasswordIdp(idp).confirmSignUp(email, code);
+  }
+
+  async resendSignUpCode(idp: string, email: string): Promise<void> {
+    await this.getPasswordIdp(idp).resendSignUpCode(email);
+  }
+
+  async forgotPassword(idp: string, email: string): Promise<void> {
+    await this.getPasswordIdp(idp).forgotPassword(email);
+  }
+
+  async confirmForgotPassword(
+    idp: string,
+    email: string,
+    code: string,
+    password: string,
+  ): Promise<void> {
+    await this.getPasswordIdp(idp).confirmForgotPassword(email, code, password);
   }
 
   renderButton(
@@ -51,4 +129,4 @@ class Auth {
 }
 
 export { Auth };
-export type { AuthOpts };
+export type { AuthOpts, IdentityProvider };

@@ -1,40 +1,41 @@
 import type { JSX } from "react";
-import { memo, useEffect, useRef } from "react";
+import { memo, useCallback, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import type { BoundActions } from "src/providers/dispatcher.ts";
 
 import { getFrom } from "src/components/routes/routeState.ts";
+import { PasswordSignIn } from "src/components/site/PasswordSignIn.tsx";
+import { getErrMessage } from "src/components/site/signInErr.ts";
 import styles from "src/components/site/Site.module.css";
 
-// import { UserInput } from "src/components/site/userInput";
+const GOOGLE_IDP = "google";
+const PASSWORD_IDP = "cognito";
 
 interface SignInProps {
   actions: BoundActions;
-}
-
-/* Google sign in errors have an error field */
-function getErrMessage(err: unknown): string {
-  if (typeof err === "object" && err !== null && "error" in err) {
-    const { error } = err;
-    if (typeof error === "string" && error) {
-      return error;
-    }
-  }
-  return String(err);
 }
 
 const SignIn = memo(function SignIn({ actions }: SignInProps): JSX.Element {
   const location = useLocation();
   const navigate = useNavigate();
   const googleButtonRef = useRef<HTMLDivElement>(null);
+  const passwordEnabled = actions.isIdpEnabled(PASSWORD_IDP);
 
-  async function signIn(): Promise<void> {
-    try {
-      const idp = "google";
-      await actions.signIn(idp);
+  /* After any sign in, stay signed in across reconnects and go back
+   * to the page that required it */
+  const onSignedIn = useCallback(
+    async (idp: string): Promise<void> => {
       void actions.retryLoginOnConnect(idp);
       await navigate(getFrom(location));
+    },
+    [actions, navigate, location],
+  );
+
+  async function googleSignIn(): Promise<void> {
+    try {
+      await actions.signIn(GOOGLE_IDP);
+      await onSignedIn(GOOGLE_IDP);
     } catch (err) {
       actions.toastErr(getErrMessage(err));
       console.log("Error signing in");
@@ -43,28 +44,20 @@ const SignIn = memo(function SignIn({ actions }: SignInProps): JSX.Element {
   }
 
   /* The sign in button is rendered once, so give it a stable callback
-   * that calls the latest signIn (with the latest props) */
-  const signInRef = useRef(signIn);
+   * that calls the latest googleSignIn (with the latest props) */
+  const googleSignInRef = useRef(googleSignIn);
   useEffect(() => {
-    signInRef.current = signIn;
+    googleSignInRef.current = googleSignIn;
   });
   useEffect(() => {
     const button = googleButtonRef.current;
     if (!button) {
       return;
     }
-    actions.renderSignInButton("google", button, () => {
-      void signInRef.current();
+    actions.renderSignInButton(GOOGLE_IDP, button, () => {
+      void googleSignInRef.current();
     });
   }, [actions]);
-
-  // Custom user/pass not supported
-  // <UserInput iconClass='fa-user-plus' placeholder='Email Address'/>
-  // <UserInput iconClass='fa-key' placeholder='Password'/>
-  // <label className='btn btn-ok site-create-account-button' onClick={onUnsupportedClick}>Create Account</label>
-  // <div className='site-idp-separator'/>
-  // <p className='site-idp-separator-words'><strong>OR</strong></p>
-  // <div className='site-idp-separator'/>
 
   return (
     <div className={styles.siteMainLeft}>
@@ -77,6 +70,18 @@ const SignIn = memo(function SignIn({ actions }: SignInProps): JSX.Element {
       <div className={styles.siteLoginSeparator} />
       <h3>Start playing now</h3>
       <div className={styles.siteGoogleButton} ref={googleButtonRef} />
+      {passwordEnabled && (
+        <>
+          <p className={styles.siteIdpSeparator}>
+            <strong>OR</strong>
+          </p>
+          <PasswordSignIn
+            actions={actions}
+            idp={PASSWORD_IDP}
+            onSignedIn={onSignedIn}
+          />
+        </>
+      )}
     </div>
   );
 });

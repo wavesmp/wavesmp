@@ -1,5 +1,6 @@
 declare const styles: {
   readonly siteGoogleButton: string;
+  readonly siteIdpSeparator: string;
   readonly siteLoginSeparator: string;
   readonly siteMainBrowser: string;
   readonly siteMainBrowserBar: string;

@@ -12,6 +12,18 @@
           "accounts.google.com:aud": "REPLACE_ME"
         }
       }
+    },
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::ACCOUNT_ID:oidc-provider/cognito-idp.REGION.amazonaws.com/USER_POOL_ID"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "cognito-idp.REGION.amazonaws.com/USER_POOL_ID:aud": "COGNITO_CLIENT_ID"
+        }
+      }
     }
   ]
 }

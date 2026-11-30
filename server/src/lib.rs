@@ -1,9 +1,10 @@
+use crate::auth::WavesAuth;
 use crate::config::parse_config;
 use crate::database::get_waves_database;
 use anyhow::Result;
-use google_oauth::AsyncClient;
 use tokio::sync::watch::Receiver;
 
+mod auth;
 mod config;
 pub mod database;
 mod http_server;
@@ -16,7 +17,7 @@ pub async fn start_server(rx_shutdown: Receiver<bool>) -> Result<()> {
     let config = parse_config()?;
 
     let db = get_waves_database(&config.db).await?;
-    let auth_client = AsyncClient::new_with_vec(&config.auth.google.client_ids);
+    let auth = WavesAuth::new(&config.auth)?;
 
-    server::serve(rx_shutdown, &config.address, auth_client, db).await
+    server::serve(rx_shutdown, &config.address, auth, db).await
 }
