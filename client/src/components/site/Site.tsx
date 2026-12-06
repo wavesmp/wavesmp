@@ -35,8 +35,9 @@ const Site = memo(function Site(): JSX.Element {
           void actions.retryLoginOnConnect(idp);
           await navigate(getFrom(location));
         } catch (err) {
-          actions.toastErr(`Error signing in: ${String(err)}`);
-          console.log("Error signing in");
+          const errMessage = `Error signing in: ${String(err)}`;
+          actions.toastErr(errMessage);
+          console.log(`Error signing in: ${errMessage}`);
           console.log(err);
         }
       }
