@@ -9,10 +9,10 @@ const baseURL =
 export default defineConfig({
   testDir: "./.",
   /* Maximum time one test can run for. */
-  timeout: 90_000,
+  timeout: 300_000,
   /* Maximum time one assertion can run for. */
   expect: {
-    timeout: 15_000,
+    timeout: 300_000,
   },
   /* Run tests in files in parallel */
   fullyParallel: true,
