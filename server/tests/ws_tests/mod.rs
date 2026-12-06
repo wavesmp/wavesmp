@@ -1,5 +1,4 @@
-use crate::port_utils::SERVER_PORT;
-use crate::port_utils::wait_for_port;
+use crate::host_utils::wait_for_host;
 use anyhow::Result;
 use fastwebsockets::FragmentCollector;
 use fastwebsockets::Frame;
@@ -48,7 +47,7 @@ const PLAYLIST_NAME2: &str = "test_playlist2";
 const PLAYLIST_NAME3: &str = "test_playlist3";
 
 pub async fn test_ws(test_host: &str) -> Result<()> {
-    wait_for_port(test_host, SERVER_PORT).await?;
+    wait_for_host(test_host).await?;
 
     let test_binary_message_fut = test_binary_message(test_host);
     let test_user_flow_fut = test_user_flow(test_host);
@@ -803,12 +802,12 @@ async fn get_ws_connection_at_path(
     path: &str,
 ) -> Result<FragmentCollector<TokioIo<Upgraded>>> {
     // Open a TCP connection to the remote host
-    let stream = TcpStream::connect((test_host, SERVER_PORT)).await?;
+    let stream = TcpStream::connect(test_host).await?;
 
     let req = Request::builder()
         .method("GET")
-        .uri(format!("http://{}:{}{}", test_host, SERVER_PORT, path))
-        .header("Host", format!("{}:{}", test_host, SERVER_PORT))
+        .uri(format!("http://{}{}", test_host, path))
+        .header("Host", test_host)
         .header(UPGRADE, "websocket")
         .header(CONNECTION, "upgrade")
         .header(
