@@ -1,5 +1,6 @@
 import type { JSX } from "react";
-import { memo } from "react";
+import { memo, useEffect } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import {
   useAccount,
@@ -10,6 +11,7 @@ import {
 
 import { Boundary } from "src/components/boundary/Boundary.tsx";
 import { MenuBar } from "src/components/menubar/site/MenuBar.tsx";
+import { getFrom } from "src/components/routes/routeState.ts";
 import { Preview } from "src/components/site/Preview.tsx";
 import { SignIn } from "src/components/site/SignIn.tsx";
 import { Toasts } from "src/components/toasts/Toasts.tsx";
@@ -19,6 +21,22 @@ const Site = memo(function Site(): JSX.Element {
   const err = useErr();
   const { theme } = useAccount();
   const toasts = useToasts();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const isTestMode = searchParams.has("test");
+    if (isTestMode) {
+      async function signIn(): Promise<void> {
+        const idp = "testing";
+        await actions.signIn(idp);
+        void actions.retryLoginOnConnect(idp);
+        await navigate(getFrom(location));
+      }
+      void signIn();
+    }
+  }, [actions, navigate, searchParams, location]);
 
   return (
     <Boundary err={err}>
