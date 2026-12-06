@@ -9,7 +9,7 @@ import type {
 
 /*
  * A signed in user.
- * SOT: server/src/ws_server/waves_message_types.rs (WavesUserExternal)
+ * SOT: server/src/ws_handler/waves_message_types.rs (WavesUserExternal)
  */
 interface User {
   idpId: string;

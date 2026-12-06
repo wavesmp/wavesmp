@@ -6,7 +6,7 @@ import type { ServerTrack, Track } from "src/types/trackTypes.ts";
 /*
  * Messages sent to the server, and their responses. Message types are also
  * action types (see src/actionTypes), and must match the server's
- * SOT: server/src/ws_server/waves_message_types.rs (WavesMessageType)
+ * SOT: server/src/ws_handler/waves_message_types.rs (WavesMessageType)
  */
 interface AckedMessages {
   [actionTypes.ACCOUNT_LOGIN]: {

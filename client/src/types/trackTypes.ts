@@ -6,7 +6,7 @@ type TrackState = "preview" | "pending" | "uploading";
 
 /*
  * A track as received from the server.
- * SOT: server/src/ws_server/waves_message_types.rs (WavesTrackExternal)
+ * SOT: server/src/ws_handler/waves_message_types.rs (WavesTrackExternal)
  */
 interface ServerTrack {
   id: string;
