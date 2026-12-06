@@ -106,12 +106,11 @@ async function _tryAutoLogin(
       token,
     });
   } else {
-    // todo improve values
     user = await ws.sendAckedMessage(actionTypes.ACCOUNT_LOGIN, {
       idp: "testing",
-      idp_id: "random bits",
-      name: "test-ui-user",
-      email: "test-ui-user@wavesmusicplayer.com",
+      idp_id: crypto.randomUUID(),
+      name: "ui_test_user",
+      email: "ui-test@wavesmusicplayer.com",
     });
   }
   player.login(idp, user.idpId, token);
