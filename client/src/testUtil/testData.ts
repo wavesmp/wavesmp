@@ -95,7 +95,7 @@ const TEST_PLAYLIST_MOVE_NAME1 = "testPlaylistMoveName1";
 
 const TEST_PLAYLIST_MOVE_NAME2 = "testPlaylistMoveName2";
 
-const TEST_IDP = "testIdp";
+const TEST_IDP = "testing";
 
 const TEST_TRACK_ID = "testTrackId";
 

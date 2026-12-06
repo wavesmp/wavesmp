@@ -3,6 +3,18 @@ import type { ServerPlaylist } from "src/types/playlistTypes.ts";
 import type { User } from "src/types/stateTypes.ts";
 import type { ServerTrack, Track } from "src/types/trackTypes.ts";
 
+interface GoogleWavesAccount {
+  token: string;
+}
+
+interface TestingWavesAccount {
+  idp_id: string;
+  name: string;
+  email: string;
+}
+
+type WavesAccount = GoogleWavesAccount | TestingWavesAccount;
+
 /*
  * Messages sent to the server, and their responses. Message types are also
  * action types (see src/actionTypes), and must match the server's
@@ -10,7 +22,9 @@ import type { ServerTrack, Track } from "src/types/trackTypes.ts";
  */
 interface AckedMessages {
   [actionTypes.ACCOUNT_LOGIN]: {
-    request: { token: string; idp: string };
+    request:
+      | ({ idp: "google" } & GoogleWavesAccount)
+      | ({ idp: "testing" } & TestingWavesAccount);
     response: User;
   };
   [actionTypes.PLAYLIST_COPY]: {
@@ -78,6 +92,9 @@ export type {
   AckedMessageType,
   BestEffortMessages,
   BestEffortMessageType,
+  GoogleWavesAccount,
   PushedMessages,
   SocketMessage,
+  TestingWavesAccount,
+  WavesAccount,
 };

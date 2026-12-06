@@ -1,4 +1,5 @@
 import * as WavesActions from "src/actions/actions.ts";
+import type { IdpKey } from "src/auth/auth.ts";
 import { LIBRARY_NAME, UPLOADS_NAME } from "src/constants.ts";
 import type { LocalState } from "src/localState/localState.ts";
 import type { Player } from "src/player/player.ts";
@@ -80,8 +81,8 @@ async function storeListener(
   player.setVolume(volume);
   if (lastIdp) {
     try {
-      await store.dispatch(WavesActions.tryAutoLogin(lastIdp));
-      void store.dispatch(WavesActions.retryLoginOnConnect(lastIdp));
+      await store.dispatch(WavesActions.tryAutoLogin(lastIdp as IdpKey));
+      void store.dispatch(WavesActions.retryLoginOnConnect(lastIdp as IdpKey));
     } catch (err) {
       store.dispatch(WavesActions.err(err));
       store.dispatch(WavesActions.accountSetFetchingUser(false));
