@@ -18,6 +18,7 @@ use serde_json::json;
 use serde_json::to_value;
 use serde_json::to_vec;
 use std::future::Future;
+use std::net::SocketAddr;
 use tokio::net::TcpStream;
 use waves_server_rust::ws_handler::close_ws_connection;
 use waves_server_rust::ws_handler::waves_message_handler::SERVER_VERSION;
@@ -46,7 +47,7 @@ const PLAYLIST_NAME1: &str = "test_playlist1";
 const PLAYLIST_NAME2: &str = "test_playlist2";
 const PLAYLIST_NAME3: &str = "test_playlist3";
 
-pub async fn test_ws(test_host: &str) -> Result<()> {
+pub async fn test_ws(test_host: SocketAddr) -> Result<()> {
     wait_for_host(test_host).await?;
 
     let test_binary_message_fut = test_binary_message(test_host);
@@ -64,7 +65,7 @@ pub async fn test_ws(test_host: &str) -> Result<()> {
     Ok(())
 }
 
-async fn test_binary_message(test_host: &str) -> Result<()> {
+async fn test_binary_message(test_host: SocketAddr) -> Result<()> {
     let mut ws = get_ws_connection(test_host).await?;
     send_binary_message(&mut ws).await?;
     let error_response = get_waves_message(&mut ws)
@@ -89,7 +90,7 @@ async fn test_binary_message(test_host: &str) -> Result<()> {
     Ok(())
 }
 
-async fn test_invalid_ws_path(test_host: &str) -> Result<()> {
+async fn test_invalid_ws_path(test_host: SocketAddr) -> Result<()> {
     for path in ["/", "/foo"] {
         let result = get_ws_connection_at_path(test_host, path).await;
         assert!(
@@ -101,7 +102,7 @@ async fn test_invalid_ws_path(test_host: &str) -> Result<()> {
     Ok(())
 }
 
-async fn test_unknown_message_type(test_host: &str) -> Result<()> {
+async fn test_unknown_message_type(test_host: SocketAddr) -> Result<()> {
     let mut ws = get_ws_connection(test_host).await?;
     let message = json!({
         "type": "Unknown",
@@ -134,7 +135,7 @@ async fn test_unknown_message_type(test_host: &str) -> Result<()> {
     Ok(())
 }
 
-pub async fn test_user_flow(test_host: &str) -> Result<()> {
+pub async fn test_user_flow(test_host: SocketAddr) -> Result<()> {
     let mut ws = get_ws_connection(test_host).await?;
 
     test_invalid_message_type(&mut ws).await?;
@@ -793,12 +794,12 @@ async fn test_delete_user(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Resu
     Ok(())
 }
 
-async fn get_ws_connection(test_host: &str) -> Result<FragmentCollector<TokioIo<Upgraded>>> {
+async fn get_ws_connection(test_host: SocketAddr) -> Result<FragmentCollector<TokioIo<Upgraded>>> {
     get_ws_connection_at_path(test_host, WS_PATH).await
 }
 
 async fn get_ws_connection_at_path(
-    test_host: &str,
+    test_host: SocketAddr,
     path: &str,
 ) -> Result<FragmentCollector<TokioIo<Upgraded>>> {
     // Open a TCP connection to the remote host
@@ -807,7 +808,7 @@ async fn get_ws_connection_at_path(
     let req = Request::builder()
         .method("GET")
         .uri(format!("http://{}{}", test_host, path))
-        .header("Host", test_host)
+        .header("Host", test_host.to_string())
         .header(UPGRADE, "websocket")
         .header(CONNECTION, "upgrade")
         .header(
