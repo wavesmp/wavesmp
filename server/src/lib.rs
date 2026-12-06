@@ -4,7 +4,7 @@ use anyhow::Result;
 use google_oauth::AsyncClient;
 use tokio::sync::watch::Receiver;
 
-mod config;
+pub mod config;
 pub mod database;
 mod http_handler;
 pub mod server;
