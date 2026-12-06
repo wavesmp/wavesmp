@@ -104,6 +104,9 @@ describe("#account()", () => {
 
     const thunk = actions.signIn(testIdp);
 
+    const testUuid = "00000000-0000-4000-8000-000000000000";
+    vi.spyOn(crypto, "randomUUID").mockReturnValue(testUuid);
+
     const signInSpy = vi.spyOn(auth, "signIn").mockResolvedValue("");
     const tryAutoLoginSpy = vi
       .spyOn(auth, "tryAutoLogin")
@@ -125,7 +128,12 @@ describe("#account()", () => {
     expect(tryAutoLoginSpy).toHaveBeenCalledExactlyOnceWith(testIdp);
     expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
       actionTypes.ACCOUNT_LOGIN,
-      { token: testToken, idp: testIdp },
+      {
+        idp: testIdp,
+        idp_id: testUuid,
+        name: "ui_test_user",
+        email: "ui-test@wavesmusicplayer.com",
+      },
     );
   });
 
@@ -137,6 +145,9 @@ describe("#account()", () => {
     const player = new Player({});
 
     const thunk = actions.signIn(testIdp);
+
+    const testUuid = "00000000-0000-4000-8000-000000000000";
+    vi.spyOn(crypto, "randomUUID").mockReturnValue(testUuid);
 
     const action = { type: actionTypes.ACCOUNT_LOGIN, user: testUser };
 
@@ -167,7 +178,12 @@ describe("#account()", () => {
     expect(tryAutoLoginSpy).toHaveBeenCalledExactlyOnceWith(testIdp);
     expect(sendAckedSpy).toHaveBeenCalledExactlyOnceWith(
       actionTypes.ACCOUNT_LOGIN,
-      { token: testToken, idp: testIdp },
+      {
+        idp: testIdp,
+        idp_id: testUuid,
+        name: "ui_test_user",
+        email: "ui-test@wavesmusicplayer.com",
+      },
     );
     expect(loginSpy).toHaveBeenCalledExactlyOnceWith(
       testIdp,
