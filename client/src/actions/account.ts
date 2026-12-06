@@ -1,5 +1,5 @@
 import { actionTypes } from "src/actionTypes.ts";
-import type { Auth } from "src/auth/auth.ts";
+import type { Auth, IdpKey } from "src/auth/auth.ts";
 import type { Player } from "src/player/player.ts";
 import type { WavesSocket } from "src/socket/wavesSocket.ts";
 import type { Dispatch, Thunk, WavesAction } from "src/types/actionTypes.ts";
@@ -37,7 +37,7 @@ function accountSetSettings(settings: AccountSettings): Thunk<void> {
 
 function signOut(): Thunk<Promise<void>> {
   return async (dispatch, _getState, { auth, localState, ws }) => {
-    const lastIdp = await localState.getItem("lastIdp");
+    const lastIdp = (await localState.getItem("lastIdp")) as IdpKey;
     await auth.signOut(lastIdp);
     await localState.setItem("lastIdp", "");
     dispatch({ type: actionTypes.ACCOUNT_LOGIN, user: null });
@@ -45,7 +45,7 @@ function signOut(): Thunk<Promise<void>> {
   };
 }
 
-function signIn(idp: string): Thunk<Promise<void>> {
+function signIn(idp: IdpKey): Thunk<Promise<void>> {
   return async (dispatch, _getState, { auth, player, ws, localState }) => {
     await auth.signIn(idp);
     await _tryAutoLogin(dispatch, idp, auth, player, ws);
@@ -54,7 +54,7 @@ function signIn(idp: string): Thunk<Promise<void>> {
 }
 
 function renderSignInButton(
-  idp: string,
+  idp: IdpKey,
   element: HTMLElement,
   onSignIn: (token: string) => void,
 ): Thunk<void> {
@@ -63,7 +63,7 @@ function renderSignInButton(
   };
 }
 
-function retryLoginOnConnect(idp: string): Thunk<Promise<void>> {
+function retryLoginOnConnect(idp: IdpKey): Thunk<Promise<void>> {
   return async (dispatch, _getState, { ws }) => {
     ws.setOnConnect(() => {
       dispatch(tryAutoLogin(idp)).then(
@@ -80,7 +80,7 @@ function retryLoginOnConnect(idp: string): Thunk<Promise<void>> {
   };
 }
 
-function tryAutoLogin(idp: string): Thunk<Promise<void>> {
+function tryAutoLogin(idp: IdpKey): Thunk<Promise<void>> {
   return async (dispatch, _getState, { auth, player, ws }) => {
     await _tryAutoLogin(dispatch, idp, auth, player, ws);
   };
@@ -88,7 +88,7 @@ function tryAutoLogin(idp: string): Thunk<Promise<void>> {
 
 async function _tryAutoLogin(
   dispatch: Dispatch,
-  idp: string,
+  idp: IdpKey,
   auth: Auth,
   player: Player,
   ws: WavesSocket,
@@ -99,10 +99,20 @@ async function _tryAutoLogin(
     dispatch({ type: actionTypes.ACCOUNT_LOGIN, user: null });
     return;
   }
-  const user = await ws.sendAckedMessage(actionTypes.ACCOUNT_LOGIN, {
-    token,
-    idp,
-  });
+  let user;
+  if (idp === "google") {
+    user = await ws.sendAckedMessage(actionTypes.ACCOUNT_LOGIN, {
+      idp: "google",
+      token,
+    });
+  } else {
+    user = await ws.sendAckedMessage(actionTypes.ACCOUNT_LOGIN, {
+      idp: "testing",
+      idp_id: "random bits",
+      name: "test-ui-user",
+      email: "test-ui-user@wavesmusicplayer.com",
+    });
+  }
   player.login(idp, user.idpId, token);
   dispatch({ type: actionTypes.ACCOUNT_LOGIN, user });
 }

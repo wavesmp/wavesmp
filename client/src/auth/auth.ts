@@ -1,54 +1,50 @@
 import type { GoogleAuthOpts } from "src/config/configTypes.ts";
 
 import { Google } from "src/auth/google.ts";
+import { Testing } from "src/auth/testing.ts";
 
 /* Identity providers and their options */
 interface AuthOpts {
-  google?: GoogleAuthOpts;
+  google: GoogleAuthOpts;
 }
 
-type Idp = keyof AuthOpts;
+/* Identity providers and their instantiated classes */
+interface Idps {
+  google: Google;
+  testing: Testing;
+}
+
+type IdpKey = keyof Idps;
 
 class Auth {
-  idps: Partial<Record<Idp, Google>>;
+  idps: Idps;
 
   constructor(authOpts: AuthOpts) {
-    this.idps = {};
-    if (authOpts.google) {
-      this.idps.google = new Google(authOpts.google);
-    }
+    this.idps = { google: new Google(authOpts.google), testing: new Testing() };
   }
 
-  getIdp(idp: string): Google {
-    const provider = idp in this.idps ? this.idps[idp as Idp] : undefined;
-    if (!provider) {
-      throw new Error(`Unknown identity provider: ${idp}`);
-    }
-    return provider;
-  }
-
-  async signIn(idp: string): Promise<string> {
-    return this.getIdp(idp).signIn();
+  async signIn(idp: IdpKey): Promise<string> {
+    return this.idps[idp].signIn();
   }
 
   renderButton(
-    idp: string,
+    idp: IdpKey,
     element: HTMLElement,
     onSignIn: (token: string) => void,
   ): void {
-    this.getIdp(idp).renderButton(element, onSignIn);
+    this.idps[idp].renderButton(element, onSignIn);
   }
 
-  async signOut(idp: string): Promise<void> {
-    await this.getIdp(idp).signOut();
+  async signOut(idp: IdpKey): Promise<void> {
+    await this.idps[idp].signOut();
   }
 
   /* If the user is already logged in, return the token.
    * Otherwise, return null */
-  async tryAutoLogin(idp: string): Promise<string | null> {
-    return this.getIdp(idp).tryAutoLogin();
+  async tryAutoLogin(idp: IdpKey): Promise<string | null> {
+    return this.idps[idp].tryAutoLogin();
   }
 }
 
 export { Auth };
-export type { AuthOpts };
+export type { AuthOpts, IdpKey };

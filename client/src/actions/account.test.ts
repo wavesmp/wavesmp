@@ -67,7 +67,7 @@ describe("#account()", () => {
 
   it("#signOut()", async () => {
     const ws = new WavesSocket(() => ({}) as WebSocket);
-    const auth = new Auth({});
+    const auth = new Auth({ google: { client_id: "test_client_id" } });
     const localStorage = new LocalStorage(LOCAL_STORAGE_PATH);
     const localState = new LocalState(localStorage);
 
@@ -100,7 +100,7 @@ describe("#account()", () => {
 
   it("sign in auth not verified", async () => {
     const ws = new WavesSocket(() => ({}) as WebSocket);
-    const auth = new Auth({});
+    const auth = new Auth({ google: { client_id: "test_client_id" } });
 
     const thunk = actions.signIn(testIdp);
 
@@ -131,7 +131,7 @@ describe("#account()", () => {
 
   it("sign in successful", async () => {
     const ws = new WavesSocket(() => ({}) as WebSocket);
-    const auth = new Auth({});
+    const auth = new Auth({ google: { client_id: "test_client_id" } });
     const localStorage = new LocalStorage(LOCAL_STORAGE_PATH);
     const localState = new LocalState(localStorage);
     const player = new Player({});
@@ -180,7 +180,7 @@ describe("#account()", () => {
   });
 
   it("#renderSignInButton()", () => {
-    const auth = new Auth({});
+    const auth = new Auth({ google: { client_id: "test_client_id" } });
     const element = {} as HTMLElement;
     const onSignIn = (): void => undefined;
 

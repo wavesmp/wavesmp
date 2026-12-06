@@ -8,3 +8,7 @@ node_modules
 
 # Vitest code coverage reports
 /coverage
+
+# Playwright E2E testing
+/tests/e2e/test-results
+/tests/e2e/playwright-report
