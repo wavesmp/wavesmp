@@ -106,9 +106,13 @@ async function _tryAutoLogin(
       token,
     });
   } else {
+
+    const idp_id = crypto.randomUUID();
+    console.log(`Using test user idp_id: ${idp_id}`);
+
     user = await ws.sendAckedMessage(actionTypes.ACCOUNT_LOGIN, {
       idp: "testing",
-      idp_id: crypto.randomUUID(),
+      idp_id,
       name: "ui_test_user",
       email: "ui-test@wavesmusicplayer.com",
     });
