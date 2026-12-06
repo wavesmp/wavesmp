@@ -4,6 +4,7 @@ use std::env;
 use tokio::sync::watch;
 use tokio::sync::watch::Receiver;
 use tokio::sync::watch::Sender;
+use waves_server_rust::config::parse_config;
 use waves_server_rust::start_server;
 
 mod host_utils;
@@ -28,10 +29,11 @@ async fn test_waves_server() -> Result<()> {
         }
     } else {
         println!("Setting up local server for integration test");
+        let config = parse_config()?;
         let (tx_shutdown, rx_shutdown) = watch::channel(false);
         start_server_in_background(rx_shutdown);
         TestContext {
-            test_host: "localhost:16244".to_string(),
+            test_host: config.address,
             tx_shutdown: Some(tx_shutdown),
         }
     };
