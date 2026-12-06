@@ -6,8 +6,8 @@ use tokio::sync::watch::Receiver;
 use tokio::sync::watch::Sender;
 use waves_server_rust::start_server;
 
+mod host_utils;
 mod http_tests;
-mod port_utils;
 mod ws_tests;
 
 const TEST_HOST_ENV_VAR: &str = "WAVESMP_TEST_HOST";
@@ -31,7 +31,7 @@ async fn test_waves_server() -> Result<()> {
         let (tx_shutdown, rx_shutdown) = watch::channel(false);
         start_server_in_background(rx_shutdown);
         TestContext {
-            test_host: "localhost".to_owned(),
+            test_host: "localhost:16244".to_string(),
             tx_shutdown: Some(tx_shutdown),
         }
     };

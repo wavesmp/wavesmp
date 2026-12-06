@@ -1,5 +1,4 @@
-use crate::port_utils::SERVER_PORT;
-use crate::port_utils::wait_for_port;
+use crate::host_utils::wait_for_host;
 use anyhow::Result;
 use http_body_util::Empty;
 use hyper::Method;
@@ -11,7 +10,7 @@ use hyper_util::rt::TokioIo;
 use tokio::net::TcpStream;
 
 pub async fn test_http(test_host: &str) -> Result<()> {
-    wait_for_port(test_host, SERVER_PORT).await?;
+    wait_for_host(test_host).await?;
 
     let mut http_sender = get_http_sender(test_host).await?;
     test_invalid_http_path(&mut http_sender).await?;
@@ -74,7 +73,7 @@ async fn test_valid_http(http_sender: &mut SendRequest<Empty<Bytes>>) -> Result<
 
 async fn get_http_sender(test_host: &str) -> Result<SendRequest<Empty<Bytes>>> {
     // Open a TCP connection to the remote host
-    let stream = TcpStream::connect((test_host, SERVER_PORT)).await?;
+    let stream = TcpStream::connect(test_host).await?;
 
     // Use an adapter to access something implementing `tokio::io` traits as if they implement
     // `hyper::rt` IO traits.
