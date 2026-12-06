@@ -3,7 +3,7 @@ type Selection = Map<number, string>;
 
 /*
  * A playlist as received from the server.
- * SOT: server/src/ws_server/waves_message_types.rs (WavesPlaylistExternal)
+ * SOT: server/src/ws_handler/waves_message_types.rs (WavesPlaylistExternal)
  */
 interface ServerPlaylist {
   name: string;
