@@ -26,7 +26,6 @@ use waves_server_rust::ws_handler::waves_message_handler::get_waves_message;
 use waves_server_rust::ws_handler::waves_message_handler::send_waves_message;
 use waves_server_rust::ws_handler::waves_message_types::WavesMessage;
 use waves_server_rust::ws_handler::waves_message_types::WavesMessageAccount;
-use waves_server_rust::ws_handler::waves_message_types::WavesMessageAccountIDP;
 use waves_server_rust::ws_handler::waves_message_types::WavesMessageError;
 use waves_server_rust::ws_handler::waves_message_types::WavesMessagePlaylistCopy;
 use waves_server_rust::ws_handler::waves_message_types::WavesMessagePlaylistReorder;
@@ -196,11 +195,11 @@ async fn test_invalid_message_type(ws: &mut FragmentCollector<TokioIo<Upgraded>>
 
 async fn test_user_does_not_exist(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()> {
     let req_id = Some(1);
-    let token = "test_token".to_owned();
 
-    let account_data = WavesMessageAccount {
-        token,
-        idp: WavesMessageAccountIDP::Testing,
+    let account_data = WavesMessageAccount::TestingWavesAccount {
+        idp_id: "test_idp_id".to_owned(),
+        name: "test_name".to_owned(),
+        email: "test_email@wavesmusicplayer.com".to_owned(),
     };
 
     let account_message = WavesMessage {
@@ -231,11 +230,11 @@ async fn test_user_does_not_exist(ws: &mut FragmentCollector<TokioIo<Upgraded>>)
 async fn test_login(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()> {
     // Login
     let req_id = Some(2);
-    let token = "test_token".to_owned();
 
-    let login_data = WavesMessageAccount {
-        token,
-        idp: WavesMessageAccountIDP::Testing,
+    let login_data = WavesMessageAccount::TestingWavesAccount {
+        idp_id: "test_idp_id".to_owned(),
+        name: "test_name".to_owned(),
+        email: "test_email@wavesmusicplayer.com".to_owned(),
     };
 
     let login_message = WavesMessage {
@@ -561,11 +560,11 @@ async fn test_playlist_remove_tracks(ws: &mut FragmentCollector<TokioIo<Upgraded
 
 async fn test_relogin(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()> {
     let req_id = Some(90);
-    let token = "test_token".to_owned();
 
-    let login_data = WavesMessageAccount {
-        token,
-        idp: WavesMessageAccountIDP::Testing,
+    let login_data = WavesMessageAccount::TestingWavesAccount {
+        idp_id: "test_idp_id".to_owned(),
+        name: "test_name".to_owned(),
+        email: "test_email@wavesmusicplayer.com".to_owned(),
     };
 
     let login_message = WavesMessage {
@@ -763,11 +762,11 @@ async fn test_delete_tracks(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Re
 
 async fn test_delete_user(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()> {
     let req_id = Some(100);
-    let token = "test_token".to_owned();
 
-    let account_data = WavesMessageAccount {
-        token,
-        idp: WavesMessageAccountIDP::Testing,
+    let account_data = WavesMessageAccount::TestingWavesAccount {
+        idp_id: "test_idp_id".to_owned(),
+        name: "test_name".to_owned(),
+        email: "test_email@wavesmusicplayer.com".to_owned(),
     };
 
     let delete_message = WavesMessage {

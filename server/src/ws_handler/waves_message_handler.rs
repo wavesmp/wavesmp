@@ -4,7 +4,6 @@ use crate::database::types::WavesUserDB;
 use crate::ws_handler::waves_message_types::WavesError;
 use crate::ws_handler::waves_message_types::WavesMessage;
 use crate::ws_handler::waves_message_types::WavesMessageAccount;
-use crate::ws_handler::waves_message_types::WavesMessageAccountIDP;
 use crate::ws_handler::waves_message_types::WavesMessageError;
 use crate::ws_handler::waves_message_types::WavesMessagePlaylistCopy;
 use crate::ws_handler::waves_message_types::WavesMessagePlaylistReorder;
@@ -78,7 +77,7 @@ async fn handle_waves_message(
     match &message.message_type {
         WavesMessageType::Account => {
             let account_message = WavesMessageAccount::deserialize(&message.data)?;
-            let auth_user = handle_auth_login(auth_client, &account_message).await?;
+            let auth_user = handle_auth_login(auth_client, account_message).await?;
             let db_user = db.get_user(&auth_user.idp, &auth_user.idp_id).await?;
             let external_user = db_user.map(WavesUserExternal::from);
             let external_user_response = WavesMessage {
@@ -91,7 +90,7 @@ async fn handle_waves_message(
         }
         WavesMessageType::AccountDelete => {
             let account_message = WavesMessageAccount::deserialize(&message.data)?;
-            let auth_user = handle_auth_login(auth_client, &account_message).await?;
+            let auth_user = handle_auth_login(auth_client, account_message).await?;
             db.delete_user(&auth_user.idp, &auth_user.idp_id).await?;
 
             let delete_response = WavesMessage {
@@ -105,7 +104,7 @@ async fn handle_waves_message(
         WavesMessageType::AccountLogin => {
             // authenticate
             let account_login_message = WavesMessageAccount::deserialize(&message.data)?;
-            let auth_user = handle_auth_login(auth_client, &account_login_message).await?;
+            let auth_user = handle_auth_login(auth_client, account_login_message).await?;
             let auth_user = user.insert(auth_user);
             db.create_or_update_user(auth_user).await?;
             info!("got login for auth_user={}", auth_user.idp_id);
@@ -329,13 +328,11 @@ async fn handle_waves_message(
 
 async fn handle_auth_login(
     auth_client: &AsyncClient,
-    account_login_message: &WavesMessageAccount,
+    account_login_message: WavesMessageAccount,
 ) -> Result<WavesUserDB> {
-    match account_login_message.idp {
-        WavesMessageAccountIDP::Google => {
-            let google_payload = auth_client
-                .validate_id_token(&account_login_message.token)
-                .await?;
+    match account_login_message {
+        WavesMessageAccount::GoogleWavesAccount { token } => {
+            let google_payload = auth_client.validate_id_token(token).await?;
             let user = WavesUserDB {
                 idp: "google".to_string(),
                 idp_id: google_payload.sub,
@@ -344,12 +341,16 @@ async fn handle_auth_login(
             };
             Ok(user)
         }
-        WavesMessageAccountIDP::Testing => {
+        WavesMessageAccount::TestingWavesAccount {
+            idp_id,
+            name,
+            email,
+        } => {
             let user = WavesUserDB {
-                idp: format!("{:?}", WavesMessageAccountIDP::Testing),
-                idp_id: "test_idp_id".to_owned(),
-                name: Some("test_name".to_owned()),
-                email: Some("test_email@wavesmusicplayer.com".to_owned()),
+                idp: "testing".to_string(),
+                idp_id,
+                name: Some(name),
+                email: Some(email),
             };
             Ok(user)
         }

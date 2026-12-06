@@ -92,16 +92,17 @@ pub struct WavesMessagePlaylistReorder {
 }
 
 #[derive(Serialize, Deserialize)]
-pub struct WavesMessageAccount {
-    pub token: String,
-    pub idp: WavesMessageAccountIDP,
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub enum WavesMessageAccountIDP {
+#[serde(tag = "idp")]
+pub enum WavesMessageAccount {
     #[serde(rename = "google")]
-    Google,
-    Testing,
+    GoogleWavesAccount { token: String },
+
+    #[serde(rename = "testing")]
+    TestingWavesAccount {
+        idp_id: String,
+        name: String,
+        email: String,
+    },
 }
 
 #[derive(Serialize, Deserialize)]
