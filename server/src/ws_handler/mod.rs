@@ -1,9 +1,9 @@
 use crate::database::Database;
-use crate::ws_server::waves_message_handler::handle_waves_messages;
-use crate::ws_server::waves_message_handler::send_waves_message;
-use crate::ws_server::waves_message_types::WavesMessage;
-use crate::ws_server::waves_message_types::WavesMessageError;
-use crate::ws_server::waves_message_types::WavesMessageType;
+use crate::ws_handler::waves_message_handler::handle_waves_messages;
+use crate::ws_handler::waves_message_handler::send_waves_message;
+use crate::ws_handler::waves_message_types::WavesMessage;
+use crate::ws_handler::waves_message_types::WavesMessageError;
+use crate::ws_handler::waves_message_types::WavesMessageType;
 use anyhow::Error;
 use anyhow::Result;
 use fastwebsockets::FragmentCollector;
