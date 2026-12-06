@@ -20,6 +20,7 @@ use serde_json::to_vec;
 use std::future::Future;
 use std::net::SocketAddr;
 use tokio::net::TcpStream;
+use uuid::Uuid;
 use waves_server_rust::ws_handler::close_ws_connection;
 use waves_server_rust::ws_handler::waves_message_handler::SERVER_VERSION;
 use waves_server_rust::ws_handler::waves_message_handler::get_waves_message;
@@ -45,6 +46,9 @@ const TRACK_UID3: &str = "cccccccccccc";
 const PLAYLIST_NAME1: &str = "test_playlist1";
 const PLAYLIST_NAME2: &str = "test_playlist2";
 const PLAYLIST_NAME3: &str = "test_playlist3";
+
+const TEST_USER: &str = "integration_test_user";
+const TEST_EMAIL: &str = "integration-test@wavesmusicplayer.com";
 
 pub async fn test_ws(test_host: SocketAddr) -> Result<()> {
     wait_for_host(test_host).await?;
@@ -135,12 +139,14 @@ async fn test_unknown_message_type(test_host: SocketAddr) -> Result<()> {
 }
 
 pub async fn test_user_flow(test_host: SocketAddr) -> Result<()> {
+    let idp_id = Uuid::new_v4().to_string();
+
     let mut ws = get_ws_connection(test_host).await?;
 
     test_invalid_message_type(&mut ws).await?;
-    test_user_does_not_exist(&mut ws).await?;
+    test_user_does_not_exist(&mut ws, &idp_id).await?;
 
-    test_login(&mut ws).await?;
+    test_login(&mut ws, &idp_id).await?;
     test_tracks_add(&mut ws).await?;
     test_tracks_info_update(&mut ws).await?;
     test_playlist_add(&mut ws).await?;
@@ -152,11 +158,11 @@ pub async fn test_user_flow(test_host: SocketAddr) -> Result<()> {
     close_ws_connection(&mut ws).await?;
     let mut ws = get_ws_connection(test_host).await?;
 
-    test_relogin(&mut ws).await?;
+    test_relogin(&mut ws, &idp_id).await?;
     test_playlist1_delete(&mut ws).await?;
     test_playlist3_delete(&mut ws).await?;
     test_delete_tracks(&mut ws).await?;
-    test_delete_user(&mut ws).await?;
+    test_delete_user(&mut ws, &idp_id).await?;
 
     close_ws_connection(&mut ws).await
 }
@@ -193,13 +199,16 @@ async fn test_invalid_message_type(ws: &mut FragmentCollector<TokioIo<Upgraded>>
     Ok(())
 }
 
-async fn test_user_does_not_exist(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()> {
+async fn test_user_does_not_exist(
+    ws: &mut FragmentCollector<TokioIo<Upgraded>>,
+    idp_id: &str,
+) -> Result<()> {
     let req_id = Some(1);
 
     let account_data = WavesMessageAccount::TestingWavesAccount {
-        idp_id: "test_idp_id".to_owned(),
-        name: "test_name".to_owned(),
-        email: "test_email@wavesmusicplayer.com".to_owned(),
+        idp_id: idp_id.to_owned(),
+        name: TEST_USER.to_owned(),
+        email: TEST_EMAIL.to_owned(),
     };
 
     let account_message = WavesMessage {
@@ -227,14 +236,14 @@ async fn test_user_does_not_exist(ws: &mut FragmentCollector<TokioIo<Upgraded>>)
     Ok(())
 }
 
-async fn test_login(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()> {
+async fn test_login(ws: &mut FragmentCollector<TokioIo<Upgraded>>, idp_id: &str) -> Result<()> {
     // Login
     let req_id = Some(2);
 
     let login_data = WavesMessageAccount::TestingWavesAccount {
-        idp_id: "test_idp_id".to_owned(),
-        name: "test_name".to_owned(),
-        email: "test_email@wavesmusicplayer.com".to_owned(),
+        idp_id: idp_id.to_owned(),
+        name: TEST_USER.to_owned(),
+        email: TEST_EMAIL.to_owned(),
     };
 
     let login_message = WavesMessage {
@@ -259,12 +268,9 @@ async fn test_login(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()>
     assert_eq!(2, login_response_req_id);
 
     let user: WavesUserExternal = from_value(login_response.data)?;
-    assert_eq!("test_idp_id", user.idp_id);
-    assert_eq!("test_name", user.name.expect("expected test user name"));
-    assert_eq!(
-        "test_email@wavesmusicplayer.com",
-        user.email.expect("expected test email")
-    );
+    assert_eq!(idp_id, user.idp_id);
+    assert_eq!(TEST_USER, user.name.expect("expected test user name"));
+    assert_eq!(TEST_EMAIL, user.email.expect("expected test email"));
 
     // Expect tracks add response after login
     let tracks_add_response = get_waves_message(ws)
@@ -558,13 +564,13 @@ async fn test_playlist_remove_tracks(ws: &mut FragmentCollector<TokioIo<Upgraded
     Ok(())
 }
 
-async fn test_relogin(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()> {
+async fn test_relogin(ws: &mut FragmentCollector<TokioIo<Upgraded>>, idp_id: &str) -> Result<()> {
     let req_id = Some(90);
 
     let login_data = WavesMessageAccount::TestingWavesAccount {
-        idp_id: "test_idp_id".to_owned(),
-        name: "test_name".to_owned(),
-        email: "test_email@wavesmusicplayer.com".to_owned(),
+        idp_id: idp_id.to_owned(),
+        name: TEST_USER.to_owned(),
+        email: TEST_EMAIL.to_owned(),
     };
 
     let login_message = WavesMessage {
@@ -589,13 +595,13 @@ async fn test_relogin(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<(
     assert_eq!(90, login_response_req_id);
 
     let user: WavesUserExternal = from_value(login_response.data)?;
-    assert_eq!("test_idp_id", user.idp_id);
+    assert_eq!(idp_id, user.idp_id);
     assert_eq!(
-        "test_name",
+        TEST_USER,
         user.name.expect("expected test user name in relogin")
     );
     assert_eq!(
-        "test_email@wavesmusicplayer.com",
+        TEST_EMAIL,
         user.email.expect("expected test email in relogin")
     );
 
@@ -760,13 +766,16 @@ async fn test_delete_tracks(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Re
     Ok(())
 }
 
-async fn test_delete_user(ws: &mut FragmentCollector<TokioIo<Upgraded>>) -> Result<()> {
+async fn test_delete_user(
+    ws: &mut FragmentCollector<TokioIo<Upgraded>>,
+    idp_id: &str,
+) -> Result<()> {
     let req_id = Some(100);
 
     let account_data = WavesMessageAccount::TestingWavesAccount {
-        idp_id: "test_idp_id".to_owned(),
-        name: "test_name".to_owned(),
-        email: "test_email@wavesmusicplayer.com".to_owned(),
+        idp_id: idp_id.to_owned(),
+        name: TEST_USER.to_owned(),
+        email: TEST_EMAIL.to_owned(),
     };
 
     let delete_message = WavesMessage {

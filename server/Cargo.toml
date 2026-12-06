@@ -40,3 +40,4 @@ sqlx = { version = "0.9", features = [ "runtime-tokio", "mysql", "json", "macros
 [dev-dependencies]
 futures = "0.3"
 tempfile = "3"
+uuid = { version = "1", features = ["v4"] }
