@@ -7,9 +7,10 @@ use hyper::StatusCode;
 use hyper::body::Bytes;
 use hyper::client::conn::http1::SendRequest;
 use hyper_util::rt::TokioIo;
+use std::net::SocketAddr;
 use tokio::net::TcpStream;
 
-pub async fn test_http(test_host: &str) -> Result<()> {
+pub async fn test_http(test_host: SocketAddr) -> Result<()> {
     wait_for_host(test_host).await?;
 
     let mut http_sender = get_http_sender(test_host).await?;
@@ -71,7 +72,7 @@ async fn test_valid_http(http_sender: &mut SendRequest<Empty<Bytes>>) -> Result<
     Ok(())
 }
 
-async fn get_http_sender(test_host: &str) -> Result<SendRequest<Empty<Bytes>>> {
+async fn get_http_sender(test_host: SocketAddr) -> Result<SendRequest<Empty<Bytes>>> {
     // Open a TCP connection to the remote host
     let stream = TcpStream::connect(test_host).await?;
 
