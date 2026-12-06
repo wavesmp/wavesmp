@@ -6,22 +6,12 @@ import type { BoundActions } from "src/providers/dispatcher.ts";
 
 import { getFrom } from "src/components/routes/routeState.ts";
 import styles from "src/components/site/Site.module.css";
+import { getErrMessage } from "src/utils.ts";
 
 // import { UserInput } from "src/components/site/userInput";
 
 interface SignInProps {
   actions: BoundActions;
-}
-
-/* Google sign in errors have an error field */
-function getErrMessage(err: unknown): string {
-  if (typeof err === "object" && err !== null && "error" in err) {
-    const { error } = err;
-    if (typeof error === "string" && error) {
-      return error;
-    }
-  }
-  return String(err);
 }
 
 const SignIn = memo(function SignIn({ actions }: SignInProps): JSX.Element {

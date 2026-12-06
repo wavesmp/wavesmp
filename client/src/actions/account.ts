@@ -1,5 +1,6 @@
 import { actionTypes } from "src/actionTypes.ts";
 import type { Auth, IdpKey } from "src/auth/auth.ts";
+import type { LocalState } from "src/localState/localState.ts";
 import type { Player } from "src/player/player.ts";
 import type { WavesSocket } from "src/socket/wavesSocket.ts";
 import type { Dispatch, Thunk, WavesAction } from "src/types/actionTypes.ts";
@@ -48,7 +49,7 @@ function signOut(): Thunk<Promise<void>> {
 function signIn(idp: IdpKey): Thunk<Promise<void>> {
   return async (dispatch, _getState, { auth, player, ws, localState }) => {
     await auth.signIn(idp);
-    await _tryAutoLogin(dispatch, idp, auth, player, ws);
+    await _tryAutoLogin(dispatch, idp, auth, player, ws, localState);
     void localState.setItem("lastIdp", idp);
   };
 }
@@ -81,9 +82,20 @@ function retryLoginOnConnect(idp: IdpKey): Thunk<Promise<void>> {
 }
 
 function tryAutoLogin(idp: IdpKey): Thunk<Promise<void>> {
-  return async (dispatch, _getState, { auth, player, ws }) => {
-    await _tryAutoLogin(dispatch, idp, auth, player, ws);
+  return async (dispatch, _getState, { auth, player, ws, localState }) => {
+    await _tryAutoLogin(dispatch, idp, auth, player, ws, localState);
   };
+}
+
+/* Reuse one testing identity across logins, reconnects and reloads,
+ * so the test user keeps its data */
+async function getTestingIdpId(localState: LocalState): Promise<string> {
+  let idpId = await localState.getItem("testingIdpId");
+  if (!idpId) {
+    idpId = crypto.randomUUID();
+    await localState.setItem("testingIdpId", idpId);
+  }
+  return idpId;
 }
 
 async function _tryAutoLogin(
@@ -92,6 +104,7 @@ async function _tryAutoLogin(
   auth: Auth,
   player: Player,
   ws: WavesSocket,
+  localState: LocalState,
 ): Promise<void> {
   const token = await auth.tryAutoLogin(idp);
   if (!token) {
@@ -108,7 +121,7 @@ async function _tryAutoLogin(
   } else {
     user = await ws.sendAckedMessage(actionTypes.ACCOUNT_LOGIN, {
       idp: "testing",
-      idp_id: crypto.randomUUID(),
+      idp_id: await getTestingIdpId(localState),
       name: "ui_test_user",
       email: "ui-test@wavesmusicplayer.com",
     });

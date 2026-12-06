@@ -101,11 +101,15 @@ describe("#account()", () => {
   it("sign in auth not verified", async () => {
     const ws = new WavesSocket(() => ({}) as WebSocket);
     const auth = new Auth({});
+    const localStorage = new LocalStorage(LOCAL_STORAGE_PATH);
+    const localState = new LocalState(localStorage);
 
     const thunk = actions.signIn(testIdp);
 
+    /* A stored testing id is reused */
     const testUuid = "00000000-0000-4000-8000-000000000000";
-    vi.spyOn(crypto, "randomUUID").mockReturnValue(testUuid);
+    await localState.setItem("testingIdpId", testUuid);
+    const randomUUIDSpy = vi.spyOn(crypto, "randomUUID");
 
     const signInSpy = vi.spyOn(auth, "signIn").mockResolvedValue("");
     const tryAutoLoginSpy = vi
@@ -118,7 +122,7 @@ describe("#account()", () => {
       .mockRejectedValue(loginErr);
 
     try {
-      await callThunk(thunk, undefined, undefined, { auth, ws });
+      await callThunk(thunk, undefined, undefined, { auth, ws, localState });
       assert.fail("Expected sign in to throw");
     } catch (err) {
       assert.strictEqual(err, loginErr);
@@ -135,6 +139,8 @@ describe("#account()", () => {
         email: "ui-test@wavesmusicplayer.com",
       },
     );
+    expect(randomUUIDSpy).not.toHaveBeenCalled();
+    deleteLocation(localStorage);
   });
 
   it("sign in successful", async () => {
@@ -190,7 +196,9 @@ describe("#account()", () => {
       testUser.idpId,
       testToken,
     );
-    expect(setItemSpy).toHaveBeenCalledExactlyOnceWith("lastIdp", testIdp);
+    expect(setItemSpy).toHaveBeenCalledTimes(2);
+    expect(setItemSpy).toHaveBeenNthCalledWith(1, "testingIdpId", testUuid);
+    expect(setItemSpy).toHaveBeenNthCalledWith(2, "lastIdp", testIdp);
 
     deleteLocation(localStorage);
   });

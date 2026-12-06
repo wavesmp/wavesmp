@@ -19,6 +19,7 @@ describe("waves-client-local-state", () => {
       columns: ["Name", "State", "Time"],
       rowsPerPage: 5,
       lastIdp: "",
+      testingIdpId: "",
       machineId: 1010,
       theme: "testTheme",
       volume: 1.0,
@@ -27,6 +28,7 @@ describe("waves-client-local-state", () => {
       columns: ["Name", "State", "Time"],
       rowsPerPage: 5,
       lastIdp: "",
+      testingIdpId: "",
       theme: "testTheme",
       volume: 1.0,
     };
@@ -42,7 +44,7 @@ describe("waves-client-local-state", () => {
     );
 
     const localStateKeys = await localState.keys();
-    assert.lengthOf(localStateKeys, 5);
+    assert.lengthOf(localStateKeys, 6);
     const actualColumns = await localState.getItem("columns");
     assert.deepEqual(actualColumns, expectedConfig.columns);
     const actualRowsPerPage = await localState.getItem("rowsPerPage");
@@ -65,6 +67,7 @@ describe("waves-client-local-state", () => {
       columns: ["Name", "State", "Time", "Artist", "Genre"],
       rowsPerPage: 25,
       lastIdp: "",
+      testingIdpId: "",
       theme: "light",
       volume: 1.0,
     };
@@ -77,7 +80,7 @@ describe("waves-client-local-state", () => {
     );
 
     const localStateKeys = await localState.keys();
-    assert.lengthOf(localStateKeys, 5);
+    assert.lengthOf(localStateKeys, 6);
     let actualColumns = await localState.getItem("columns");
     assert.deepEqual(actualColumns, defaultConfig.columns);
     let actualRowsPerPage = await localState.getItem("rowsPerPage");

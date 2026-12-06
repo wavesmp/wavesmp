@@ -52,8 +52,20 @@ function getPlaylistNameFromRoute(pathname: string): string | null {
   return null;
 }
 
+/* Google sign in errors have an error field */
+function getErrMessage(err: unknown): string {
+  if (typeof err === "object" && err !== null && "error" in err) {
+    const { error } = err;
+    if (typeof error === "string" && error) {
+      return error;
+    }
+  }
+  return String(err);
+}
+
 export {
   filterSelection,
+  getErrMessage,
   getPlaylistNameFromRoute,
   normalizeTrack,
   shouldAddToDefaultPlaylist,

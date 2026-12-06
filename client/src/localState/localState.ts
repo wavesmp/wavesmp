@@ -7,6 +7,7 @@ interface LocalConfig {
   columns: string[];
   rowsPerPage: number;
   lastIdp: string;
+  testingIdpId: string;
   theme: string;
   volume: number;
 }
@@ -15,6 +16,7 @@ const DEFAULT_LOCAL_CONFIG: LocalConfig = {
   columns: ["Name", "State", "Time", "Artist", "Genre"],
   rowsPerPage: 25,
   lastIdp: "",
+  testingIdpId: "",
   theme: "light",
   volume: 1.0,
 };
