@@ -6,9 +6,9 @@ use tokio::sync::watch::Receiver;
 
 mod config;
 pub mod database;
-mod http_server;
+mod http_handler;
 pub mod server;
-pub mod ws_server;
+pub mod ws_handler;
 
 pub async fn start_server(rx_shutdown: Receiver<bool>) -> Result<()> {
     env_logger::init();

@@ -1,6 +1,6 @@
 use crate::database::Database;
-use crate::http_server::handle_http_request;
-use crate::ws_server::upgrade_ws_connection;
+use crate::http_handler::handle_http_request;
+use crate::ws_handler::upgrade_ws_connection;
 use anyhow::Result;
 use fastwebsockets::upgrade::is_upgrade_request;
 use google_oauth::AsyncClient;
