@@ -4,7 +4,13 @@ FROM node:26 AS build
 WORKDIR /home/node
 ENV CI=true
 
-# Install dependencies
+# Install system dependencies
+RUN apt-get update && \
+    apt-get install -y awscli && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install application dependencies
 COPY package.json package-lock.json ./
 COPY tests/e2e/package.json tests/e2e/package-lock.json ./tests/e2e/
 RUN --mount=type=cache,target=/root/.npm \
@@ -23,6 +29,7 @@ COPY \
 
 COPY \
   tests/e2e/playwright.config.ts \
+  tests/e2e/run-for-host.sh \
   tests/e2e/ui.test.ts \
   ./tests/e2e/
 
@@ -52,7 +59,7 @@ FROM test AS integration-test
 WORKDIR /home/node/tests/e2e
 # Check for test results failures before publishing the integration-tests image
 RUN test ! -f tests-failed.txt
-CMD [ "npm", "run", "test" ]
+CMD [ "./run-for-host.sh" ]
 
 FROM nginx:1.25.5-bookworm
 LABEL org.opencontainers.image.source=https://github.com/wavesmp/wavesmp
