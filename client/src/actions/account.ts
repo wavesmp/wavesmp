@@ -106,7 +106,7 @@ async function _tryAutoLogin(
       token,
     });
   } else {
-    const idp_id = generateUUID();
+    const idp_id = crypto.randomUUID();
     console.log(`Using test user idp_id: ${idp_id}`);
 
     user = await ws.sendAckedMessage(actionTypes.ACCOUNT_LOGIN, {
@@ -118,38 +118,6 @@ async function _tryAutoLogin(
   }
   player.login(idp, user.idpId, token);
   dispatch({ type: actionTypes.ACCOUNT_LOGIN, user });
-}
-
-function generateUUID(): string {
-  // Use native randomUUID if in a secure context (HTTPS / localhost)
-  try {
-    return crypto.randomUUID();
-  } catch (err) {
-    console.log(`Failed to generate native uuid: ${String(err)}`);
-    console.log(err);
-
-    // Fallback for non-secure contexts (HTTP) using crypto.getRandomValues
-    console.log("Falling back to secondary uuid");
-    const bytes = new Uint8Array(16);
-    crypto.getRandomValues(bytes);
-
-    // Set version 4 (0100xxxx) and RFC 4122 variant (10xxxxxx) bits
-    const byte6 = bytes[6];
-    if (byte6 != null) {
-      bytes[6] = (byte6 & 0x0f) | 0x40;
-    }
-
-    const byte8 = bytes[8];
-    if (byte8 != null) {
-      bytes[8] = (byte8 & 0x3f) | 0x80;
-    }
-
-    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(
-      "",
-    );
-
-    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-  }
 }
 
 export {
