@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const defaultWebServerPort = process.env.CI ? "4173" : "5173";
 const baseURL =
-  process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${defaultWebServerPort}`;
+  process.env.PLAYWRIGHT_BASE_URL || `http://localhost:${defaultWebServerPort}`;
 
 // https://playwright.dev/docs/test-configuration.
 // eslint-disable-next-line no-restricted-syntax
