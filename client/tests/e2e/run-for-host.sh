@@ -57,8 +57,8 @@ else
   POD_ARTIFACT_DIR="s3://${S3_BUCKET}/rollout-artifacts/${ROLLOUT_NAMESPACE}/${ROLLOUT_NAME}/${ROLLOUT_VERSION}/${POD_NAME}"
 
   echo "Uploading to artifact dir: ${POD_ARTIFACT_DIR}"
-  aws s3 cp --no-progress playwright-report.tar.gz "${POD_ARTIFACT_DIR}/playwright-report.tar.gz"
-  aws s3 cp --no-progress test-results.tar.gz "${POD_ARTIFACT_DIR}/test-results.tar.gz"
+  aws s3 cp --no-progress --content-type "application/x-gzip" playwright-report.tar.gz "${POD_ARTIFACT_DIR}/playwright-report.tar.gz"
+  aws s3 cp --no-progress --content-type "application/x-gzip" test-results.tar.gz "${POD_ARTIFACT_DIR}/test-results.tar.gz"
 
   echo "Uploading to artifact dir complete. Exiting with error due to test failures"
   exit 1
